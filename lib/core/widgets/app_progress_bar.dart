@@ -8,6 +8,7 @@ class AppProgressBar extends StatelessWidget {
   final double height;
   final Color? fillColor;
   final Color? trackColor;
+  final bool showGloss;
 
   const AppProgressBar({
     super.key,
@@ -15,6 +16,7 @@ class AppProgressBar extends StatelessWidget {
     this.height = 10,
     this.fillColor,
     this.trackColor,
+    this.showGloss = true,
   });
 
   @override
@@ -47,6 +49,22 @@ class AppProgressBar extends StatelessWidget {
                   color: fillColor ?? defaultFill,
                   borderRadius: BorderRadius.circular(height / 2),
                 ),
+                child: (showGloss && clampedValue > 0.04)
+                    ? Align(
+                        alignment: Alignment.topCenter,
+                        child: Container(
+                          height: (height * 0.36).clamp(2.0, 6.0),
+                          margin: EdgeInsets.symmetric(
+                            horizontal: (height * 0.2).clamp(2.0, 8.0),
+                            vertical: 1.5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.45),
+                            borderRadius: BorderRadius.circular(height),
+                          ),
+                        ),
+                      )
+                    : null,
               ),
             ],
           );

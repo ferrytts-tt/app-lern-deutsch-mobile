@@ -39,51 +39,54 @@ class ProgressScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text('Mes Progrès', style: AppTextStyles.titleMedium(isDark: isDark)),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // 1. Carte Flamme & Régularité
-            _buildStreakCard(state, isDark),
+      body: Directionality(
+        textDirection: TextDirection.ltr,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 1. Carte Flamme & Régularité
+              _buildStreakCard(state, isDark),
 
-            const SizedBox(height: 16),
+              const SizedBox(height: 16),
 
-            // 2. Grille des 4 métriques clés
-            _buildMetricsGrid(state, isDark),
+              // 2. Grille des 4 métriques clés
+              _buildMetricsGrid(state, isDark),
 
-            const SizedBox(height: 16),
+              const SizedBox(height: 16),
 
-            // 3. Carte Progression Globale des 1000 phrases
-            _buildGlobalProgressCard(state, isDark),
+              // 3. Carte Progression Globale des 1000 phrases
+              _buildGlobalProgressCard(state, isDark),
 
-            const SizedBox(height: 16),
+              const SizedBox(height: 16),
 
-            // 4. Activité des 7 derniers jours & Bilan hebdomadaire (Section 7.3)
-            _buildWeeklyActivityCard(context, state, isDark),
+              // 4. Activité des 7 derniers jours & Bilan hebdomadaire (Section 7.3)
+              _buildWeeklyActivityCard(context, state, isDark),
 
-            const SizedBox(height: 16),
+              const SizedBox(height: 16),
 
-            // 5. Répartition par niveau SRS
-            _buildSrsLevelDistributionCard(state, isDark),
+              // 5. Répartition par niveau SRS
+              _buildSrsLevelDistributionCard(state, isDark),
 
-            const SizedBox(height: 16),
+              const SizedBox(height: 16),
 
-            // 6. Paliers & Badges discrets (Section 7.4)
-            _buildDiscreetBadgesSection(context, state.badges, isDark),
+              // 6. Paliers & Badges discrets (Section 7.4)
+              _buildDiscreetBadgesSection(context, state.badges, isDark),
 
-            const SizedBox(height: 16),
+              const SizedBox(height: 16),
 
-            // 7. Section « Phrases résistantes & Fréquence d'échecs »
-            _buildWatchlistSection(context, state.watchlistPhrases, state.mostFailedPhrases, isDark),
+              // 7. Section « Phrases résistantes & Fréquence d'échecs »
+              _buildWatchlistSection(context, state.watchlistPhrases, state.mostFailedPhrases, isDark),
 
-            const SizedBox(height: 16),
+              const SizedBox(height: 16),
 
-            // 8. Progression par Thème (13 thèmes)
-            _buildTopicsBreakdown(context, state.topicProgress, isDark),
+              // 8. Progression par Thème (13 thèmes)
+              _buildTopicsBreakdown(context, state.topicProgress, isDark),
 
-            const SizedBox(height: 24),
-          ],
+              const SizedBox(height: 24),
+            ],
+          ),
         ),
       ),
     );
@@ -92,21 +95,39 @@ class ProgressScreen extends ConsumerWidget {
   Widget _buildStreakCard(ProgressState state, bool isDark) {
     return CustomCard(
       padding: const EdgeInsets.all(20),
+      borderRadius: 24,
+      borderWidth: 1.6,
+      borderGradient: LinearGradient(
+        colors: isDark
+            ? const [Color(0xFFEA580C), Color(0xFFF59E0B)]
+            : const [Color(0xFFF97316), Color(0xFFFBBF24)],
+      ),
       child: Column(
         children: [
           Row(
             children: [
               Container(
-                width: 56,
-                height: 56,
-                decoration: const BoxDecoration(
-                  color: AppColors.accentLight,
+                width: 60,
+                height: 60,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFEA580C), Color(0xFFF59E0B)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                   shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFFEA580C).withValues(alpha: 0.4),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
                 child: const Icon(
                   Icons.local_fire_department_rounded,
-                  color: AppColors.accentDark,
-                  size: 32,
+                  color: Colors.white,
+                  size: 34,
                 ),
               ),
               const SizedBox(width: 16),
@@ -117,7 +138,8 @@ class ProgressScreen extends ConsumerWidget {
                     Text(
                       '${state.streakDays} jours d’affilée 🔥',
                       style: AppTextStyles.titleSmall(isDark: isDark).copyWith(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 18,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -924,21 +946,44 @@ class _StatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomCard(
+    return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: iconColor.withValues(alpha: 0.3),
+          width: 1.4,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: iconColor.withValues(alpha: isDark ? 0.3 : 0.15),
+            offset: const Offset(0, 3.5),
+            blurRadius: 0,
+          ),
+        ],
+      ),
       child: Column(
         children: [
-          Icon(icon, color: iconColor, size: 22),
-          const SizedBox(height: 6),
+          Container(
+            padding: const EdgeInsets.all(7),
+            decoration: BoxDecoration(
+              color: iconColor.withValues(alpha: 0.14),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: iconColor, size: 20),
+          ),
+          const SizedBox(height: 7),
           Text(
             value,
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
           ),
           const SizedBox(height: 2),
           Text(
             label,
             style: TextStyle(
               fontSize: 11,
+              fontWeight: FontWeight.w600,
               color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
             ),
             textAlign: TextAlign.center,

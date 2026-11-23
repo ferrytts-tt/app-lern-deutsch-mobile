@@ -4,6 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/widgets/floating_widget.dart';
+import '../../../core/widgets/mascot_widget.dart';
 import '../../../data/database/app_database.dart';
 import '../../../domain/models/media_content.dart';
 import '../../../domain/models/phrase.dart';
@@ -262,55 +264,58 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
       return true;
     }).toList();
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 40),
-      children: [
-        // 1. Carte Héro d'en-tête immersive
-        _buildHeroIntroCard(isDark, unlockedLotsCount, readyContentsCount),
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 40),
+        children: [
+          // 1. Carte Héro d'en-tête immersive
+          _buildHeroIntroCard(isDark, unlockedLotsCount, readyContentsCount),
 
-        const SizedBox(height: 16),
+          const SizedBox(height: 16),
 
-        // 2. Filtres rapides
-        _buildFilterChips(isDark, unlockedLotsCount, readyContentsCount),
+          // 2. Filtres rapides
+          _buildFilterChips(isDark, unlockedLotsCount, readyContentsCount),
 
-        const SizedBox(height: 18),
+          const SizedBox(height: 18),
 
-        // 3. Liste des 30 lots
-        ...displayedLotIds.map((lotId) {
-          final status = _getLotStatus(lotId);
-          final lotContents = contents.where((c) => c.lotId == lotId).toList();
-          final dialogue = lotContents.where((c) => c.type == MediaType.dialogue).firstOrNull;
-          final chanson = lotContents.where((c) => c.type == MediaType.chanson).firstOrNull;
+          // 3. Liste des 30 lots
+          ...displayedLotIds.map((lotId) {
+            final status = _getLotStatus(lotId);
+            final lotContents = contents.where((c) => c.lotId == lotId).toList();
+            final dialogue = lotContents.where((c) => c.type == MediaType.dialogue).firstOrNull;
+            final chanson = lotContents.where((c) => c.type == MediaType.chanson).firstOrNull;
 
-          if (!status.isUnlocked) {
-            return _buildLockedLotCard(lotId, status, isDark);
-          } else {
-            return _buildUnlockedLotCard(
-              lotId: lotId,
-              status: status,
-              dialogue: dialogue,
-              chanson: chanson,
-              isDark: isDark,
-            );
-          }
-        }),
-        const SizedBox(height: 20),
-        Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Text(
-              '© 2026 Hoppla! · Tous droits réservés\nChansons & Dialogues originaux exclusifs',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 11,
-                color: isDark ? Colors.white38 : Colors.black38,
-                fontWeight: FontWeight.w600,
-                height: 1.5,
+            if (!status.isUnlocked) {
+              return _buildLockedLotCard(lotId, status, isDark);
+            } else {
+              return _buildUnlockedLotCard(
+                lotId: lotId,
+                status: status,
+                dialogue: dialogue,
+                chanson: chanson,
+                isDark: isDark,
+              );
+            }
+          }),
+          const SizedBox(height: 20),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Text(
+                '© 2026 Hoppla! · Tous droits réservés\nChansons & Dialogues originaux exclusifs',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 11,
+                  color: isDark ? Colors.white38 : Colors.black38,
+                  fontWeight: FontWeight.w600,
+                  height: 1.5,
+                ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -343,22 +348,14 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
         children: [
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                  ),
-                  borderRadius: BorderRadius.circular(16),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF6366F1).withValues(alpha: 0.4),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
+              const FloatingWidget(
+                distance: 4.0,
+                duration: Duration(milliseconds: 2400),
+                child: MascotWidget(
+                  size: 68,
+                  mood: MascotMood.happy,
+                  customAsset: 'assets/images/squirrel_3d.png',
                 ),
-                child: const Icon(Icons.headphones_rounded, color: Colors.white, size: 28),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -913,18 +910,39 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
                 const SizedBox(width: 6),
               ],
 
-              // Bouton Écouter
-              ElevatedButton.icon(
-                onPressed: () => _openMediaPlayer(item),
-                icon: const Icon(Icons.play_arrow_rounded, size: 17),
-                label: const Text('Écouter'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: accentColor,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  elevation: 2,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              // Bouton Écouter 3D Tactile
+              InkWell(
+                onTap: () => _openMediaPlayer(item),
+                borderRadius: BorderRadius.circular(14),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: accentColor,
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Color.lerp(accentColor, Colors.black, 0.4)!,
+                        offset: const Offset(0, 3),
+                        blurRadius: 0,
+                      ),
+                    ],
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.play_arrow_rounded, size: 18, color: Colors.white),
+                      SizedBox(width: 4),
+                      Text(
+                        'Écouter',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                          letterSpacing: 0.2,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
