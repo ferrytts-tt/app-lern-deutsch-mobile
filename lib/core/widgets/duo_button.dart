@@ -19,6 +19,9 @@ class DuoButton extends StatefulWidget {
   final DuoButtonVariant variant;
   final Color? customColor;
   final Color? customShadowColor;
+  final Gradient? customGradient;
+  final bool showGloss;
+  final Widget? leadingWidget;
   final double height;
   final double depth;
   final double borderRadius;
@@ -33,6 +36,9 @@ class DuoButton extends StatefulWidget {
     this.variant = DuoButtonVariant.primary,
     this.customColor,
     this.customShadowColor,
+    this.customGradient,
+    this.showGloss = false,
+    this.leadingWidget,
     this.height = 54,
     this.depth = 4.5,
     this.borderRadius = 16,
@@ -126,16 +132,21 @@ class _DuoButtonState extends State<DuoButton> {
       onTapDown: _handleTapDown,
       onTapUp: _handleTapUp,
       onTapCancel: _handleTapCancel,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 70),
-        curve: Curves.easeOutQuad,
-        height: widget.height,
-        margin: EdgeInsets.only(
-          top: _isPressed ? depth : 0,
-          bottom: _isPressed ? 0 : depth,
-        ),
+      child: AnimatedScale(
+        scale: _isPressed ? 0.965 : 1.0,
+        duration: const Duration(milliseconds: 100),
+        curve: _isPressed ? Curves.easeOutQuad : Curves.elasticOut,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 70),
+          curve: Curves.easeOutQuad,
+          height: widget.height,
+          margin: EdgeInsets.only(
+            top: _isPressed ? depth : 0,
+            bottom: _isPressed ? 0 : depth,
+          ),
         decoration: BoxDecoration(
-          color: baseColor,
+          color: widget.customGradient == null ? baseColor : null,
+          gradient: widget.customGradient,
           borderRadius: BorderRadius.circular(widget.borderRadius),
           border: widget.variant == DuoButtonVariant.outline
               ? Border.all(
@@ -154,48 +165,76 @@ class _DuoButtonState extends State<DuoButton> {
                   ),
                 ],
         ),
-        child: Center(
-          child: widget.isLoading
-              ? SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    valueColor: AlwaysStoppedAnimation<Color>(textColor),
-                  ),
-                )
-              : Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (widget.icon != null) ...[
-                        Icon(widget.icon, size: 20, color: textColor),
-                        const SizedBox(width: 6),
+        child: Stack(
+          children: [
+            if (widget.showGloss && _isEnabled)
+              Positioned(
+                top: 2,
+                left: 12,
+                right: 12,
+                height: (widget.height / 2) - 4,
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(widget.borderRadius),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.white.withValues(alpha: 0.35),
+                        Colors.white.withValues(alpha: 0.0),
                       ],
-                      Flexible(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            widget.label.toUpperCase(),
-                            style: AppTextStyles.buttonPrimary.copyWith(
-                              color: textColor,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 0.5,
-                              fontSize: 14,
-                            ),
-                            maxLines: 1,
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
+              ),
+            Center(
+              child: widget.isLoading
+                  ? SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        valueColor: AlwaysStoppedAnimation<Color>(textColor),
+                      ),
+                    )
+                  : Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          if (widget.leadingWidget != null) ...[
+                            widget.leadingWidget!,
+                            const SizedBox(width: 8),
+                          ] else if (widget.icon != null) ...[
+                            Icon(widget.icon, size: 20, color: textColor),
+                            const SizedBox(width: 6),
+                          ],
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                widget.label.toUpperCase(),
+                                style: AppTextStyles.buttonPrimary.copyWith(
+                                  color: textColor,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 0.5,
+                                  fontSize: 14,
+                                ),
+                                maxLines: 1,
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+            ),
+          ],
         ),
       ),
-    );
+    ),
+  );
 
     if (widget.isFullWidth) {
       return SizedBox(

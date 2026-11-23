@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lottie/lottie.dart';
 import '../theme/app_colors.dart';
 
@@ -33,6 +34,7 @@ class MascotWidget extends StatefulWidget {
   final MascotMood mood;
   final double size;
   final String? lottieAsset;
+  final String? customAsset;
   final bool animate;
   final bool showAura;
   final bool showShadow;
@@ -46,6 +48,7 @@ class MascotWidget extends StatefulWidget {
     this.mood = MascotMood.idle,
     this.size = 120,
     this.lottieAsset,
+    this.customAsset,
     this.animate = true,
     this.showAura = true,
     this.showShadow = true,
@@ -115,6 +118,7 @@ class _MascotWidgetState extends State<MascotWidget> with TickerProviderStateMix
   }
 
   void _handleTap() {
+    HapticFeedback.lightImpact();
     if (widget.animate && MascotWidget.enableAnimations) {
       _tapController.forward(from: 0.0);
     }
@@ -307,13 +311,14 @@ class _MascotWidgetState extends State<MascotWidget> with TickerProviderStateMix
         break;
     }
 
-    // Réaction tactile immédiate (super saut au tap)
+    // Réaction tactile immédiate (super saut au tap avec squash & stretch dynamique)
     if (tapT > 0.0 && tapT < 1.0) {
-      final tapJump = -baseSize * 0.22 * math.sin(tapT * math.pi);
+      final tapJump = -baseSize * 0.28 * math.sin(tapT * math.pi);
       y += tapJump;
-      scaleX *= (1.0 + 0.07 * math.sin(tapT * 2 * math.pi));
-      scaleY *= (1.0 - 0.07 * math.sin(tapT * 2 * math.pi));
-      shadowScale = (shadowScale - 0.45 * math.sin(tapT * math.pi)).clamp(0.2, 1.2);
+      rot += 0.10 * math.sin(tapT * 2 * math.pi);
+      scaleX *= (1.0 + 0.10 * math.sin(tapT * 2 * math.pi));
+      scaleY *= (1.0 - 0.10 * math.sin(tapT * 2 * math.pi));
+      shadowScale = (shadowScale - 0.55 * math.sin(tapT * math.pi)).clamp(0.2, 1.2);
     }
 
     out.y = y;
@@ -363,7 +368,7 @@ class _MascotWidgetState extends State<MascotWidget> with TickerProviderStateMix
     }
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final assetPath = _getAssetForMood(widget.mood);
+    final assetPath = widget.customAsset ?? _getAssetForMood(widget.mood);
     final shouldAnimate = widget.animate && MascotWidget.enableAnimations;
 
     return MouseRegion(
@@ -463,29 +468,37 @@ class _MascotWidgetState extends State<MascotWidget> with TickerProviderStateMix
                     ),
                   ),
 
-                  // 4. Étoiles et confettis étincelants pour célébrer le lot complété
-                  if (widget.mood == MascotMood.celebrating && shouldAnimate) ...[
+                  // 4. Étoiles et confettis étincelants pour célébrer le lot ou au tap
+                  if ((widget.mood == MascotMood.celebrating || tapT > 0.0) && shouldAnimate) ...[
                     _buildSparkle(
                       left: widget.size * 0.04,
                       top: widget.size * 0.06,
-                      scale: (0.4 + 0.6 * math.sin(t * 2 * math.pi)).abs(),
+                      scale: tapT > 0.0 ? math.sin(tapT * math.pi) * 1.25 : (0.4 + 0.6 * math.sin(t * 2 * math.pi)).abs(),
                       color: const Color(0xFFFFD700), // Or brillant
-                      size: widget.size * 0.20,
+                      size: widget.size * 0.22,
                     ),
                     _buildSparkle(
                       right: widget.size * 0.02,
                       top: widget.size * 0.10,
-                      scale: (0.5 + 0.5 * math.cos(t * 2 * math.pi + 1.2)).abs(),
+                      scale: tapT > 0.0 ? math.sin(tapT * math.pi) * 1.15 : (0.5 + 0.5 * math.cos(t * 2 * math.pi + 1.2)).abs(),
                       color: const Color(0xFF10B981), // Émeraude vivace
-                      size: widget.size * 0.18,
+                      size: widget.size * 0.20,
                     ),
                     _buildSparkle(
                       right: widget.size * 0.08,
                       bottom: widget.size * 0.24,
-                      scale: (0.3 + 0.7 * math.sin(t * 2 * math.pi + 2.5)).abs(),
+                      scale: tapT > 0.0 ? math.sin(tapT * math.pi) * 1.05 : (0.3 + 0.7 * math.sin(t * 2 * math.pi + 2.5)).abs(),
                       color: const Color(0xFFF43F5E), // Rose festif
-                      size: widget.size * 0.15,
+                      size: widget.size * 0.18,
                     ),
+                    if (tapT > 0.0)
+                      _buildSparkle(
+                        left: widget.size * 0.08,
+                        bottom: widget.size * 0.22,
+                        scale: math.sin(tapT * math.pi) * 1.2,
+                        color: const Color(0xFF38BDF8), // Cyan éclatant
+                        size: widget.size * 0.19,
+                      ),
                   ],
                 ],
               ),

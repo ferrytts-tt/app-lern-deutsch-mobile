@@ -117,74 +117,77 @@ class _MainScaffoldState extends State<MainScaffold> with SingleTickerProviderSt
     final borderColor = isDark ? AppColors.borderDark : AppColors.borderLight;
     final currentIndex = widget.navigationShell.currentIndex;
 
-    return Scaffold(
-      body: widget.navigationShell,
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: surfaceColor,
-          border: Border(
-            top: BorderSide(color: borderColor, width: 1),
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Scaffold(
+        body: widget.navigationShell,
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            color: surfaceColor,
+            border: Border(
+              top: BorderSide(color: borderColor, width: 1),
+            ),
+            boxShadow: [
+              if (!isDark)
+                BoxShadow(
+                  color: AppColors.textPrimaryLight.withValues(alpha: 0.04),
+                  blurRadius: 12,
+                  offset: const Offset(0, -2),
+                ),
+            ],
           ),
-          boxShadow: [
-            if (!isDark)
-              BoxShadow(
-                color: AppColors.textPrimaryLight.withValues(alpha: 0.04),
-                blurRadius: 12,
-                offset: const Offset(0, -2),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  // 1. Accueil
+                  _NavBarItem(
+                    selectedIcon: Icons.cottage_rounded,
+                    unselectedIcon: Icons.cottage_outlined,
+                    label: 'Accueil',
+                    isSelected: currentIndex == 0,
+                    onTap: () => _onTap(0),
+                  ),
+
+                  // 2. Écoute
+                  _NavBarItem(
+                    selectedIcon: Icons.headphones_rounded,
+                    unselectedIcon: Icons.headphones_outlined,
+                    label: 'Écoute',
+                    isSelected: currentIndex == 1,
+                    onTap: () => _onTap(1),
+                  ),
+
+                  // 3. Rätsel (Mots croisés - Pièce de puzzle)
+                  _RaetselNavBarItem(
+                    isUnlocked: _isRaetselUnlocked,
+                    isSelected: currentIndex == 2,
+                    pulseController: _pulseController,
+                    onTap: _onRaetselTap,
+                  ),
+
+                  // 4. Progrès
+                  _NavBarItem(
+                    selectedIcon: Icons.insights_rounded,
+                    unselectedIcon: Icons.insights_outlined,
+                    label: 'Progrès',
+                    isSelected: currentIndex == 3,
+                    onTap: () => _onTap(3),
+                  ),
+
+                  // 5. Réglages
+                  _NavBarItem(
+                    selectedIcon: Icons.tune_rounded,
+                    unselectedIcon: Icons.tune_outlined,
+                    label: 'Réglages',
+                    isSelected: currentIndex == 4,
+                    onTap: () => _onTap(4),
+                  ),
+                ],
               ),
-          ],
-        ),
-        child: SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                // 1. Accueil
-                _NavBarItem(
-                  selectedIcon: Icons.cottage_rounded,
-                  unselectedIcon: Icons.cottage_outlined,
-                  label: 'Accueil',
-                  isSelected: currentIndex == 0,
-                  onTap: () => _onTap(0),
-                ),
-
-                // 2. Écoute
-                _NavBarItem(
-                  selectedIcon: Icons.headphones_rounded,
-                  unselectedIcon: Icons.headphones_outlined,
-                  label: 'Écoute',
-                  isSelected: currentIndex == 1,
-                  onTap: () => _onTap(1),
-                ),
-
-                // 3. Rätsel (Mots croisés - Pièce de puzzle)
-                _RaetselNavBarItem(
-                  isUnlocked: _isRaetselUnlocked,
-                  isSelected: currentIndex == 2,
-                  pulseController: _pulseController,
-                  onTap: _onRaetselTap,
-                ),
-
-                // 4. Progrès
-                _NavBarItem(
-                  selectedIcon: Icons.insights_rounded,
-                  unselectedIcon: Icons.insights_outlined,
-                  label: 'Progrès',
-                  isSelected: currentIndex == 3,
-                  onTap: () => _onTap(3),
-                ),
-
-                // 5. Réglages
-                _NavBarItem(
-                  selectedIcon: Icons.tune_rounded,
-                  unselectedIcon: Icons.tune_outlined,
-                  label: 'Réglages',
-                  isSelected: currentIndex == 4,
-                  onTap: () => _onTap(4),
-                ),
-              ],
             ),
           ),
         ),

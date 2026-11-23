@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
-/// Carte standardisée Deutsch Fast (coins 20px, ombre très douce, padding 20px).
+/// Carte standardisée Deutsch Fast / Hoppla avec coins généreux (22-26px),
+/// bordures pastel / iridescentes optionnelles et ombres douces ambiantes.
 class CustomCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
   final Color? backgroundColor;
   final Color? borderColor;
+  final double borderRadius;
+  final double borderWidth;
+  final Gradient? borderGradient;
+  final Gradient? backgroundGradient;
+  final List<BoxShadow>? customShadow;
 
   const CustomCard({
     super.key,
@@ -16,6 +22,11 @@ class CustomCard extends StatelessWidget {
     this.onTap,
     this.backgroundColor,
     this.borderColor,
+    this.borderRadius = 22,
+    this.borderWidth = 1.2,
+    this.borderGradient,
+    this.backgroundGradient,
+    this.customShadow,
   });
 
   @override
@@ -26,29 +37,54 @@ class CustomCard extends StatelessWidget {
     final border = borderColor ??
         (isDark ? AppColors.borderDark : AppColors.borderLight);
 
-    final cardContent = Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: border, width: 1),
-        boxShadow: [
-          if (!isDark)
-            BoxShadow(
-              color: AppColors.textPrimaryLight.withValues(alpha: 0.06),
-              blurRadius: 16,
-              offset: const Offset(0, 4),
-            ),
-        ],
-      ),
-      child: child,
-    );
+    final defaultShadow = [
+      if (!isDark)
+        BoxShadow(
+          color: const Color(0xFF64748B).withValues(alpha: 0.08),
+          blurRadius: 18,
+          offset: const Offset(0, 6),
+        ),
+    ];
+
+    Widget cardContent;
+
+    if (borderGradient != null) {
+      cardContent = Container(
+        decoration: BoxDecoration(
+          gradient: borderGradient,
+          borderRadius: BorderRadius.circular(borderRadius),
+          boxShadow: customShadow ?? defaultShadow,
+        ),
+        padding: EdgeInsets.all(borderWidth),
+        child: Container(
+          padding: padding,
+          decoration: BoxDecoration(
+            color: backgroundGradient == null ? bg : null,
+            gradient: backgroundGradient,
+            borderRadius: BorderRadius.circular(borderRadius - borderWidth),
+          ),
+          child: child,
+        ),
+      );
+    } else {
+      cardContent = Container(
+        padding: padding,
+        decoration: BoxDecoration(
+          color: backgroundGradient == null ? bg : null,
+          gradient: backgroundGradient,
+          borderRadius: BorderRadius.circular(borderRadius),
+          border: Border.all(color: border, width: borderWidth),
+          boxShadow: customShadow ?? defaultShadow,
+        ),
+        child: child,
+      );
+    }
 
     if (onTap != null) {
       return Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(borderRadius),
           onTap: onTap,
           child: cardContent,
         ),

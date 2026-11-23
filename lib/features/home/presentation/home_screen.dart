@@ -12,7 +12,6 @@ import '../../../core/widgets/audio_button.dart';
 import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/duo_button.dart';
 import '../../../core/widgets/duo_confetti.dart';
-import '../../../core/widgets/duo_streak_widget.dart';
 import '../../../core/widgets/german_text_annotator.dart';
 import '../../../core/widgets/arabic_text_view.dart';
 import '../../../core/widgets/mascot_widget.dart';
@@ -748,9 +747,11 @@ class _HomeScreenState extends State<HomeScreen> {
     final totalPhrases = _allPhrases.isEmpty ? 1000 : _allPhrases.length;
     final progressFraction = totalPhrases > 0 ? learnedCount / totalPhrases : 0.0;
 
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
-      body: SafeArea(
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Scaffold(
+        backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        body: SafeArea(
         child: RefreshIndicator(
           onRefresh: _loadDashboardData,
           color: AppColors.primary,
@@ -873,8 +874,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildHeader({required bool isDark}) {
     final voicePref = TtsService.instance.voiceGenderPreference;
@@ -900,28 +902,49 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Row(
               children: [
-                Text(
-                  'Hoppla !',
-                  style: AppTextStyles.titleLarge(isDark: isDark).copyWith(
-                    fontWeight: FontWeight.w900,
-                    fontSize: 26,
-                    color: isDark ? const Color(0xFFFACC15) : const Color(0xFFCA8A04),
-                    letterSpacing: -0.5,
+                ShaderMask(
+                  shaderCallback: (bounds) => LinearGradient(
+                    colors: isDark
+                        ? const [Color(0xFFFDE047), Color(0xFFF59E0B)]
+                        : const [Color(0xFFF59E0B), Color(0xFFD97706), Color(0xFFB45309)],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ).createShader(bounds),
+                  child: const Text(
+                    'Hoppla !',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                      letterSpacing: -0.5,
+                    ),
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(6),
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF10B981), Color(0xFF059669)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF059669).withValues(alpha: 0.35),
+                        blurRadius: 4,
+                        offset: const Offset(0, 1.5),
+                      ),
+                    ],
                   ),
                   child: const Text(
                     'DE',
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 10.5,
                       fontWeight: FontWeight.w900,
-                      color: AppColors.primary,
+                      color: Colors.white,
+                      letterSpacing: 0.5,
                     ),
                   ),
                 ),
@@ -930,7 +953,11 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 2),
             Text(
               _formatTodayDate(),
-              style: AppTextStyles.caption(isDark: isDark),
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+              ),
             ),
           ],
         ),
@@ -941,7 +968,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Sélecteur de Voix Réelle Native (Conrad 👨 / Katja 👩 / Duo 🎙️)
+                // 1. Voix Réelle Studio (Conrad / Katja / Duo)
                 Tooltip(
                   message: 'Voix studio native : $voiceLabel (Toucher pour basculer)',
                   child: InkWell(
@@ -950,26 +977,39 @@ class _HomeScreenState extends State<HomeScreen> {
                       await TtsService.instance.setVoiceGenderPreference(next);
                       if (mounted) setState(() {});
                     },
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(16),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1),
+                        gradient: LinearGradient(
+                          colors: isDark
+                              ? const [Color(0xFF042F2E), Color(0xFF115E59)]
+                              : const [Color(0xFFE0F7F6), Color(0xFFCCFBF1)],
                         ),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: isDark ? const Color(0xFF14B8A6) : const Color(0xFF99F6E4),
+                          width: 1.2,
+                        ),
+                        boxShadow: [
+                          if (!isDark)
+                            BoxShadow(
+                              color: const Color(0xFF14B8A6).withValues(alpha: 0.15),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                        ],
                       ),
                       child: Row(
                         children: [
-                          Icon(voiceIcon, size: 14, color: AppColors.primary),
+                          Icon(voiceIcon, size: 14, color: isDark ? const Color(0xFF5EEAD4) : const Color(0xFF0F766E)),
                           const SizedBox(width: 4),
                           Text(
                             voiceLabel,
                             style: TextStyle(
-                              fontWeight: FontWeight.w800,
-                              fontSize: 11,
-                              color: isDark ? Colors.white70 : const Color(0xFF334155),
+                              fontWeight: FontWeight.w900,
+                              fontSize: 11.5,
+                              color: isDark ? const Color(0xFF5EEAD4) : const Color(0xFF0F766E),
                             ),
                           ),
                         ],
@@ -977,33 +1017,45 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 5),
-                // Gemmes (Ouvre la Boutique)
+                const SizedBox(width: 6),
+                // 2. Diamants (Boutique)
                 Tooltip(
                   message: 'Boutique Hoppla ! (Échanger mes diamants)',
                   child: InkWell(
                     onTap: () => ShopModal.show(context, onPurchased: _loadDashboardData),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(16),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF0C243B) : const Color(0xFFE0F2FE),
-                        borderRadius: BorderRadius.circular(14),
+                        gradient: LinearGradient(
+                          colors: isDark
+                              ? const [Color(0xFF1E1B4B), Color(0xFF312E81)]
+                              : const [Color(0xFFEFF6FF), Color(0xFFE0E7FF)],
+                        ),
+                        borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: const Color(0xFF0284C7).withValues(alpha: 0.45),
+                          color: isDark ? const Color(0xFF6366F1) : const Color(0xFFC7D2FE),
                           width: 1.2,
                         ),
+                        boxShadow: [
+                          if (!isDark)
+                            BoxShadow(
+                              color: const Color(0xFF6366F1).withValues(alpha: 0.15),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                        ],
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.diamond_rounded, size: 15, color: Color(0xFF0284C7)),
+                          const Icon(Icons.diamond_rounded, size: 15, color: Color(0xFF2563EB)),
                           const SizedBox(width: 4),
                           Text(
                             '$_totalGems',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.w900,
                               fontSize: 12,
-                              color: Color(0xFF0284C7),
+                              color: isDark ? const Color(0xFF93C5FD) : const Color(0xFF1E40AF),
                             ),
                           ),
                         ],
@@ -1011,16 +1063,29 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 5),
-                // XP du jour
+                const SizedBox(width: 6),
+                // 3. XP du jour
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                   decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF332005) : const Color(0xFFFEF3C7),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: const Color(0xFFF59E0B).withValues(alpha: 0.3),
+                    gradient: LinearGradient(
+                      colors: isDark
+                          ? const [Color(0xFF451A03), Color(0xFF78350F)]
+                          : const [Color(0xFFFEF3C7), Color(0xFFFDE68A)],
                     ),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: isDark ? const Color(0xFFF59E0B) : const Color(0xFFFCD34D),
+                      width: 1.2,
+                    ),
+                    boxShadow: [
+                      if (!isDark)
+                        BoxShadow(
+                          color: const Color(0xFFF59E0B).withValues(alpha: 0.2),
+                          blurRadius: 6,
+                          offset: const Offset(0, 2),
+                        ),
+                    ],
                   ),
                   child: Row(
                     children: [
@@ -1028,21 +1093,66 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(width: 2),
                       Text(
                         '$_todayXp XP',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w900,
                           fontSize: 11.5,
-                          color: Color(0xFFD97706),
+                          color: isDark ? const Color(0xFFFDE68A) : const Color(0xFFB45309),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 5),
-                // Badge Série de jours animé flamme
-                DuoStreakWidget(
-                  streakDays: _streakDays,
-                  isCompact: true,
-                  hasFreeze: _profile.gelSerieDisponible,
+                const SizedBox(width: 6),
+                // 4. Badge Série de flamme Duolingo
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5.5),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: isDark
+                          ? const [Color(0xFF431407), Color(0xFF7C2D12)]
+                          : const [Color(0xFFFFEDD5), Color(0xFFFED7AA)],
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: isDark ? const Color(0xFFEA580C) : const Color(0xFFFDBA74),
+                      width: 1.2,
+                    ),
+                    boxShadow: [
+                      if (!isDark)
+                        BoxShadow(
+                          color: const Color(0xFFEA580C).withValues(alpha: 0.2),
+                          blurRadius: 6,
+                          offset: const Offset(0, 2),
+                        ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.local_fire_department_rounded, size: 16, color: Color(0xFFEA580C)),
+                      const SizedBox(width: 3),
+                      Text(
+                        '$_streakDays',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 12,
+                          color: isDark ? const Color(0xFFFED7AA) : const Color(0xFFC2410C),
+                        ),
+                      ),
+                      if (_profile.gelSerieDisponible) ...[
+                        const SizedBox(width: 5),
+                        Container(
+                          padding: const EdgeInsets.all(2),
+                          decoration: BoxDecoration(
+                            color: isDark ? const Color(0xFF0C4A6E) : const Color(0xFFE0F2FE),
+                            shape: BoxShape.circle,
+                            border: Border.all(color: const Color(0xFF7DD3FC), width: 1),
+                          ),
+                          child: const Icon(Icons.ac_unit_rounded, size: 10, color: Color(0xFF0284C7)),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -1052,7 +1162,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Bandeau profil candidat et synchronisation Cloud Supabase
+  /// Bandeau profil candidat et synchronisation Cloud Supabase avec nuage 3D et bouton tactile
   Widget _buildCandidateCloudBanner({required bool isDark}) {
     return Consumer(
       builder: (context, ref, child) {
@@ -1060,35 +1170,62 @@ class _HomeScreenState extends State<HomeScreen> {
         final isAuth = authState.isAuthenticated;
 
         return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            color: isAuth
-                ? (isDark ? const Color(0xFF0F2E23) : const Color(0xFFECFDF5))
-                : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC)),
-            borderRadius: BorderRadius.circular(16),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: isAuth
+                  ? (isDark
+                      ? const [Color(0xFF064E3B), Color(0xFF065F46)]
+                      : const [Color(0xFFECFDF5), Color(0xFFD1FAE5)])
+                  : (isDark
+                      ? const [Color(0xFF0F2338), Color(0xFF1E293B)]
+                      : const [Color(0xFFEBF5FE), Color(0xFFE0F2FE)]),
+            ),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: isAuth
-                  ? AppColors.primary.withValues(alpha: 0.4)
-                  : (isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
+                  ? (isDark ? const Color(0xFF059669) : const Color(0xFFA7F3D0))
+                  : (isDark ? const Color(0xFF1E3A8A) : const Color(0xFFBAE6FD)),
+              width: 1.2,
             ),
+            boxShadow: [
+              if (!isDark)
+                BoxShadow(
+                  color: (isAuth ? const Color(0xFF10B981) : const Color(0xFF38BDF8)).withValues(alpha: 0.12),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
+                ),
+            ],
           ),
           child: Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(7),
-                decoration: BoxDecoration(
-                  color: isAuth
-                      ? AppColors.primary.withValues(alpha: 0.15)
-                      : Colors.grey.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
+              if (!isAuth)
+                Image.asset(
+                  'assets/images/cloud_3d.png',
+                  width: 44,
+                  height: 38,
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    padding: const EdgeInsets.all(7),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF38BDF8).withValues(alpha: 0.15),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.cloud_outlined, size: 22, color: Color(0xFF0284C7)),
+                  ),
+                )
+              else
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.cloud_done_rounded, size: 20, color: AppColors.primary),
                 ),
-                child: Icon(
-                  isAuth ? Icons.cloud_done_rounded : Icons.cloud_outlined,
-                  size: 20,
-                  color: isAuth ? AppColors.primary : (isDark ? Colors.grey.shade400 : Colors.grey.shade600),
-                ),
-              ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1098,11 +1235,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           ? 'Candidat : ${authState.candidateName}'
                           : 'Mode Hors-ligne (Invité)',
                       style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w800,
                         color: isDark ? Colors.white : const Color(0xFF0F172A),
                       ),
                     ),
+                    const SizedBox(height: 2),
                     Text(
                       isAuth
                           ? (authState.isSyncing
@@ -1111,7 +1249,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           : 'Connectez-vous pour synchroniser vos 1000+ phrases',
                       style: TextStyle(
                         fontSize: 11,
-                        color: isDark ? Colors.white60 : Colors.grey.shade600,
+                        color: isDark ? Colors.white70 : const Color(0xFF475569),
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
@@ -1128,17 +1267,42 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                 )
               else
-                ElevatedButton.icon(
-                  onPressed: () => context.push('/auth').then((_) => _loadDashboardData()),
-                  icon: const Icon(Icons.login_rounded, size: 14),
-                  label: const Text('Connexion', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    minimumSize: Size.zero,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                InkWell(
+                  onTap: () => context.push('/auth').then((_) => _loadDashboardData()),
+                  borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF10B981), Color(0xFF059669)],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      ),
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0xFF047857),
+                          offset: Offset(0, 3),
+                          blurRadius: 0,
+                        ),
+                      ],
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.login_rounded, size: 14, color: Colors.white),
+                        SizedBox(width: 5),
+                        Text(
+                          'Connexion',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                            letterSpacing: 0.2,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
             ],
@@ -1148,12 +1312,24 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Carrousel interactif horizontal du parcours d'apprentissage (Lots 1 à 30 avec jalons d'examen)
+  /// Carrousel interactif horizontal du parcours d'apprentissage (orbes circulaires pastel style inspiration)
   Widget _buildLearningPathCarousel({required bool isDark}) {
     if (_allPhrases.isEmpty) return const SizedBox.shrink();
 
     final totalBatches = (_allPhrases.length / 10).ceil().clamp(1, 100);
     final maxUnlockedBatch = _calculateUnlockedBatchIndex();
+
+    List<Color> getNodeGradient(int index) {
+      const palettes = [
+        [Color(0xFF34D399), Color(0xFF059669)], // L1: Mint / Emerald
+        [Color(0xFFA78BFA), Color(0xFF7C3AED)], // L2: Lavender / Purple
+        [Color(0xFF38BDF8), Color(0xFF0284C7)], // L3: Sky Blue
+        [Color(0xFFFB923C), Color(0xFFEA580C)], // L4: Sunset Orange
+        [Color(0xFFF472B6), Color(0xFFDB2777)], // L5: Pink Rose
+        [Color(0xFF2DD4BF), Color(0xFF0D9488)], // L6: Cyan Teal
+      ];
+      return palettes[index % palettes.length];
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1163,32 +1339,42 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.route_rounded, size: 18, color: AppColors.primary),
-                const SizedBox(width: 6),
+                const Icon(Icons.alt_route_rounded, size: 20, color: Color(0xFF10B981)),
+                const SizedBox(width: 7),
                 Text(
                   'Mon Parcours',
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w900,
                     color: isDark ? Colors.white : const Color(0xFF0F172A),
-                    letterSpacing: 0.3,
+                    letterSpacing: 0.2,
                   ),
                 ),
               ],
             ),
-            Text(
-              'Lot ${_currentBatchIndex + 1} / $totalBatches',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF064E3B) : const Color(0xFFD1FAE5),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: isDark ? const Color(0xFF059669) : const Color(0xFFA7F3D0),
+                ),
+              ),
+              child: Text(
+                'Lot ${_currentBatchIndex + 1} / $totalBatches',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w900,
+                  color: isDark ? const Color(0xFFA7F3D0) : const Color(0xFF065F46),
+                ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         SizedBox(
-          height: 62,
+          height: 84,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
@@ -1216,7 +1402,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 return Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 8),
                     InkWell(
                       onTap: () {
                         if (!isPalierUnlocked) {
@@ -1247,22 +1433,37 @@ class _HomeScreenState extends State<HomeScreen> {
                           if (mounted) _loadDashboardData();
                         });
                       },
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(18),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                        width: 84,
+                        height: 64,
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                         decoration: BoxDecoration(
-                          color: isPassed
-                              ? (isDark ? const Color(0xFF14301E) : const Color(0xFFDCFCE7))
-                              : (isPalierUnlocked
-                                  ? (isDark ? const Color(0xFF332005) : const Color(0xFFFEF3C7))
-                                  : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9))),
-                          borderRadius: BorderRadius.circular(16),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: isPassed
+                                ? (isDark ? const [Color(0xFF064E3B), Color(0xFF065F46)] : const [Color(0xFFDCFCE7), Color(0xFFBBF7D0)])
+                                : (isPalierUnlocked
+                                    ? (isDark ? const [Color(0xFF451A03), Color(0xFF78350F)] : const [Color(0xFFFFFBEB), Color(0xFFFEF3C7)])
+                                    : (isDark ? const [Color(0xFF1E293B), Color(0xFF0F172A)] : const [Color(0xFFF8FAFC), Color(0xFFF1F5F9)])),
+                          ),
+                          borderRadius: BorderRadius.circular(18),
                           border: Border.all(
                             color: isPassed
-                                ? AppColors.primary
-                                : (isPalierUnlocked ? const Color(0xFFF59E0B) : Colors.transparent),
+                                ? const Color(0xFF10B981)
+                                : (isPalierUnlocked ? const Color(0xFFF59E0B) : const Color(0xFFCBD5E1)),
                             width: 1.5,
                           ),
+                          boxShadow: isPalierUnlocked
+                              ? [
+                                  BoxShadow(
+                                    color: const Color(0xFFF59E0B).withValues(alpha: 0.25),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ]
+                              : null,
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -1270,32 +1471,34 @@ class _HomeScreenState extends State<HomeScreen> {
                             Icon(
                               isPassed
                                   ? Icons.workspace_premium_rounded
-                                  : (isPalierUnlocked ? Icons.school_rounded : Icons.lock_rounded),
-                              size: 18,
+                                  : (isPalierUnlocked ? Icons.lock_rounded : Icons.lock_outline_rounded),
+                              size: 20,
                               color: isPassed
-                                  ? AppColors.primary
+                                  ? const Color(0xFF10B981)
                                   : (isPalierUnlocked ? const Color(0xFFD97706) : const Color(0xFF94A3B8)),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               'Examen P$palierIndex',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 10.5,
                                 fontWeight: FontWeight.w900,
                                 color: isPassed
-                                    ? AppColors.primary
-                                    : (isPalierUnlocked ? const Color(0xFFD97706) : const Color(0xFF94A3B8)),
+                                    ? const Color(0xFF065F46)
+                                    : (isPalierUnlocked ? const Color(0xFF78350F) : const Color(0xFF64748B)),
                               ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ],
                         ),
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 8),
                   ],
                 );
               }
-              return const SizedBox(width: 6);
+              return const SizedBox(width: 8);
             },
             itemBuilder: (context, index) {
               final isCurrent = index == _currentBatchIndex;
@@ -1307,97 +1510,121 @@ class _HomeScreenState extends State<HomeScreen> {
                 final prog = _userProgress[p.id];
                 return prog != null && (prog.level > 0 || prog.reps > 0);
               }).length;
-              final isCompleted = completedCount >= batchPhrases.length && batchPhrases.isNotEmpty;
+
+              final orbColors = isUnlocked
+                  ? getNodeGradient(index)
+                  : (isDark
+                      ? const [Color(0xFF334155), Color(0xFF1E293B)]
+                      : const [Color(0xFFE2E8F0), Color(0xFFCBD5E1)]);
 
               return InkWell(
                 onTap: () => _selectBatch(index),
-                borderRadius: BorderRadius.circular(16),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: 72,
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: isCurrent
-                        ? (isDark ? const Color(0xFF0F3622) : const Color(0xFFDCFCE7))
-                        : (isCompleted
-                            ? (isDark ? const Color(0xFF14241B) : const Color(0xFFF0FDF4))
-                            : (isUnlocked
-                                ? (isDark ? AppColors.surfaceDark : Colors.white)
-                                : (isDark ? const Color(0xFF131D26) : const Color(0xFFF1F5F9)))),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: isCurrent
-                          ? AppColors.primary
-                          : (isCompleted
-                              ? AppColors.primary.withValues(alpha: 0.4)
-                              : (isUnlocked
-                                  ? (isDark ? AppColors.borderDark : const Color(0xFFCBD5E1))
-                                  : Colors.transparent)),
-                      width: isCurrent ? 2.0 : 1.0,
-                    ),
-                    boxShadow: isCurrent
-                        ? [
-                            BoxShadow(
-                              color: AppColors.primary.withValues(alpha: 0.3),
-                              blurRadius: 6,
-                              offset: const Offset(0, 2),
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          if (isCompleted)
-                            const Icon(Icons.check_circle_rounded, size: 14, color: AppColors.primary)
-                          else if (index >= 3 && !SubscriptionService.instance.isPremium)
-                            const Icon(Icons.workspace_premium_rounded, size: 14, color: Color(0xFFF59E0B))
-                          else if (!isUnlocked)
-                            const Icon(Icons.lock_rounded, size: 14, color: Color(0xFF94A3B8))
-                          else if (isCurrent)
-                            const Icon(Icons.play_circle_fill_rounded, size: 14, color: AppColors.primary)
-                          else
-                            const Icon(Icons.circle_outlined, size: 12, color: Color(0xFF64748B)),
-                          const SizedBox(width: 3),
-                          Text(
-                            'L${index + 1}',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w900,
-                              color: isCurrent
-                                  ? AppColors.primary
-                                  : (isCompleted
-                                      ? AppColors.primary
-                                      : ((index >= 3 && !SubscriptionService.instance.isPremium)
-                                          ? const Color(0xFFF59E0B)
-                                          : (isUnlocked
-                                              ? (isDark ? Colors.white : const Color(0xFF0F172A))
-                                              : const Color(0xFF94A3B8)))),
-                            ),
+                borderRadius: BorderRadius.circular(34),
+                child: Center(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 240),
+                    curve: Curves.easeOutCubic,
+                    width: isCurrent ? 68 : 62,
+                    height: isCurrent ? 68 : 62,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        colors: orbColors,
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      border: isCurrent
+                          ? Border.all(color: Colors.white, width: 2.8)
+                          : null,
+                      boxShadow: [
+                        if (isCurrent) ...[
+                          BoxShadow(
+                            color: orbColors[0].withValues(alpha: 0.55),
+                            blurRadius: 16,
+                            spreadRadius: 2,
+                          ),
+                          BoxShadow(
+                            color: orbColors[1].withValues(alpha: 0.4),
+                            blurRadius: 8,
+                            offset: const Offset(0, 4),
+                          ),
+                        ] else if (isUnlocked && !isDark) ...[
+                          BoxShadow(
+                            color: orbColors[0].withValues(alpha: 0.28),
+                            blurRadius: 8,
+                            offset: const Offset(0, 3),
                           ),
                         ],
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        (index >= 3 && !SubscriptionService.instance.isPremium) ? 'PRO' : '$completedCount/10',
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          color: (index >= 3 && !SubscriptionService.instance.isPremium)
-                              ? const Color(0xFFF59E0B)
-                              : (isCurrent
-                                  ? AppColors.primary
-                                  : (isCompleted
-                                      ? AppColors.primary.withValues(alpha: 0.8)
-                                      : (isUnlocked
-                                          ? (isDark ? Colors.white60 : const Color(0xFF64748B))
-                                          : const Color(0xFF94A3B8)))),
+                      ],
+                    ),
+                    child: Stack(
+                      children: [
+                        // Reflet brillant haut de l'orbe
+                        if (isUnlocked)
+                          Positioned(
+                            top: 3,
+                            left: 10,
+                            right: 10,
+                            height: 18,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    Colors.white.withValues(alpha: 0.45),
+                                    Colors.white.withValues(alpha: 0.0),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              if (!isUnlocked)
+                                const Icon(Icons.lock_rounded, size: 18, color: Color(0xFF64748B))
+                              else ...[
+                                Text(
+                                  'L${index + 1}',
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w900,
+                                    color: Colors.white,
+                                    letterSpacing: 0.3,
+                                    shadows: [
+                                      Shadow(
+                                        color: Colors.black26,
+                                        offset: Offset(0, 1),
+                                        blurRadius: 2,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(height: 1),
+                                Text(
+                                  (index >= 3 && !SubscriptionService.instance.isPremium) ? 'PRO' : '$completedCount/10',
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800,
+                                    color: Colors.white.withValues(alpha: 0.95),
+                                    shadows: const [
+                                      Shadow(
+                                        color: Colors.black26,
+                                        offset: Offset(0, 1),
+                                        blurRadius: 1,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               );
@@ -1408,7 +1635,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Grande Carte Héros : Lot Actif (Lot X) avec statut clair, barre de progression et boutons directs
+  /// Grande Carte Héros : Lot Actif (Lot X) avec bordure irisée pastel, mascotte 3D et boutons d'action vibrants
   Widget _buildHeroBatchCard({required bool isDark}) {
     if (_todayTenPhrases.isEmpty) return const SizedBox.shrink();
 
@@ -1437,6 +1664,23 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return CustomCard(
       padding: const EdgeInsets.all(18),
+      borderRadius: 26,
+      borderWidth: 1.8,
+      borderGradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: isDark
+            ? const [Color(0xFF059669), Color(0xFF2563EB), Color(0xFF7C3AED), Color(0xFFDB2777)]
+            : const [Color(0xFF6EE7B7), Color(0xFF93C5FD), Color(0xFFC4B5FD), Color(0xFFF9A8D4)],
+      ),
+      customShadow: [
+        if (!isDark)
+          BoxShadow(
+            color: const Color(0xFF818CF8).withValues(alpha: 0.14),
+            blurRadius: 26,
+            offset: const Offset(0, 8),
+          ),
+      ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1446,23 +1690,24 @@ class _HomeScreenState extends State<HomeScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF1B3828) : AppColors.primaryLight,
-                  borderRadius: BorderRadius.circular(12),
+                  color: isDark ? const Color(0xFF064E3B) : const Color(0xFFD1FAE5),
+                  borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: AppColors.primary.withValues(alpha: 0.35),
+                    color: isDark ? const Color(0xFF059669) : const Color(0xFFA7F3D0),
+                    width: 1.2,
                   ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.explore_rounded, size: 15, color: AppColors.primary),
+                    const Icon(Icons.explore_rounded, size: 15, color: Color(0xFF059669)),
                     const SizedBox(width: 6),
                     Text(
                       'LOT $batchNum SUR $totalBatches',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 11.5,
                         fontWeight: FontWeight.w900,
-                        color: isDark ? AppColors.primaryLight : AppColors.primaryDark,
+                        color: isDark ? const Color(0xFFA7F3D0) : const Color(0xFF065F46),
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -1472,15 +1717,19 @@ class _HomeScreenState extends State<HomeScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
-                  color: isDark ? AppColors.surfaceDark : const Color(0xFFF1F5F9),
-                  borderRadius: BorderRadius.circular(12),
+                  color: isDark ? const Color(0xFF2E1065) : const Color(0xFFEDE9FE),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: isDark ? const Color(0xFF7C3AED) : const Color(0xFFDDD6FE),
+                    width: 1.2,
+                  ),
                 ),
                 child: Text(
                   'Phrases $startPhraseNum-$endPhraseNum',
                   style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: isDark ? const Color(0xFFDDD6FE) : const Color(0xFF6D28D9),
                   ),
                 ),
               ),
@@ -1489,11 +1738,17 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 14),
           Row(
             children: [
-              MascotWidget(
-                mood: needsPalierExam
-                    ? MascotMood.thinking
-                    : (isBatchCompleted ? MascotMood.celebrating : MascotMood.happy),
-                size: 74,
+              Image.asset(
+                'assets/images/squirrel_3d.png',
+                width: 92,
+                height: 92,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) => MascotWidget(
+                  mood: needsPalierExam
+                      ? MascotMood.thinking
+                      : (isBatchCompleted ? MascotMood.celebrating : MascotMood.happy),
+                  size: 78,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -1507,7 +1762,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ? 'Lot $batchNum complété ! 🎉'
                               : 'Objectif : Lot $batchNum'),
                       style: TextStyle(
-                        fontSize: 17,
+                        fontSize: 18,
                         fontWeight: FontWeight.w900,
                         color: isDark ? Colors.white : const Color(0xFF0F172A),
                       ),
@@ -1520,9 +1775,33 @@ class _HomeScreenState extends State<HomeScreen> {
                               ? 'Toutes les phrases sont au vert !'
                               : '$completedCount sur 10 phrases maîtrisées'),
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 12.5,
                         fontWeight: FontWeight.w600,
-                        color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                        color: isDark ? AppColors.textSecondaryDark : const Color(0xFF64748B),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Container(
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(5),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: FractionallySizedBox(
+                            widthFactor: progressFraction.clamp(0.0, 1.0),
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [Color(0xFF34D399), Color(0xFF10B981)],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -1530,38 +1809,39 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(
-              value: progressFraction,
-              minHeight: 8,
-              backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
-              valueColor: AlwaysStoppedAnimation<Color>(
-                needsPalierExam
-                    ? Colors.amber
-                    : (isBatchCompleted ? const Color(0xFFFF9600) : AppColors.primary),
-              ),
-            ),
-          ),
           const SizedBox(height: 16),
-          // Gros bouton d'action principal
+          // Gros bouton d'action principal tactile 3D Duolingo
           SizedBox(
             width: double.infinity,
             child: DuoButton(
               label: needsPalierExam
-                  ? '🎓 GRAND EXAMEN DU PALIER $palierIndex (20/30 requis)'
+                  ? 'GRAND EXAMEN DU PALIER $palierIndex'
                   : (isBatchCompleted
-                      ? '🏆 DÉFI MASTER XP (Valider le Lot $batchNum)'
+                      ? 'DÉFI MASTER XP (LOT $batchNum)'
                       : (completedCount > 0
-                          ? '▶️ CONTINUER LE LOT $batchNum ($completedCount/10)'
-                          : '🚀 COMMENCER LE LOT $batchNum')),
+                          ? 'CONTINUER LE LOT $batchNum ($completedCount/10)'
+                          : 'COMMENCER LE LOT $batchNum')),
               variant: (needsPalierExam || isBatchCompleted)
                   ? DuoButtonVariant.secondary
                   : DuoButtonVariant.primary,
-              icon: needsPalierExam
-                  ? Icons.school_rounded
-                  : (isBatchCompleted ? Icons.workspace_premium_rounded : Icons.play_arrow_rounded),
+              customGradient: const LinearGradient(
+                colors: [Color(0xFF34D399), Color(0xFF10B981), Color(0xFF059669)],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
+              customShadowColor: const Color(0xFF047857),
+              borderRadius: 28,
+              height: 56,
+              depth: 5,
+              showGloss: true,
+              leadingWidget: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.play_arrow_rounded, color: Colors.white, size: 24),
+                  SizedBox(width: 4),
+                  Text('🚀', style: TextStyle(fontSize: 16)),
+                ],
+              ),
               onPressed: () async {
                 await TtsService.instance.stop();
                 if (!mounted) return;
@@ -1597,16 +1877,22 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
           ),
-          const SizedBox(height: 10),
-          // Barre d'actions rapides (3 pilules d'action avec icônes élégantes)
+          const SizedBox(height: 12),
+          // Barre d'actions rapides (3 pilules d'action vibrantes style inspiration)
           Row(
             children: [
               Expanded(
                 child: _buildQuickActionPill(
                   isDark: isDark,
                   iconData: Icons.auto_stories_rounded,
-                  iconColor: AppColors.primary,
                   label: 'Apprendre',
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFA78BFA), Color(0xFF8B5CF6)],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
+                  shadowColor: const Color(0xFF6D28D9),
+                  textColor: Colors.white,
                   onTap: () async {
                     if (_currentBatchIndex >= 3 && !SubscriptionService.instance.isPremium) {
                       final res = await PremiumPaywallModal.show(
@@ -1631,9 +1917,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: _buildQuickActionPill(
                   isDark: isDark,
                   iconData: _isAutoPlayingBatch ? Icons.stop_circle_rounded : Icons.headphones_rounded,
-                  iconColor: const Color(0xFF0284C7),
                   label: _isAutoPlayingBatch ? 'Arrêter' : 'Écoute auto',
                   isActive: _isAutoPlayingBatch,
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF38BDF8), Color(0xFF0284C7)],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
+                  shadowColor: const Color(0xFF0369A1),
+                  textColor: Colors.white,
                   onTap: _toggleAutoPlayBatch,
                 ),
               ),
@@ -1642,8 +1934,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: _buildQuickActionPill(
                   isDark: isDark,
                   iconData: needsPalierExam ? Icons.school_rounded : Icons.bolt_rounded,
-                  iconColor: needsPalierExam ? const Color(0xFFEA580C) : const Color(0xFFD97706),
                   label: needsPalierExam ? 'Examen' : 'Master XP',
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFFBBF24), Color(0xFFF59E0B)],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
+                  shadowColor: const Color(0xFFB45309),
+                  textColor: Colors.white,
                   onTap: () async {
                     await TtsService.instance.stop();
                     if (!mounted) return;
@@ -1669,8 +1967,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-
-
   Widget _buildQuickActionPill({
     required bool isDark,
     required IconData iconData,
@@ -1678,23 +1974,40 @@ class _HomeScreenState extends State<HomeScreen> {
     required String label,
     required VoidCallback onTap,
     bool isActive = false,
+    Gradient? gradient,
+    Color? shadowColor,
+    Color? textColor,
   }) {
-    final effectiveIconColor = iconColor ?? (isActive ? Colors.redAccent : AppColors.primary);
+    final effectiveTextColor = textColor ?? (isDark ? Colors.white70 : Colors.black87);
+    final effectiveShadow = shadowColor ?? const Color(0xFFCBD5E1);
+
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 9),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: isActive
-              ? (isDark ? const Color(0xFF2E1B1B) : const Color(0xFFFEE2E2))
-              : (isDark ? AppColors.surfaceDark : const Color(0xFFF8FAFC)),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: isActive
-                ? Colors.redAccent
-                : (isDark ? AppColors.borderDark : AppColors.borderLight),
-          ),
+          color: gradient == null
+              ? (isActive
+                  ? (isDark ? const Color(0xFF2E1B1B) : const Color(0xFFFEE2E2))
+                  : (isDark ? AppColors.surfaceDark : const Color(0xFFF8FAFC)))
+              : null,
+          gradient: gradient,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            if (shadowColor != null)
+              BoxShadow(
+                color: effectiveShadow,
+                offset: const Offset(0, 3.5),
+                blurRadius: 0,
+              )
+            else if (!isDark)
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                offset: const Offset(0, 2),
+                blurRadius: 4,
+              ),
+          ],
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -1702,17 +2015,15 @@ class _HomeScreenState extends State<HomeScreen> {
             Icon(
               iconData,
               size: 16,
-              color: isActive ? Colors.redAccent : effectiveIconColor,
+              color: gradient != null ? Colors.white : (isActive ? Colors.redAccent : (iconColor ?? AppColors.primary)),
             ),
             const SizedBox(width: 6),
             Text(
               label,
               style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                color: isActive
-                    ? Colors.redAccent
-                    : (isDark ? Colors.white70 : Colors.black87),
+                fontSize: 12,
+                fontWeight: FontWeight.w900,
+                color: gradient != null ? Colors.white : (isActive ? Colors.redAccent : effectiveTextColor),
               ),
             ),
           ],
@@ -1770,18 +2081,25 @@ class _HomeScreenState extends State<HomeScreen> {
     final lotC = lotA + 2;
 
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: isDark ? AppColors.surfaceDark : Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(
           color: isExamPassed
-              ? AppColors.primary.withValues(alpha: 0.4)
+              ? AppColors.primary.withValues(alpha: 0.5)
               : (are30PhrasesCompleted
-                  ? const Color(0xFFF59E0B).withValues(alpha: 0.5)
-                  : (isDark ? AppColors.borderDark : AppColors.borderLight)),
-          width: 1.2,
+                  ? const Color(0xFFF59E0B).withValues(alpha: 0.6)
+                  : (isDark ? const Color(0xFF312E81).withValues(alpha: 0.6) : const Color(0xFFC7D2FE))),
+          width: 1.6,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF6366F1).withValues(alpha: 0.06),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1790,14 +2108,18 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
                   color: isExamPassed
                       ? (isDark ? const Color(0xFF14301E) : const Color(0xFFDCFCE7))
                       : (are30PhrasesCompleted
                           ? (isDark ? const Color(0xFF332005) : const Color(0xFFFEF3C7))
-                          : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9))),
-                  borderRadius: BorderRadius.circular(10),
+                          : (isDark ? const Color(0xFF1E1B4B) : const Color(0xFFEEF2FF))),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: isDark ? Colors.transparent : const Color(0xFFC7D2FE).withValues(alpha: 0.6),
+                    width: 1,
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -1806,12 +2128,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       isExamPassed
                           ? Icons.workspace_premium_rounded
                           : (are30PhrasesCompleted ? Icons.school_rounded : Icons.lock_rounded),
-                      size: 14,
+                      size: 13,
                       color: isExamPassed
                           ? AppColors.primary
-                          : (are30PhrasesCompleted ? const Color(0xFFD97706) : const Color(0xFF94A3B8)),
+                          : (are30PhrasesCompleted ? const Color(0xFFD97706) : const Color(0xFF4338CA)),
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 5),
                     Text(
                       'PALIER $palierIndex',
                       style: TextStyle(
@@ -1819,7 +2141,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         fontWeight: FontWeight.w900,
                         color: isExamPassed
                             ? AppColors.primary
-                            : (are30PhrasesCompleted ? const Color(0xFFD97706) : const Color(0xFF94A3B8)),
+                            : (are30PhrasesCompleted ? const Color(0xFFD97706) : const Color(0xFF312E81)),
                         letterSpacing: 0.4,
                       ),
                     ),
@@ -1827,21 +2149,25 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
                   color: isExamPassed
                       ? AppColors.primary.withValues(alpha: 0.12)
-                      : (lastScore != null ? Colors.red.withValues(alpha: 0.12) : (isDark ? AppColors.surfaceDark : const Color(0xFFF1F5F9))),
-                  borderRadius: BorderRadius.circular(8),
+                      : (lastScore != null
+                          ? Colors.red.withValues(alpha: 0.12)
+                          : (isDark ? const Color(0xFF1E1B4B) : const Color(0xFFEEF2FF))),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
                   lastScore != null ? '$lastScore/30 pts' : 'Seuil 20/30',
                   style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w900,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
                     color: isExamPassed
                         ? AppColors.primary
-                        : (lastScore != null ? Colors.redAccent : (isDark ? Colors.white60 : const Color(0xFF64748B))),
+                        : (lastScore != null
+                            ? Colors.redAccent
+                            : (isDark ? const Color(0xFFA5B4FC) : const Color(0xFF4338CA))),
                   ),
                 ),
               ),
@@ -1871,15 +2197,15 @@ class _HomeScreenState extends State<HomeScreen> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(10),
             child: LinearProgressIndicator(
               value: palierPhrases.isNotEmpty ? (completedInPalier / palierPhrases.length).clamp(0.0, 1.0) : 0.0,
-              minHeight: 5,
-              backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+              minHeight: 7,
+              backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFEEF2F6),
               valueColor: AlwaysStoppedAnimation<Color>(
-                isExamPassed ? AppColors.primary : (are30PhrasesCompleted ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8)),
+                isExamPassed ? AppColors.primary : (are30PhrasesCompleted ? const Color(0xFFF59E0B) : const Color(0xFF6366F1)),
               ),
             ),
           ),
@@ -2039,16 +2365,23 @@ class _HomeScreenState extends State<HomeScreen> {
     final currentLotNum = _currentBatchIndex + 1;
 
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: isDark ? AppColors.surfaceDark : Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(
           color: realErrorPhrases.isNotEmpty
-              ? const Color(0xFFF59E0B).withValues(alpha: 0.5)
-              : (isDark ? AppColors.borderDark : AppColors.borderLight),
-          width: 1.2,
+              ? const Color(0xFFF59E0B).withValues(alpha: 0.6)
+              : (isDark ? AppColors.borderDark : const Color(0xFFBAE6FD)),
+          width: 1.6,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF0284C7).withValues(alpha: 0.06),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2057,10 +2390,14 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
                   color: isDark ? const Color(0xFF0C243B) : const Color(0xFFE0F2FE),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: isDark ? Colors.transparent : const Color(0xFFBAE6FD).withValues(alpha: 0.6),
+                    width: 1,
+                  ),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
@@ -2080,17 +2417,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
                   color: realErrorPhrases.isNotEmpty
                       ? const Color(0xFFFEF3C7)
                       : (isDark ? const Color(0xFF14301E) : const Color(0xFFDCFCE7)),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
                   realErrorPhrases.isNotEmpty ? '${realErrorPhrases.length} erreurs' : '✨ Au top',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: FontWeight.w900,
                     color: realErrorPhrases.isNotEmpty ? const Color(0xFFB45309) : AppColors.primary,
                   ),
@@ -2122,13 +2459,13 @@ class _HomeScreenState extends State<HomeScreen> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(10),
             child: LinearProgressIndicator(
               value: realErrorPhrases.isEmpty ? 1.0 : (1.0 - (realErrorPhrases.length / poolPhrases.length.clamp(1, 100))).clamp(0.1, 1.0),
-              minHeight: 5,
-              backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+              minHeight: 7,
+              backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFEEF2F6),
               valueColor: AlwaysStoppedAnimation<Color>(
                 realErrorPhrases.isNotEmpty ? const Color(0xFFF59E0B) : const Color(0xFF0284C7),
               ),
