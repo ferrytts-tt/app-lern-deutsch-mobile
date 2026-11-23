@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,7 +14,6 @@ import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/duo_button.dart';
 import '../../../core/widgets/duo_confetti.dart';
 import '../../../core/widgets/floating_widget.dart';
-import '../../../core/widgets/flying_rewards_overlay.dart';
 import '../../../core/widgets/german_text_annotator.dart';
 import '../../../core/widgets/arabic_text_view.dart';
 import '../../../core/widgets/mascot_widget.dart';
@@ -30,6 +28,7 @@ import '../../raetsel/domain/raetsel_manager.dart';
 import '../../shop/presentation/shop_modal.dart';
 import '../../../core/services/subscription_service.dart';
 import '../../subscription/presentation/premium_paywall_modal.dart';
+import 'widgets/duo_winding_path.dart';
 
 class _DailyQuestItem {
   final String id;
@@ -781,19 +780,55 @@ class _HomeScreenState extends State<HomeScreen> {
                     // 1.1 Bandeau Candidat & Synchronisation Cloud
                     _buildCandidateCloudBanner(isDark: isDark),
 
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
 
-                    // 2. Mon Parcours : Carrousel interactif des lots avec jalons d'examen
-                    _buildLearningPathCarousel(isDark: isDark),
+                    // 2. Sentier d'Aventure Sinueux (Iconic Winding Path Duolingo)
+                    DuoWindingPath(
+                      totalBatches: (_allPhrases.length / 10).ceil().clamp(1, 100),
+                      currentBatchIndex: _currentBatchIndex,
+                      maxUnlockedBatch: _calculateUnlockedBatchIndex(),
+                      allPhrases: _allPhrases,
+                      userProgress: _userProgress,
+                      isPalierExamPassed: (pIndex) => MediaUnlockManager.isPalierExamPassed(pIndex, _prefs),
+                      isPalierReadyForExam: (pIndex) => _isPalierReadyForExam(pIndex),
+                      onSelectLot: (lotIndex) => _selectBatch(lotIndex),
+                      onStartLot: (lotIndex) {
+                        _selectBatch(lotIndex);
+                        final ids = _todayTenPhrases.map((p) => p.id).toList();
+                        context.push('/session', extra: ids.isNotEmpty ? ids : null).then((_) {
+                          if (mounted) _loadDashboardData();
+                        });
+                      },
+                      onOpenExam: (palierIndex) {
+                        final palierStart = (palierIndex - 1) * 30;
+                        final palierEnd = (palierIndex * 30).clamp(0, _allPhrases.length);
+                        final palierPhrases = _allPhrases.sublist(palierStart, palierEnd);
+                        final bool isReady = _isPalierReadyForExam(palierIndex);
+                        final bool isPassed = MediaUnlockManager.isPalierExamPassed(palierIndex, _prefs);
 
-                    const SizedBox(height: 14),
+                        if (!isReady && !isPassed) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Examen P$palierIndex verrouillé 🔒. Termine d\'abord toutes les phrases du Palier $palierIndex.'),
+                              behavior: SnackBarBehavior.floating,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                          );
+                          return;
+                        }
 
-                    // 3. Grande Carte Héros : Lot Actif (Lot X) avec progression X/10, Mascot et tactile DuoButton
-                    _buildHeroBatchCard(isDark: isDark),
+                        context.push('/palier-exam?palier=$palierIndex', extra: palierPhrases).then((_) {
+                          if (mounted) _loadDashboardData();
+                        });
+                      },
+                      onClaimChest: _claimDailyChest,
+                      isChestClaimedToday: _isChestClaimedToday,
+                      isDark: isDark,
+                    ),
 
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
 
-                    // 4. Bento Hub : Grand Examen de Palier (20/30) & Répétitions SRS côté à côté
+                    // 3. Bento Hub : Grand Examen de Palier (20/30) & Répétitions SRS côté à côté
                     _buildBentoActionHub(isDark: isDark),
 
                     const SizedBox(height: 14),
@@ -875,9 +910,42 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
 
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 80),
                   ],
                 ),
+              ),
+            ),
+          ),
+        ),
+        // Bouton Flottant Rapide "COMMENCER LE LOT X"
+        Positioned(
+          left: 20,
+          right: 20,
+          bottom: 14,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: DuoButton(
+                label: 'COMMENCER LE LOT ${_currentBatchIndex + 1}',
+                icon: Icons.play_arrow_rounded,
+                variant: DuoButtonVariant.primary,
+                showGloss: true,
+                height: 54,
+                depth: 5,
+                leadingWidget: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.play_arrow_rounded, color: Colors.white, size: 22),
+                    SizedBox(width: 4),
+                    Text('🚀', style: TextStyle(fontSize: 16)),
+                  ],
+                ),
+                onPressed: () {
+                  final ids = _todayTenPhrases.map((p) => p.id).toList();
+                  context.push('/session', extra: ids.isNotEmpty ? ids : null).then((_) {
+                    if (mounted) _loadDashboardData();
+                  });
+                },
               ),
             ),
           ),
@@ -1324,736 +1392,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         );
       },
-    );
-  }
-
-  /// Carrousel interactif horizontal du parcours d'apprentissage (orbes circulaires pastel style inspiration)
-  Widget _buildLearningPathCarousel({required bool isDark}) {
-    if (_allPhrases.isEmpty) return const SizedBox.shrink();
-
-    final totalBatches = (_allPhrases.length / 10).ceil().clamp(1, 100);
-    final maxUnlockedBatch = _calculateUnlockedBatchIndex();
-
-    List<Color> getNodeGradient(int index) {
-      const palettes = [
-        [Color(0xFF34D399), Color(0xFF059669)], // L1: Mint / Emerald
-        [Color(0xFFA78BFA), Color(0xFF7C3AED)], // L2: Lavender / Purple
-        [Color(0xFF38BDF8), Color(0xFF0284C7)], // L3: Sky Blue
-        [Color(0xFFFB923C), Color(0xFFEA580C)], // L4: Sunset Orange
-        [Color(0xFFF472B6), Color(0xFFDB2777)], // L5: Pink Rose
-        [Color(0xFF2DD4BF), Color(0xFF0D9488)], // L6: Cyan Teal
-      ];
-      return palettes[index % palettes.length];
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.alt_route_rounded, size: 20, color: Color(0xFF10B981)),
-                const SizedBox(width: 7),
-                Text(
-                  'Mon Parcours',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white : const Color(0xFF0F172A),
-                    letterSpacing: 0.2,
-                  ),
-                ),
-              ],
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
-              decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF064E3B) : const Color(0xFFD1FAE5),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: isDark ? const Color(0xFF059669) : const Color(0xFFA7F3D0),
-                ),
-              ),
-              child: Text(
-                'Lot ${_currentBatchIndex + 1} / $totalBatches',
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w900,
-                  color: isDark ? const Color(0xFFA7F3D0) : const Color(0xFF065F46),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        SizedBox(
-          height: 84,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            itemCount: totalBatches,
-            separatorBuilder: (_, index) {
-              final isPalierEnd = (index + 1) % 3 == 0;
-              if (isPalierEnd) {
-                final palierIndex = (index + 1) ~/ 3;
-                final isPassed = MediaUnlockManager.isPalierExamPassed(palierIndex, _prefs);
-
-                final palierStart = (palierIndex - 1) * 30;
-                final palierEnd = (palierIndex * 30).clamp(0, _allPhrases.length);
-                final palierPhrases = _allPhrases.sublist(palierStart, palierEnd);
-                final completedInPalier = palierPhrases.where((p) {
-                  final prog = _userProgress[p.id];
-                  return prog != null && (prog.level > 0 || prog.reps > 0);
-                }).length;
-                final bool are30PhrasesCompleted = _isPalierReadyForExam(palierIndex);
-                final bool isPalierUnlocked = isPassed || are30PhrasesCompleted;
-
-                final lotA = (palierIndex - 1) * 3 + 1;
-                final lotB = lotA + 1;
-                final lotC = lotA + 2;
-
-                return Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const SizedBox(width: 8),
-                    InkWell(
-                      onTap: () {
-                        if (!isPalierUnlocked) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Row(
-                                children: [
-                                  const Icon(Icons.lock_rounded, color: Colors.orangeAccent),
-                                  const SizedBox(width: 10),
-                                  Expanded(
-                                    child: Text(
-                                      'Examen P$palierIndex verrouillé 🔒. Validez d\'abord les Lots L$lotA, L$lotB et L$lotC ($completedInPalier/30 phrases terminées).',
-                                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              backgroundColor: const Color(0xFF0F172A),
-                              behavior: SnackBarBehavior.floating,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                              duration: const Duration(seconds: 3),
-                            ),
-                          );
-                          return;
-                        }
-
-                        context.push('/palier-exam?palier=$palierIndex', extra: palierPhrases).then((_) {
-                          if (mounted) _loadDashboardData();
-                        });
-                      },
-                      borderRadius: BorderRadius.circular(18),
-                      child: Container(
-                        width: 84,
-                        height: 64,
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: isPassed
-                                ? (isDark ? const [Color(0xFF064E3B), Color(0xFF065F46)] : const [Color(0xFFDCFCE7), Color(0xFFBBF7D0)])
-                                : (isPalierUnlocked
-                                    ? (isDark ? const [Color(0xFF451A03), Color(0xFF78350F)] : const [Color(0xFFFFFBEB), Color(0xFFFEF3C7)])
-                                    : (isDark ? const [Color(0xFF1E293B), Color(0xFF0F172A)] : const [Color(0xFFF8FAFC), Color(0xFFF1F5F9)])),
-                          ),
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(
-                            color: isPassed
-                                ? const Color(0xFF10B981)
-                                : (isPalierUnlocked ? const Color(0xFFF59E0B) : const Color(0xFFCBD5E1)),
-                            width: 1.5,
-                          ),
-                          boxShadow: isPalierUnlocked
-                              ? [
-                                  BoxShadow(
-                                    color: const Color(0xFFF59E0B).withValues(alpha: 0.25),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 3),
-                                  ),
-                                ]
-                              : null,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              isPassed
-                                  ? Icons.workspace_premium_rounded
-                                  : (isPalierUnlocked ? Icons.lock_rounded : Icons.lock_outline_rounded),
-                              size: 20,
-                              color: isPassed
-                                  ? const Color(0xFF10B981)
-                                  : (isPalierUnlocked ? const Color(0xFFD97706) : const Color(0xFF94A3B8)),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              'Examen P$palierIndex',
-                              style: TextStyle(
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                color: isPassed
-                                    ? const Color(0xFF065F46)
-                                    : (isPalierUnlocked ? const Color(0xFF78350F) : const Color(0xFF64748B)),
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                );
-              }
-              return const SizedBox(width: 8);
-            },
-            itemBuilder: (context, index) {
-              final isCurrent = index == _currentBatchIndex;
-              final isUnlocked = index <= maxUnlockedBatch;
-              final start = index * 10;
-              final end = (start + 10).clamp(0, _allPhrases.length);
-              final batchPhrases = _allPhrases.sublist(start, end);
-              final completedCount = batchPhrases.where((p) {
-                final prog = _userProgress[p.id];
-                return prog != null && (prog.level > 0 || prog.reps > 0);
-              }).length;
-
-              final orbColors = isUnlocked
-                  ? getNodeGradient(index)
-                  : (isDark
-                      ? const [Color(0xFF334155), Color(0xFF1E293B)]
-                      : const [Color(0xFFE2E8F0), Color(0xFFCBD5E1)]);
-
-              return InkWell(
-                onTap: () => _selectBatch(index),
-                borderRadius: BorderRadius.circular(34),
-                child: Center(
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 240),
-                    curve: Curves.easeOutCubic,
-                    width: isCurrent ? 68 : 62,
-                    height: isCurrent ? 68 : 62,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        colors: orbColors,
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      border: isCurrent
-                          ? Border.all(color: Colors.white, width: 2.8)
-                          : null,
-                      boxShadow: [
-                        if (isCurrent) ...[
-                          BoxShadow(
-                            color: orbColors[0].withValues(alpha: 0.55),
-                            blurRadius: 16,
-                            spreadRadius: 2,
-                          ),
-                          BoxShadow(
-                            color: orbColors[1].withValues(alpha: 0.4),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          ),
-                        ] else if (isUnlocked && !isDark) ...[
-                          BoxShadow(
-                            color: orbColors[0].withValues(alpha: 0.28),
-                            blurRadius: 8,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                      ],
-                    ),
-                    child: Stack(
-                      children: [
-                        // Reflet brillant haut de l'orbe
-                        if (isUnlocked)
-                          Positioned(
-                            top: 3,
-                            left: 10,
-                            right: 10,
-                            height: 18,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                    Colors.white.withValues(alpha: 0.45),
-                                    Colors.white.withValues(alpha: 0.0),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              if (!isUnlocked)
-                                const Icon(Icons.lock_rounded, size: 18, color: Color(0xFF64748B))
-                              else ...[
-                                Text(
-                                  'L${index + 1}',
-                                  style: const TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w900,
-                                    color: Colors.white,
-                                    letterSpacing: 0.3,
-                                    shadows: [
-                                      Shadow(
-                                        color: Colors.black26,
-                                        offset: Offset(0, 1),
-                                        blurRadius: 2,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 1),
-                                Text(
-                                  (index >= 3 && !SubscriptionService.instance.isPremium) ? 'PRO' : '$completedCount/10',
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w800,
-                                    color: Colors.white.withValues(alpha: 0.95),
-                                    shadows: const [
-                                      Shadow(
-                                        color: Colors.black26,
-                                        offset: Offset(0, 1),
-                                        blurRadius: 1,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// Grande Carte Héros : Lot Actif (Lot X) avec bordure irisée pastel, mascotte 3D et boutons d'action vibrants
-  Widget _buildHeroBatchCard({required bool isDark}) {
-    if (_todayTenPhrases.isEmpty) return const SizedBox.shrink();
-
-    final totalBatches = (_allPhrases.length / 10).ceil().clamp(1, 100);
-    final batchNum = _currentBatchIndex + 1;
-    final startPhraseNum = _currentBatchIndex * 10 + 1;
-    final endPhraseNum = (_currentBatchIndex * 10 + _todayTenPhrases.length).clamp(1, _allPhrases.length);
-
-    final completedCount = _todayTenPhrases.where((p) {
-      final prog = _userProgress[p.id];
-      return prog != null && (prog.level > 0 || prog.reps > 0);
-    }).length;
-
-    final isBatchCompleted = completedCount >= _todayTenPhrases.length && _todayTenPhrases.isNotEmpty;
-    final progressFraction = _todayTenPhrases.isNotEmpty ? completedCount / _todayTenPhrases.length : 0.0;
-
-    if (isBatchCompleted) {
-      MediaUnlockManager.unlockLot(batchNum, prefs: _prefs);
-    }
-
-    // Détection de fin de palier (tous les 30 phrases : Lot 3, Lot 6, etc.)
-    final isPalierEnd = batchNum % 3 == 0;
-    final palierIndex = batchNum ~/ 3;
-    final bool isPalierExamPassed = MediaUnlockManager.isPalierExamPassed(palierIndex, _prefs);
-    final bool needsPalierExam = isBatchCompleted && isPalierEnd && !isPalierExamPassed;
-
-    return CustomCard(
-      padding: const EdgeInsets.all(18),
-      borderRadius: 26,
-      borderWidth: 1.8,
-      borderGradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: isDark
-            ? const [Color(0xFF059669), Color(0xFF2563EB), Color(0xFF7C3AED), Color(0xFFDB2777)]
-            : const [Color(0xFF6EE7B7), Color(0xFF93C5FD), Color(0xFFC4B5FD), Color(0xFFF9A8D4)],
-      ),
-      customShadow: [
-        if (!isDark)
-          BoxShadow(
-            color: const Color(0xFF818CF8).withValues(alpha: 0.14),
-            blurRadius: 26,
-            offset: const Offset(0, 8),
-          ),
-      ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF064E3B) : const Color(0xFFD1FAE5),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: isDark ? const Color(0xFF059669) : const Color(0xFFA7F3D0),
-                    width: 1.2,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.explore_rounded, size: 15, color: Color(0xFF059669)),
-                    const SizedBox(width: 6),
-                    Text(
-                      'LOT $batchNum SUR $totalBatches',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w900,
-                        color: isDark ? const Color(0xFFA7F3D0) : const Color(0xFF065F46),
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF2E1065) : const Color(0xFFEDE9FE),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: isDark ? const Color(0xFF7C3AED) : const Color(0xFFDDD6FE),
-                    width: 1.2,
-                  ),
-                ),
-                child: Text(
-                  'Phrases $startPhraseNum-$endPhraseNum',
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? const Color(0xFFDDD6FE) : const Color(0xFF6D28D9),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              MascotWidget(
-                customAsset: 'assets/images/squirrel_3d.png',
-                size: 96,
-                mood: needsPalierExam
-                    ? MascotMood.thinking
-                    : (isBatchCompleted ? MascotMood.celebrating : MascotMood.happy),
-                onTap: () {
-                  final box = context.findRenderObject() as RenderBox?;
-                  final pos = box?.localToGlobal(Offset.zero) ?? const Offset(60, 200);
-                  FlyingRewards.spawn(
-                    context: context,
-                    from: pos + const Offset(80, 260),
-                    to: const Offset(310, 48),
-                    count: 6,
-                    color: const Color(0xFFFFD700),
-                    icon: Icons.star_rounded,
-                  );
-                },
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      needsPalierExam
-                          ? 'Palier $palierIndex (30 phrases) ! 🎓'
-                          : (isBatchCompleted
-                              ? 'Lot $batchNum complété ! 🎉'
-                              : 'Objectif : Lot $batchNum'),
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w900,
-                        color: isDark ? Colors.white : const Color(0xFF0F172A),
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      needsPalierExam
-                          ? 'Grand Examen obligatoire (20/30 min.)'
-                          : (isBatchCompleted
-                              ? 'Toutes les phrases sont au vert !'
-                              : '$completedCount sur 10 phrases maîtrisées'),
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: isDark ? AppColors.textSecondaryDark : const Color(0xFF64748B),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Container(
-                      height: 10,
-                      decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(5),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: FractionallySizedBox(
-                            widthFactor: progressFraction.clamp(0.0, 1.0),
-                            child: Container(
-                              decoration: const BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [Color(0xFF34D399), Color(0xFF10B981)],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          // Gros bouton d'action principal tactile 3D Duolingo
-          SizedBox(
-            width: double.infinity,
-            child: DuoButton(
-              label: needsPalierExam
-                  ? 'GRAND EXAMEN DU PALIER $palierIndex'
-                  : (isBatchCompleted
-                      ? 'DÉFI MASTER XP (LOT $batchNum)'
-                      : (completedCount > 0
-                          ? 'CONTINUER LE LOT $batchNum ($completedCount/10)'
-                          : 'COMMENCER LE LOT $batchNum')),
-              variant: (needsPalierExam || isBatchCompleted)
-                  ? DuoButtonVariant.secondary
-                  : DuoButtonVariant.primary,
-              customGradient: const LinearGradient(
-                colors: [Color(0xFF34D399), Color(0xFF10B981), Color(0xFF059669)],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-              customShadowColor: const Color(0xFF047857),
-              borderRadius: 28,
-              height: 56,
-              depth: 5,
-              showGloss: true,
-              leadingWidget: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.play_arrow_rounded, color: Colors.white, size: 24),
-                  SizedBox(width: 4),
-                  Text('🚀', style: TextStyle(fontSize: 16)),
-                ],
-              ),
-              onPressed: () async {
-                await TtsService.instance.stop();
-                if (!mounted) return;
-                setState(() => _isPlayingAudio = false);
-
-                if (_currentBatchIndex >= 3 && !SubscriptionService.instance.isPremium) {
-                  final res = await PremiumPaywallModal.show(
-                    context,
-                    triggeredFeature: 'Le Lot ${_currentBatchIndex + 1} est réservé aux membres Hoppla Pro.',
-                  );
-                  if (res == true && mounted) setState(() {});
-                  return;
-                }
-
-                if (needsPalierExam) {
-                  final palierStart = (palierIndex - 1) * 30;
-                  final palierEnd = (palierIndex * 30).clamp(0, _allPhrases.length);
-                  final palierPhrases = _allPhrases.sublist(palierStart, palierEnd);
-                  context.push('/palier-exam?palier=$palierIndex', extra: palierPhrases).then((_) {
-                    if (mounted) _loadDashboardData();
-                  });
-                  return;
-                }
-
-                final ids = _todayTenPhrases.map((p) => p.id).toList();
-                if (isBatchCompleted) {
-                  context.push('/master-xp', extra: ids.isNotEmpty ? ids : null);
-                } else {
-                  context.push('/session', extra: ids.isNotEmpty ? ids : null).then((_) {
-                    if (mounted) _loadDashboardData();
-                  });
-                }
-              },
-            ),
-          ),
-          const SizedBox(height: 12),
-          // Barre d'actions rapides (3 pilules d'action vibrantes style inspiration)
-          Row(
-            children: [
-              Expanded(
-                child: _buildQuickActionPill(
-                  isDark: isDark,
-                  iconData: Icons.auto_stories_rounded,
-                  label: 'Apprendre',
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFA78BFA), Color(0xFF8B5CF6)],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  ),
-                  shadowColor: const Color(0xFF6D28D9),
-                  textColor: Colors.white,
-                  onTap: () async {
-                    if (_currentBatchIndex >= 3 && !SubscriptionService.instance.isPremium) {
-                      final res = await PremiumPaywallModal.show(
-                        context,
-                        triggeredFeature: 'Le Lot ${_currentBatchIndex + 1} est réservé aux membres Hoppla Pro.',
-                      );
-                      if (res == true && mounted) setState(() {});
-                      return;
-                    }
-                    await TtsService.instance.stop();
-                    if (!mounted) return;
-                    setState(() => _isPlayingAudio = false);
-                    final ids = _todayTenPhrases.map((p) => p.id).toList();
-                    context.push('/session', extra: ids).then((_) {
-                      if (mounted) _loadDashboardData();
-                    });
-                  },
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _buildQuickActionPill(
-                  isDark: isDark,
-                  iconData: _isAutoPlayingBatch ? Icons.stop_circle_rounded : Icons.headphones_rounded,
-                  label: _isAutoPlayingBatch ? 'Arrêter' : 'Écoute auto',
-                  isActive: _isAutoPlayingBatch,
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF38BDF8), Color(0xFF0284C7)],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  ),
-                  shadowColor: const Color(0xFF0369A1),
-                  textColor: Colors.white,
-                  onTap: _toggleAutoPlayBatch,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _buildQuickActionPill(
-                  isDark: isDark,
-                  iconData: needsPalierExam ? Icons.school_rounded : Icons.bolt_rounded,
-                  label: needsPalierExam ? 'Examen' : 'Master XP',
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFFBBF24), Color(0xFFF59E0B)],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  ),
-                  shadowColor: const Color(0xFFB45309),
-                  textColor: Colors.white,
-                  onTap: () async {
-                    await TtsService.instance.stop();
-                    if (!mounted) return;
-                    setState(() => _isPlayingAudio = false);
-                    if (needsPalierExam) {
-                      final palierStart = (palierIndex - 1) * 30;
-                      final palierEnd = (palierIndex * 30).clamp(0, _allPhrases.length);
-                      final palierPhrases = _allPhrases.sublist(palierStart, palierEnd);
-                      context.push('/palier-exam?palier=$palierIndex', extra: palierPhrases).then((_) {
-                        if (mounted) _loadDashboardData();
-                      });
-                    } else {
-                      final ids = _todayTenPhrases.map((p) => p.id).toList();
-                      context.push('/master-xp', extra: ids.isNotEmpty ? ids : null);
-                    }
-                  },
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQuickActionPill({
-    required bool isDark,
-    required IconData iconData,
-    Color? iconColor,
-    required String label,
-    required VoidCallback onTap,
-    bool isActive = false,
-    Gradient? gradient,
-    Color? shadowColor,
-    Color? textColor,
-  }) {
-    final effectiveTextColor = textColor ?? (isDark ? Colors.white70 : Colors.black87);
-    final effectiveShadow = shadowColor ?? const Color(0xFFCBD5E1);
-
-    return InkWell(
-      onTap: () {
-        HapticFeedback.lightImpact();
-        onTap();
-      },
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
-          color: gradient == null
-              ? (isActive
-                  ? (isDark ? const Color(0xFF2E1B1B) : const Color(0xFFFEE2E2))
-                  : (isDark ? AppColors.surfaceDark : const Color(0xFFF8FAFC)))
-              : null,
-          gradient: gradient,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            if (shadowColor != null)
-              BoxShadow(
-                color: effectiveShadow,
-                offset: const Offset(0, 3.5),
-                blurRadius: 0,
-              )
-            else if (!isDark)
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
-                offset: const Offset(0, 2),
-                blurRadius: 4,
-              ),
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              iconData,
-              size: 16,
-              color: gradient != null ? Colors.white : (isActive ? Colors.redAccent : (iconColor ?? AppColors.primary)),
-            ),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w900,
-                color: gradient != null ? Colors.white : (isActive ? Colors.redAccent : effectiveTextColor),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -3502,6 +2840,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: _currentBatchIndex < maxUnlockedBatch ? AppColors.primary : Colors.grey.withValues(alpha: 0.3),
                     onPressed: _currentBatchIndex < maxUnlockedBatch ? () => _changeBatch(1) : null,
                     tooltip: _currentBatchIndex < maxUnlockedBatch ? 'Lot suivant' : 'Lot suivant verrouillé 🔒',
+                  ),
+                  IconButton(
+                    icon: Icon(
+                      _isAutoPlayingBatch ? Icons.pause_circle_filled_rounded : Icons.headphones_rounded,
+                      size: 20,
+                      color: _isAutoPlayingBatch ? Colors.amber : AppColors.primary,
+                    ),
+                    onPressed: _toggleAutoPlayBatch,
+                    tooltip: _isAutoPlayingBatch ? 'Arrêter l\'écoute auto' : 'Écouter les 10 phrases en continu',
                   ),
                   IconButton(
                     icon: Icon(
