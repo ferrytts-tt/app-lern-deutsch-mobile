@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/services/progression_update_notifier.dart';
 import '../../../core/services/pronunciation_service.dart';
 import '../../../core/services/tts_service.dart';
 import '../../../core/theme/app_colors.dart';
@@ -15,6 +16,7 @@ import '../../../core/widgets/mascot_widget.dart';
 import '../../../data/database/app_database.dart';
 import '../../../domain/engine/palier_exam_generator.dart';
 import '../../../domain/models/phrase.dart';
+import '../../media/domain/media_unlock_manager.dart';
 import '../../raetsel/domain/raetsel_manager.dart';
 import '../../sync/data/sync_service.dart';
 
@@ -350,11 +352,15 @@ class _PalierExamScreenState extends State<PalierExamScreen> {
     if (passed) {
       await prefs.setBool('palier_exam_${widget.palierIndex}_passed', true);
 
-      // Débloquer le lot suivant
+      // Débloquer le palier suivant
       final currentUnlocked = prefs.getInt('unlocked_palier_max') ?? 1;
       if (widget.palierIndex >= currentUnlocked) {
         await prefs.setInt('unlocked_palier_max', widget.palierIndex + 1);
       }
+
+      // Débloquer le premier lot du palier suivant (ex: P1 -> Lot 4)
+      final nextLotId = (widget.palierIndex * 3) + 1;
+      await MediaUnlockManager.unlockLot(nextLotId, prefs: prefs);
 
       // Débloquer Hoppla Rätsel au même moment que l'ouverture du Lot 4 (Palier 1)
       if (widget.palierIndex == 1) {
@@ -366,6 +372,8 @@ class _PalierExamScreenState extends State<PalierExamScreen> {
       await prefs.setInt('total_xp', currentXp + 100);
       final currentGems = prefs.getInt('total_gems') ?? 0;
       await prefs.setInt('total_gems', currentGems + 25);
+
+      ProgressionUpdateNotifier.instance.notifyProgressionChanged();
     }
 
     // Synchroniser le résultat de l'examen avec le cloud Supabase
@@ -1707,7 +1715,12 @@ class _PalierExamScreenState extends State<PalierExamScreen> {
                       icon: Icons.check_circle_outline_rounded,
                       variant: DuoButtonVariant.primary,
                       onPressed: () {
-                        context.go('/home');
+                        ProgressionUpdateNotifier.instance.notifyProgressionChanged();
+                        if (context.canPop()) {
+                          context.pop();
+                        } else {
+                          context.go('/home');
+                        }
                       },
                     ),
                   ] else ...[
@@ -1723,7 +1736,12 @@ class _PalierExamScreenState extends State<PalierExamScreen> {
                       icon: Icons.menu_book_rounded,
                       variant: DuoButtonVariant.outline,
                       onPressed: () {
-                        context.go('/home');
+                        ProgressionUpdateNotifier.instance.notifyProgressionChanged();
+                        if (context.canPop()) {
+                          context.pop();
+                        } else {
+                          context.go('/home');
+                        }
                       },
                     ),
                   ],

@@ -140,13 +140,33 @@ class _RaetselHubScreenState extends ConsumerState<RaetselHubScreen> {
 
     // Écran d'état verrouillé si Examen 1 non encore passé
     if (!_isUnlocked) {
-      return Scaffold(
-        backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
-        appBar: AppBar(
-          backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
-          title: const Text('Hoppla Rätsel 🧩'),
-          elevation: 0,
-        ),
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+          if (Navigator.of(context).canPop()) {
+            Navigator.of(context).pop();
+          } else {
+            context.go('/home');
+          }
+        },
+        child: Scaffold(
+          backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+          appBar: AppBar(
+            backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+              onPressed: () {
+                if (Navigator.of(context).canPop()) {
+                  Navigator.of(context).pop();
+                } else {
+                  context.go('/home');
+                }
+              },
+            ),
+            title: const Text('Hoppla Rätsel 🧩'),
+            elevation: 0,
+          ),
         body: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
@@ -265,15 +285,36 @@ class _RaetselHubScreenState extends ConsumerState<RaetselHubScreen> {
             ),
           ),
         ),
-      );
-    }
+      ),
+    );
+  }
 
-    // Écran d'état verrouillé pour les niveaux 4+ si non-premium
-    if (_currentLevelNum >= 4 && !SubscriptionService.instance.isPremium) {
-      return Scaffold(
+  // Écran d'état verrouillé pour les niveaux 4+ si non-premium
+  if (_currentLevelNum >= 4 && !SubscriptionService.instance.isPremium) {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+        } else {
+          context.go('/home');
+        }
+      },
+      child: Scaffold(
         backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
         appBar: AppBar(
           backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+            onPressed: () {
+              if (Navigator.of(context).canPop()) {
+                Navigator.of(context).pop();
+              } else {
+                context.go('/home');
+              }
+            },
+          ),
           title: const Text('Hoppla Rätsel 🧩'),
           elevation: 0,
         ),
@@ -332,12 +373,20 @@ class _RaetselHubScreenState extends ConsumerState<RaetselHubScreen> {
                     }
                   },
                 ),
+                const SizedBox(height: 12),
+                DuoButton(
+                  label: "RETOUR À L'ACCUEIL",
+                  icon: Icons.cottage_rounded,
+                  variant: DuoButtonVariant.outline,
+                  onPressed: () => context.go('/home'),
+                ),
               ],
             ),
           ),
         ),
-      );
-    }
+      ),
+    );
+  }
 
     // Écran de jeu actif
     return RaetselGameScreen(

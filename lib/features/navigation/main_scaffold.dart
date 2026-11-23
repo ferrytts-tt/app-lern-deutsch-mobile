@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/services/progression_update_notifier.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/database/app_database.dart';
 import '../raetsel/domain/raetsel_manager.dart';
@@ -90,6 +91,9 @@ class _MainScaffoldState extends State<MainScaffold> with SingleTickerProviderSt
   }
 
   void _onTap(int index) {
+    if (index == 0) {
+      ProgressionUpdateNotifier.instance.notifyProgressionChanged();
+    }
     widget.navigationShell.goBranch(
       index,
       initialLocation: index == widget.navigationShell.currentIndex,

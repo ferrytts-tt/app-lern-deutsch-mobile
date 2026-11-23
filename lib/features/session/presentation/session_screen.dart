@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/services/progression_update_notifier.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/ambient_particles.dart';
 import '../../../domain/engine/session_builder.dart';
@@ -95,7 +96,12 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
               context.push('/master-xp', extra: phraseIds);
             },
             onFinish: () {
-              context.go('/home');
+              ProgressionUpdateNotifier.instance.notifyProgressionChanged();
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go('/home');
+              }
             },
           ),
         ),

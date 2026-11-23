@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/services/progression_update_notifier.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../../core/services/pronunciation_service.dart';
 import '../../../core/services/tts_service.dart';
@@ -94,11 +95,29 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    RaetselManager.instance.unlockNotifier.addListener(_onRaetselUnlockChanged);
+    RaetselManager.instance.unlockNotifier.addListener(_onProgressionChanged);
+    ProgressionUpdateNotifier.instance.addListener(_onProgressionChanged);
+    SubscriptionService.instance.premiumNotifier.addListener(_onProgressionChanged);
     _loadDashboardData();
   }
 
-  void _onRaetselUnlockChanged() {
+  @override
+  void dispose() {
+    RaetselManager.instance.unlockNotifier.removeListener(_onProgressionChanged);
+    ProgressionUpdateNotifier.instance.removeListener(_onProgressionChanged);
+    SubscriptionService.instance.premiumNotifier.removeListener(_onProgressionChanged);
+    _isAutoPlayingBatch = false;
+    if (_autoPlayDialoguePlayer != null) {
+      try {
+        _autoPlayDialoguePlayer!.dispose();
+      } catch (_) {}
+      _autoPlayDialoguePlayer = null;
+    }
+    TtsService.instance.stop();
+    super.dispose();
+  }
+
+  void _onProgressionChanged() {
     if (mounted) {
       _loadDashboardData();
     }
@@ -373,11 +392,23 @@ class _HomeScreenState extends State<HomeScreen> {
 
       final bool isSessionDone = sessionDonePref || profileSessionToday;
 
-      // Gestion du lot courant (200 phrases = 20 lots de 10 phrases)
+      // Gestion du lot courant (avancement automatique sur le nouveau lot débloqué)
       _prefs = prefs;
       final int maxUnlocked = _calculateUnlockedBatchIndexWithData(phrases, progress, prefs: prefs);
       int batchIndex = prefs.getInt('current_batch_index') ?? 0;
       final int totalBatches = (phrases.length / 10).ceil().clamp(1, 100);
+
+      // Si le lot précédent est achevé ou si batchIndex < maxUnlocked, avancer directement sur le nouveau lot débloqué
+      final bool isCurrentBatchDone = MediaUnlockManager.isLotCompleted(
+        lotId: batchIndex + 1,
+        progress: progress,
+        allPhrases: phrases,
+        prefs: prefs,
+      );
+      if (isCurrentBatchDone && batchIndex < maxUnlocked) {
+        batchIndex = maxUnlocked;
+        await prefs.setInt('current_batch_index', batchIndex);
+      }
       if (batchIndex > maxUnlocked) {
         batchIndex = maxUnlocked;
         await prefs.setInt('current_batch_index', batchIndex);
@@ -720,15 +751,6 @@ class _HomeScreenState extends State<HomeScreen> {
         );
       },
     );
-  }
-
-  @override
-  void dispose() {
-    RaetselManager.instance.unlockNotifier.removeListener(_onRaetselUnlockChanged);
-    _isAutoPlayingBatch = false;
-    _autoPlayDialoguePlayer?.dispose();
-    TtsService.instance.stop();
-    super.dispose();
   }
 
   @override

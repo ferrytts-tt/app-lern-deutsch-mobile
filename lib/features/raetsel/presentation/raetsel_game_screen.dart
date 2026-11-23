@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:app_lern_deutsch_mobile/core/theme/app_colors.dart';
 import 'package:app_lern_deutsch_mobile/core/services/tts_service.dart';
 import 'package:app_lern_deutsch_mobile/core/services/pronunciation_service.dart';
@@ -445,7 +446,6 @@ class _RaetselGameScreenState extends ConsumerState<RaetselGameScreen> {
           isDark: isDark,
           isCapped: isCapped,
           onNextLevel: () async {
-            Navigator.of(ctx).pop();
             // Vérifier si une publicité interstitielle doit être affichée (max tous les 3 niveaux, jamais pendant)
             final shouldShowAd = await RaetselManager.instance.shouldShowInterstitialAd();
             if (shouldShowAd && mounted) {
@@ -718,15 +718,31 @@ class _RaetselGameScreenState extends ConsumerState<RaetselGameScreen> {
         }
         return KeyEventResult.ignored;
       },
-      child: Scaffold(
-        backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
-        appBar: AppBar(
-          backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+          if (Navigator.of(context).canPop()) {
+            Navigator.of(context).pop();
+          } else {
+            context.go('/home');
+          }
+        },
+        child: Scaffold(
+          backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+          appBar: AppBar(
+            backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+            elevation: 0,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+              onPressed: () {
+                if (Navigator.of(context).canPop()) {
+                  Navigator.of(context).pop();
+                } else {
+                  context.go('/home');
+                }
+              },
+            ),
           title: Builder(
             builder: (context) {
               final tier = RaetselConstants.getTierForLevel(widget.level.levelNumber);
@@ -921,8 +937,9 @@ class _RaetselGameScreenState extends ConsumerState<RaetselGameScreen> {
           ],
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildCapturedBanner(String supportLanguage, bool isDark) {
     final totalPhrases = widget.level.clues.length + 1;

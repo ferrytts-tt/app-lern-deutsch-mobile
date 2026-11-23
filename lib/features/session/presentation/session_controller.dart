@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/network/supabase_client.dart';
 import '../../../core/services/audio_recording_service.dart';
+import '../../../core/services/progression_update_notifier.dart';
 import '../../../core/services/pronunciation_service.dart';
 import '../../../core/services/tts_service.dart';
 import '../../../data/database/app_database.dart';
@@ -12,6 +13,7 @@ import '../../../domain/engine/srs_engine.dart';
 import '../../../domain/models/phrase.dart';
 import '../../../domain/models/topic.dart';
 import '../../../domain/models/user_phrase.dart';
+import '../../media/domain/media_unlock_manager.dart';
 
 /// Statut du déroulement de la séance.
 enum SessionStatus {
@@ -695,8 +697,12 @@ class SessionController extends StateNotifier<SessionState> {
       if (sessionPhraseIds.isNotEmpty) {
         await prefs.setStringList('last_session_phrases', sessionPhraseIds);
         final currentBatch = prefs.getInt('current_batch_index') ?? 0;
-        await prefs.setInt('current_batch_index', (currentBatch + 1).clamp(0, 19));
+        await prefs.setBool('batch_${currentBatch}_completed', true);
+        await prefs.setBool('lot_${currentBatch + 1}_completed', true);
+        await prefs.setInt('current_batch_index', (currentBatch + 1).clamp(0, 99));
+        await MediaUnlockManager.unlockLot(currentBatch + 2, prefs: prefs);
       }
+      ProgressionUpdateNotifier.instance.notifyProgressionChanged();
     } catch (_) {}
 
     state = state.copyWith(
