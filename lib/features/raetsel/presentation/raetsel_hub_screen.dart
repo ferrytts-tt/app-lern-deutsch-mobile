@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:app_lern_deutsch_mobile/core/theme/app_colors.dart';
 import 'package:app_lern_deutsch_mobile/data/database/app_database.dart';
 import '../../../core/services/subscription_service.dart';
+import '../../../core/widgets/custom_card.dart';
+import '../../../core/widgets/duo_button.dart';
+import '../../../core/widgets/mascot_widget.dart';
 import '../../subscription/presentation/premium_paywall_modal.dart';
 import '../domain/models/raetsel_level.dart';
 import '../domain/raetsel_manager.dart';
@@ -144,103 +148,120 @@ class _RaetselHubScreenState extends ConsumerState<RaetselHubScreen> {
           elevation: 0,
         ),
         body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Stack(
-                  alignment: Alignment.bottomRight,
-                  children: [
-                    Container(
-                      width: 90,
-                      height: 90,
-                      decoration: BoxDecoration(
-                        color: (isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1))
-                            .withOpacity(0.4),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.extension_rounded,
-                        size: 48,
-                        color: Color(0xFF94A3B8),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 460),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const MascotWidget(
+                    size: 96,
+                    mood: MascotMood.thinking,
+                    customAsset: 'assets/images/squirrel_3d.png',
+                  ),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF332005) : const Color(0xFFFEF3C7),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: const Color(0xFFF59E0B).withValues(alpha: 0.5),
+                        width: 1.2,
                       ),
                     ),
-                    Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1E293B) : Colors.white,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.lock_rounded,
-                        size: 22,
-                        color: AppColors.accent,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                const Text(
-                  'Mode Verrouillé',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  'Réussis l\'Examen 1 (20/30) pour débloquer Hoppla Rätsel',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white70 : const Color(0xFF334155),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF1E293B) : Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text(
-                            'Phrases apprises',
-                            style: TextStyle(fontWeight: FontWeight.w600),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.lock_rounded, size: 15, color: Color(0xFFD97706)),
+                        SizedBox(width: 6),
+                        Text(
+                          'DÉBLOCAGE PALIER 1',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w900,
+                            color: Color(0xFFB45309),
+                            letterSpacing: 0.4,
                           ),
-                          Text(
-                            '$_learnedPalier1Count / 30',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.accent,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
-                        child: LinearProgressIndicator(
-                          value: (_learnedPalier1Count / 30.0).clamp(0.0, 1.0),
-                          minHeight: 10,
-                          backgroundColor:
-                              isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1),
-                          valueColor: const AlwaysStoppedAnimation<Color>(AppColors.accent),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Hoppla Rätsel 🧩',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: -0.5,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Réussis l\'Examen 1 (20/30) pour débloquer les mots croisés secrets et gagner des gemmes !',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? Colors.white70 : const Color(0xFF64748B),
+                      height: 1.35,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  CustomCard(
+                    padding: const EdgeInsets.all(18),
+                    borderRadius: 22,
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text(
+                              'Progression Palier 1',
+                              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF58CC02).withValues(alpha: 0.15),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                '$_learnedPalier1Count / 30',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w900,
+                                  color: Color(0xFF15803D),
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: LinearProgressIndicator(
+                            value: (_learnedPalier1Count / 30.0).clamp(0.0, 1.0),
+                            minHeight: 12,
+                            backgroundColor:
+                                isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                            valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF58CC02)),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  DuoButton(
+                    label: "S'ENTRAÎNER SUR L'ACCUEIL",
+                    icon: Icons.cottage_rounded,
+                    variant: DuoButtonVariant.primary,
+                    showGloss: true,
+                    onPressed: () => context.go('/home'),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -294,30 +315,22 @@ class _RaetselHubScreenState extends ConsumerState<RaetselHubScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF10B981),
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                    ),
-                    onPressed: () async {
-                      final res = await PremiumPaywallModal.show(
-                        context,
-                        triggeredFeature: 'Débloquez tous les niveaux de mots croisés Rätsel en illimité !',
-                      );
-                      if (res == true && mounted) {
-                        _initLevel();
-                      }
-                    },
-                    icon: const Icon(Icons.workspace_premium_rounded, size: 20),
-                    label: const Text(
-                      'Débloquer Hoppla Pro',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                    ),
-                  ),
+                DuoButton(
+                  label: 'DÉBLOQUER HOPPLA PRO',
+                  icon: Icons.workspace_premium_rounded,
+                  variant: DuoButtonVariant.secondary,
+                  showGloss: true,
+                  customColor: const Color(0xFFF59E0B),
+                  customShadowColor: const Color(0xFFB45309),
+                  onPressed: () async {
+                    final res = await PremiumPaywallModal.show(
+                      context,
+                      triggeredFeature: 'Débloquez tous les niveaux de mots croisés Rätsel en illimité !',
+                    );
+                    if (res == true && mounted) {
+                      _initLevel();
+                    }
+                  },
                 ),
               ],
             ),

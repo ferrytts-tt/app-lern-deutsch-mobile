@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:app_lern_deutsch_mobile/core/services/tts_service.dart';
 import 'package:app_lern_deutsch_mobile/core/theme/app_colors.dart';
+import 'package:app_lern_deutsch_mobile/core/widgets/duo_button.dart';
+import 'package:app_lern_deutsch_mobile/core/widgets/duo_confetti.dart';
+import 'package:app_lern_deutsch_mobile/core/widgets/mascot_widget.dart';
 import 'package:app_lern_deutsch_mobile/features/raetsel/data/raetsel_definitions.dart';
 import 'package:app_lern_deutsch_mobile/features/raetsel/domain/models/raetsel_level.dart';
 import 'package:app_lern_deutsch_mobile/features/raetsel/domain/raetsel_manager.dart';
@@ -55,8 +58,10 @@ class RaetselVictoryScreen extends StatelessWidget {
 
     return Dialog.fullscreen(
       backgroundColor: bgColor,
-      child: SafeArea(
-        child: Column(
+      child: DuoConfettiOverlay(
+        isPlaying: true,
+        child: SafeArea(
+          child: Column(
           children: [
             // En-tête avec bouton fermer
             Padding(
@@ -77,31 +82,12 @@ class RaetselVictoryScreen extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 children: [
-                  // Animation / Icône de victoire
-                  Center(
-                    child: Container(
-                      width: 76,
-                      height: 76,
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [AppColors.primary, Color(0xFF059669)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withOpacity(0.4),
-                            blurRadius: 18,
-                            offset: const Offset(0, 6),
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.military_tech_rounded,
-                        size: 44,
-                        color: Colors.white,
-                      ),
+                  // Mascotte 3D en fête
+                  const Center(
+                    child: MascotWidget(
+                      size: 96,
+                      mood: MascotMood.celebrating,
+                      customAsset: 'assets/images/squirrel_3d.png',
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -161,9 +147,9 @@ class RaetselVictoryScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                         decoration: BoxDecoration(
-                          color: AppColors.accent.withOpacity(0.18),
+                          color: AppColors.accent.withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.accent.withOpacity(0.4)),
+                          border: Border.all(color: AppColors.accent.withValues(alpha: 0.4)),
                         ),
                         child: Row(
                           children: [
@@ -186,9 +172,9 @@ class RaetselVictoryScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                         decoration: BoxDecoration(
-                          color: AppColors.secondary.withOpacity(0.18),
+                          color: AppColors.secondary.withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.secondary.withOpacity(0.4)),
+                          border: Border.all(color: AppColors.secondary.withValues(alpha: 0.4)),
                         ),
                         child: Row(
                           children: [
@@ -212,9 +198,9 @@ class RaetselVictoryScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: Colors.amber.withOpacity(0.12),
+                        color: Colors.amber.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.amber.withOpacity(0.3)),
+                        border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
                       ),
                       child: const Text(
                         'Plafond quotidien atteint (10 niveaux max/jour) - Pas de gains XP/💎',
@@ -297,7 +283,7 @@ class RaetselVictoryScreen extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                             decoration: BoxDecoration(
-                              color: AppColors.accent.withOpacity(0.12),
+                              color: AppColors.accent.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Row(
@@ -432,7 +418,7 @@ class RaetselVictoryScreen extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withOpacity(0.18),
+                                  color: AppColors.primary.withValues(alpha: 0.18),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
@@ -483,7 +469,7 @@ class RaetselVictoryScreen extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                               decoration: BoxDecoration(
                                 color: (isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0))
-                                    .withOpacity(0.5),
+                                    .withValues(alpha: 0.5),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Row(
@@ -526,40 +512,22 @@ class RaetselVictoryScreen extends StatelessWidget {
                   top: BorderSide(color: borderColor, width: 1),
                 ),
               ),
-              child: ElevatedButton(
+              child: DuoButton(
+                label: 'NIVEAU SUIVANT',
+                icon: Icons.arrow_forward_rounded,
+                variant: DuoButtonVariant.primary,
+                showGloss: true,
                 onPressed: () {
                   HapticFeedback.mediumImpact();
                   Navigator.of(context).pop();
                   onNextLevel();
                 },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size.fromHeight(52),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  elevation: 2,
-                ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'Niveau suivant',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    SizedBox(width: 8),
-                    Icon(Icons.arrow_forward_rounded, size: 20),
-                  ],
-                ),
               ),
             ),
           ],
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }

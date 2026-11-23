@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:app_lern_deutsch_mobile/core/theme/app_colors.dart';
+import 'package:flutter/services.dart';
 
 /// Case individuelle d'une lettre dans Hoppla Rätsel (format Crostic).
-/// Affiche la lettre en grand et son numéro d'association global en bas.
+/// Tuile 3D tactile style Scrabble / Duolingo avec relief physique,
+/// surbrillance synchronisée et animation d'enfoncement au tap.
 class RaetselLetterBox extends StatelessWidget {
   final String char; // Lettre saisie ou vide
   final int? letterNumber; // Numéro attribué (ex: 7)
@@ -22,70 +23,83 @@ class RaetselLetterBox extends StatelessWidget {
     this.isSharedHighlighted = false,
     this.isLocked = false,
     this.onTap,
-    this.width = 30,
-    this.height = 42,
+    this.width = 32,
+    this.height = 44,
     this.isDark = true,
   });
 
   @override
   Widget build(BuildContext context) {
     // Calcul des couleurs selon l'état
-    Color bgColor;
-    Color borderColor;
-    Color textColor;
-    Color numberColor;
+    final Color bgColor;
+    final Color borderColor;
+    final Color shadowColor;
+    final Color textColor;
+    final Color numberColor;
 
     if (isLocked) {
-      // Verrouillé en vert (mot trouvé !)
-      bgColor = AppColors.primary;
-      borderColor = AppColors.primaryDark;
+      // Verrouillé en vert Duolingo (mot trouvé !)
+      bgColor = const Color(0xFF58CC02);
+      borderColor = const Color(0xFF46A302);
+      shadowColor = const Color(0xFF337701);
       textColor = Colors.white;
-      numberColor = Colors.white70;
+      numberColor = Colors.white.withValues(alpha: 0.85);
     } else if (isSelected) {
       // Case active en cours de saisie
-      bgColor = AppColors.primary.withOpacity(isDark ? 0.25 : 0.2);
-      borderColor = AppColors.primary;
-      textColor = isDark ? Colors.white : AppColors.textPrimaryLight;
-      numberColor = AppColors.primary;
+      bgColor = isDark ? const Color(0xFF133E2B) : const Color(0xFFD7FFB8);
+      borderColor = const Color(0xFF58CC02);
+      shadowColor = const Color(0xFF46A302);
+      textColor = isDark ? Colors.white : const Color(0xFF15803D);
+      numberColor = const Color(0xFF58CC02);
     } else if (isSharedHighlighted) {
-      // Même numéro que la case sélectionnée (surbrillance synchronisée Crostic)
-      bgColor = AppColors.accent.withOpacity(isDark ? 0.25 : 0.2);
-      borderColor = AppColors.accent;
-      textColor = isDark ? Colors.white : AppColors.textPrimaryLight;
-      numberColor = AppColors.accentDark;
+      // Même numéro que la case sélectionnée (surbrillance jaune ambrée)
+      bgColor = isDark ? const Color(0xFF3B280E) : const Color(0xFFFEF3C7);
+      borderColor = const Color(0xFFF59E0B);
+      shadowColor = const Color(0xFFB45309);
+      textColor = isDark ? Colors.white : const Color(0xFF92400E);
+      numberColor = const Color(0xFFD97706);
     } else {
       // État normal
       bgColor = isDark ? const Color(0xFF1E293B) : Colors.white;
-      borderColor = isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1);
-      textColor = isDark ? Colors.white : AppColors.textPrimaryLight;
+      borderColor = isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0);
+      shadowColor = isDark ? const Color(0xFF0F172A) : const Color(0xFFCBD5E1);
+      textColor = isDark ? Colors.white : const Color(0xFF0F172A);
       numberColor = isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B);
     }
 
+    final depth = isSelected ? 1.5 : 3.0;
+
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap?.call();
+      },
       behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        curve: Curves.easeOut,
+        duration: const Duration(milliseconds: 140),
+        curve: Curves.easeOutCubic,
         width: width,
         height: height,
-        margin: const EdgeInsets.symmetric(horizontal: 1.5, vertical: 2),
+        margin: EdgeInsets.only(
+          left: 1.5,
+          right: 1.5,
+          top: isSelected ? depth : 1.5,
+          bottom: isSelected ? 1.5 : depth,
+        ),
         decoration: BoxDecoration(
           color: bgColor,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(9),
           border: Border.all(
             color: borderColor,
-            width: isSelected ? 2.0 : (isSharedHighlighted ? 1.5 : 1.0),
+            width: isSelected ? 2.0 : (isSharedHighlighted ? 1.6 : 1.2),
           ),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: AppColors.primary.withOpacity(0.35),
-                    blurRadius: 6,
-                    offset: const Offset(0, 1),
-                  ),
-                ]
-              : null,
+          boxShadow: [
+            BoxShadow(
+              color: shadowColor,
+              offset: Offset(0, isSelected ? 1.0 : depth),
+              blurRadius: 0,
+            ),
+          ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -96,25 +110,25 @@ class RaetselLetterBox extends StatelessWidget {
                 child: Text(
                   char.toUpperCase(),
                   style: TextStyle(
-                    fontSize: width > 32 ? 16 : 14,
-                    fontWeight: FontWeight.w800,
+                    fontSize: width > 34 ? 17 : 14.5,
+                    fontWeight: FontWeight.w900,
                     color: textColor,
-                    height: 1.1,
+                    letterSpacing: -0.2,
                   ),
                 ),
               ),
             ),
-            // Numéro de la lettre en bas
+
+            // Numéro Crostic d'association
             if (letterNumber != null)
               Padding(
-                padding: const EdgeInsets.only(bottom: 2.0),
+                padding: const EdgeInsets.only(bottom: 2.5),
                 child: Text(
-                  letterNumber.toString(),
+                  '$letterNumber',
                   style: TextStyle(
                     fontSize: 8.5,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
                     color: numberColor,
-                    height: 1.0,
                   ),
                 ),
               ),
