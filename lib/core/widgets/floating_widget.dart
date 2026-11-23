@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 /// Widget d'animation de flottement continu (idle hover) style Duolingo.

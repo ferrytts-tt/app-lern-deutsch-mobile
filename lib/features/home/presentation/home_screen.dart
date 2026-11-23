@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,11 +8,14 @@ import '../../../core/services/pronunciation_service.dart';
 import '../../../core/services/tts_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/widgets/ambient_particles.dart';
 import '../../../core/widgets/app_progress_bar.dart';
 import '../../../core/widgets/audio_button.dart';
 import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/duo_button.dart';
 import '../../../core/widgets/duo_confetti.dart';
+import '../../../core/widgets/floating_widget.dart';
+import '../../../core/widgets/flying_rewards_overlay.dart';
 import '../../../core/widgets/german_text_annotator.dart';
 import '../../../core/widgets/arabic_text_view.dart';
 import '../../../core/widgets/mascot_widget.dart';
@@ -752,10 +756,15 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Scaffold(
         backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
         body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: _loadDashboardData,
-          color: AppColors.primary,
-          child: SingleChildScrollView(
+          child: Stack(
+            children: [
+              const Positioned.fill(
+                child: AmbientParticles(particleCount: 20),
+              ),
+              RefreshIndicator(
+                onRefresh: _loadDashboardData,
+                color: AppColors.primary,
+                child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
             child: Center(
@@ -873,9 +882,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
-      ),
+      ],
     ),
-  );
+  ),
+),
+);
 }
 
   Widget _buildHeader({required bool isDark}) {
@@ -1202,18 +1213,22 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Row(
             children: [
               if (!isAuth)
-                Image.asset(
-                  'assets/images/cloud_3d.png',
-                  width: 44,
-                  height: 38,
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    padding: const EdgeInsets.all(7),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF38BDF8).withValues(alpha: 0.15),
-                      shape: BoxShape.circle,
+                FloatingWidget(
+                  distance: 4.5,
+                  duration: const Duration(milliseconds: 2200),
+                  child: Image.asset(
+                    'assets/images/cloud_3d.png',
+                    width: 44,
+                    height: 38,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF38BDF8).withValues(alpha: 0.15),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.cloud_outlined, size: 22, color: Color(0xFF0284C7)),
                     ),
-                    child: const Icon(Icons.cloud_outlined, size: 22, color: Color(0xFF0284C7)),
                   ),
                 )
               else
@@ -1738,17 +1753,24 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 14),
           Row(
             children: [
-              Image.asset(
-                'assets/images/squirrel_3d.png',
-                width: 92,
-                height: 92,
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) => MascotWidget(
-                  mood: needsPalierExam
-                      ? MascotMood.thinking
-                      : (isBatchCompleted ? MascotMood.celebrating : MascotMood.happy),
-                  size: 78,
-                ),
+              MascotWidget(
+                customAsset: 'assets/images/squirrel_3d.png',
+                size: 96,
+                mood: needsPalierExam
+                    ? MascotMood.thinking
+                    : (isBatchCompleted ? MascotMood.celebrating : MascotMood.happy),
+                onTap: () {
+                  final box = context.findRenderObject() as RenderBox?;
+                  final pos = box?.localToGlobal(Offset.zero) ?? const Offset(60, 200);
+                  FlyingRewards.spawn(
+                    context: context,
+                    from: pos + const Offset(80, 260),
+                    to: const Offset(310, 48),
+                    count: 6,
+                    color: const Color(0xFFFFD700),
+                    icon: Icons.star_rounded,
+                  );
+                },
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -1982,7 +2004,10 @@ class _HomeScreenState extends State<HomeScreen> {
     final effectiveShadow = shadowColor ?? const Color(0xFFCBD5E1);
 
     return InkWell(
-      onTap: onTap,
+      onTap: () {
+        HapticFeedback.lightImpact();
+        onTap();
+      },
       borderRadius: BorderRadius.circular(16),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
