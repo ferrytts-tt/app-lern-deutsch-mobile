@@ -821,6 +821,15 @@ class _HomeScreenState extends State<HomeScreen> {
                           if (mounted) _loadDashboardData();
                         });
                       },
+                      onAutoPlay: (lotIndex) {
+                        _selectBatch(lotIndex);
+                        _toggleAutoPlayBatch();
+                      },
+                      onMasterXp: (lotIndex) {
+                        _selectBatch(lotIndex);
+                        final ids = _todayTenPhrases.map((p) => p.id).toList();
+                        context.push('/master-xp', extra: ids.isNotEmpty ? ids : null);
+                      },
                       onOpenExam: (palierIndex) {
                         final palierStart = (palierIndex - 1) * 30;
                         final palierEnd = (palierIndex * 30).clamp(0, _allPhrases.length);

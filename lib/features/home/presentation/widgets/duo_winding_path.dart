@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/app_progress_bar.dart';
 import '../../../../core/widgets/duo_button.dart';
 import '../../../../core/widgets/floating_widget.dart';
 import '../../../../core/widgets/flying_rewards_overlay.dart';
@@ -23,6 +24,8 @@ class DuoWindingPath extends StatelessWidget {
   final bool Function(int palierIndex) isPalierReadyForExam;
   final ValueChanged<int> onSelectLot;
   final ValueChanged<int> onStartLot;
+  final ValueChanged<int>? onAutoPlay;
+  final ValueChanged<int>? onMasterXp;
   final ValueChanged<int> onOpenExam;
   final VoidCallback onClaimChest;
   final bool isChestClaimedToday;
@@ -39,6 +42,8 @@ class DuoWindingPath extends StatelessWidget {
     required this.isPalierReadyForExam,
     required this.onSelectLot,
     required this.onStartLot,
+    this.onAutoPlay,
+    this.onMasterXp,
     required this.onOpenExam,
     required this.onClaimChest,
     required this.isChestClaimedToday,
@@ -578,8 +583,8 @@ class DuoWindingPath extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('🚀', style: TextStyle(fontSize: 12)),
-                const SizedBox(width: 4),
+                const Icon(Icons.rocket_launch_rounded, size: 13, color: AppColors.primary),
+                const SizedBox(width: 5),
                 Text(
                   'Prêt pour le Lot $activeLotNum ?',
                   style: TextStyle(
@@ -828,9 +833,38 @@ class DuoWindingPath extends StatelessWidget {
                 ],
               ),
 
+              // Progression du lot
+              const SizedBox(height: 14),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Progression du lot',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.white70 : const Color(0xFF64748B),
+                    ),
+                  ),
+                  Text(
+                    '$completedCount / 10 maîtrisées',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w900,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              AppProgressBar(
+                value: (completedCount / 10).clamp(0.0, 1.0),
+                height: 10,
+              ),
+
               const SizedBox(height: 20),
 
-              // Bouton 3D vert de démarrage
+              // Bouton 3D vert principal de démarrage
               DuoButton(
                 label: 'COMMENCER LA SÉANCE',
                 icon: Icons.play_arrow_rounded,
@@ -840,6 +874,37 @@ class DuoWindingPath extends StatelessWidget {
                   Navigator.of(ctx).pop();
                   onStartLot(lotIndex);
                 },
+              ),
+
+              const SizedBox(height: 10),
+
+              // Modes complémentaires d'entraînement
+              Row(
+                children: [
+                  Expanded(
+                    child: DuoButton(
+                      label: 'Écoute auto',
+                      icon: Icons.headphones_rounded,
+                      variant: DuoButtonVariant.secondary,
+                      onPressed: () {
+                        Navigator.of(ctx).pop();
+                        onAutoPlay?.call(lotIndex);
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: DuoButton(
+                      label: 'Master XP',
+                      icon: Icons.bolt_rounded,
+                      variant: DuoButtonVariant.secondary,
+                      onPressed: () {
+                        Navigator.of(ctx).pop();
+                        onMasterXp?.call(lotIndex);
+                      },
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
