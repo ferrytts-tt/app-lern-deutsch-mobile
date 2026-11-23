@@ -5,10 +5,12 @@ import '../../../../../core/widgets/audio_button.dart';
 import '../../../../../core/widgets/duo_button.dart';
 import '../../../../../core/widgets/german_text_annotator.dart';
 import '../../../../../core/widgets/arabic_text_view.dart';
-import 'package:app_lern_deutsch_mobile/core/widgets/mascot_widget.dart';
+import '../../../../../core/widgets/mascot_widget.dart';
 import '../../../../../domain/models/phrase.dart';
 
-/// Bandeau de retour doux affiché après chaque réponse avec mascotte animée style Duolingo.
+/// Tiroir de feedback Duolingo ultra-dynamique, rassurant et motivant.
+/// Affiche la mascotte 3D avec des expressions vivantes, un bandeau de statut
+/// percutant et des boutons tactiles 3D profonds.
 class FeedbackSheet extends StatelessWidget {
   final bool isSuccess;
   final Phrase phrase;
@@ -34,26 +36,43 @@ class FeedbackSheet extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final bgColor = isSuccess
-        ? (isDark ? const Color(0xFF142E1F) : AppColors.primaryLight)
-        : (isDark ? AppColors.gentleErrorBackgroundDark : AppColors.gentleErrorBackground);
+        ? (isDark ? const Color(0xFF132F20) : const Color(0xFFD7FFB8))
+        : (isDark ? const Color(0xFF3B181E) : const Color(0xFFFFDFE0));
 
-    final titleColor = isSuccess ? AppColors.primary : AppColors.gentleError;
-    final titleText = isSuccess
-        ? (hasMinorTypo ? 'Bien ! (petite frappe acceptée)' : 'Excellent ! ✨')
-        : 'Presque ! Retiens bien :';
+    final borderColor = isSuccess ? const Color(0xFF58CC02) : const Color(0xFFFF4B4B);
+    final titleColor = isSuccess
+        ? (isDark ? const Color(0xFF58CC02) : const Color(0xFF2E7D00))
+        : (isDark ? const Color(0xFFFF8585) : const Color(0xFFEA2B2B));
+
+    final String titleText;
+    final IconData statusIcon;
+    if (isSuccess) {
+      titleText = hasMinorTypo ? 'Bien joué ! (faute de frappe)' : 'Excellent ! ✨';
+      statusIcon = Icons.check_circle_rounded;
+    } else {
+      titleText = 'Bonne réponse :';
+      statusIcon = Icons.cancel_rounded;
+    }
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         border: Border(
           top: BorderSide(
-            color: isSuccess ? AppColors.primary : AppColors.gentleError,
-            width: 2.0,
+            color: borderColor,
+            width: 3.5,
           ),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: borderColor.withValues(alpha: 0.18),
+            blurRadius: 18,
+            offset: const Offset(0, -6),
+          ),
+        ],
       ),
       child: SafeArea(
         top: false,
@@ -64,90 +83,149 @@ class FeedbackSheet extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Mascotte interactive style Duolingo (heureux si juste, maladroit si faux)
+                // Mascotte 3D réactive
                 MascotWidget(
-                  mood: isSuccess ? MascotMood.happy : MascotMood.confused,
-                  size: 68,
+                  size: 72,
+                  mood: isSuccess ? MascotMood.celebrating : MascotMood.sad,
+                  customAsset: 'assets/images/squirrel_3d.png',
                 ),
 
-                const SizedBox(width: 12),
+                const SizedBox(width: 14),
 
                 Expanded(
-                  child: Text(
-                    titleText,
-                    style: TextStyle(
-                      color: titleColor,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(statusIcon, size: 22, color: titleColor),
+                          const SizedBox(width: 6),
+                          Text(
+                            titleText,
+                            style: TextStyle(
+                              color: titleColor,
+                              fontSize: 19,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: -0.3,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (!isSuccess) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          'Ne t\'inquiète pas, tu vas la revoir bientôt !',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? Colors.white60 : const Color(0xFF991B1B),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
+
                 AudioButton(
-                  size: 48,
+                  size: 46,
                   isPlaying: isTtsPlaying,
                   onPressed: onPlayAudio,
                 ),
+
                 if (onClose != null) ...[
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 4),
                   IconButton(
-                    icon: const Icon(Icons.close_rounded, size: 24),
+                    icon: const Icon(Icons.close_rounded, size: 22),
                     tooltip: 'Fermer',
-                    color: isDark ? Colors.white70 : const Color(0xFF4B5563),
+                    color: isDark ? Colors.white60 : const Color(0xFF6B7280),
                     onPressed: onClose,
                   ),
                 ],
               ],
             ),
-            const SizedBox(height: 14),
 
-            // Bonne phrase allemande mise en valeur
-            GermanTextView(
-              text: phrase.de,
-              textAlign: TextAlign.start,
-              baseStyle: AppTextStyles.germanPhraseSmall(isDark: isDark),
-            ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 12),
 
-            // Traduction arabe et française
-            if (phrase.ar != null && phrase.ar!.isNotEmpty) ...[
-              ArabicTextView(
-                text: phrase.ar!,
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-                textAlign: TextAlign.start,
-                color: isDark ? AppColors.arabicPrimaryDark : AppColors.arabicPrimaryLight,
-              ),
-              if (phrase.fr.isNotEmpty) ...[
-                const SizedBox(height: 2),
-                Text(
-                  phrase.fr,
-                  style: AppTextStyles.translation(isDark: isDark).copyWith(fontSize: 14),
+            // Conteneur de la phrase modèle allemande
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF1E293B) : Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: isSuccess
+                      ? (isDark ? const Color(0xFF065F46) : const Color(0xFFBBF7D0))
+                      : (isDark ? const Color(0xFF7F1D1D) : const Color(0xFFFECACA)),
+                  width: 1.5,
                 ),
-              ],
-            ] else if (phrase.fr.isNotEmpty) ...[
-              Text(
-                phrase.fr,
-                style: AppTextStyles.translation(isDark: isDark),
               ),
-            ],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  GermanTextView(
+                    text: phrase.de,
+                    textAlign: TextAlign.start,
+                    baseStyle: AppTextStyles.germanPhraseSmall(isDark: isDark).copyWith(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 17,
+                    ),
+                  ),
 
-            if (phrase.note != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                '💡 ${phrase.note}',
-                style: AppTextStyles.caption(isDark: isDark),
+                  if (phrase.ar != null && phrase.ar!.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    ArabicTextView(
+                      text: phrase.ar!,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      textAlign: TextAlign.start,
+                      color: isDark ? AppColors.arabicPrimaryDark : AppColors.arabicPrimaryLight,
+                    ),
+                  ],
+
+                  if (phrase.fr.isNotEmpty) ...[
+                    const SizedBox(height: 3),
+                    Text(
+                      phrase.fr,
+                      style: AppTextStyles.translation(isDark: isDark).copyWith(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+
+                  if (phrase.note != null && phrase.note!.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF332005) : const Color(0xFFFEF3C7),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        '💡 ${phrase.note}',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: isDark ? const Color(0xFFFBBF24) : const Color(0xFFB45309),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
               ),
-            ],
+            ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
 
-            // Bouton 3D Duolingo Continuer
+            // Grand bouton 3D Duolingo Continuer
             DuoButton(
-              label: 'Continuer',
+              label: 'CONTINUER',
               icon: Icons.arrow_forward_rounded,
               variant: isSuccess ? DuoButtonVariant.primary : DuoButtonVariant.secondary,
-              customColor: isSuccess ? null : AppColors.gentleError,
-              customShadowColor: isSuccess ? null : const Color(0xFFD97706),
+              showGloss: true,
+              customColor: isSuccess ? const Color(0xFF58CC02) : const Color(0xFFFF4B4B),
+              customShadowColor: isSuccess ? const Color(0xFF46A302) : const Color(0xFFD92D2D),
               onPressed: onContinue,
             ),
           ],

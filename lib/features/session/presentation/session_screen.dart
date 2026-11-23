@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/ambient_particles.dart';
 import '../../../domain/engine/session_builder.dart';
 import '../../../domain/engine/srs_engine.dart';
 import 'session_controller.dart';
@@ -113,68 +114,78 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       );
     }
 
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Barre de progression en haut avec bouton fermer
-            SessionProgressHeader(
-              progress: state.progressRatio,
-              current: state.currentIndex + 1,
-              total: state.session?.totalCount ?? 1,
-            ),
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Scaffold(
+        backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        body: SafeArea(
+          child: Stack(
+            children: [
+              const Positioned.fill(
+                child: AmbientParticles(particleCount: 16),
+              ),
+              Column(
+                children: [
+                  // Barre de progression en haut avec bouton fermer
+                  SessionProgressHeader(
+                    progress: state.progressRatio,
+                    current: state.currentIndex + 1,
+                    total: state.session?.totalCount ?? 1,
+                  ),
 
-            // Indicateur de Phase Erreurs (Section 3.4)
-            if (state.isErrorPhase)
-              Container(
-                margin: const EdgeInsets.only(top: 4, bottom: 4),
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.accentLight,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.accentDark.withValues(alpha: 0.4)),
-                ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.refresh_rounded, size: 14, color: AppColors.accentDark),
-                    SizedBox(width: 6),
-                    Text(
-                      'Phase Erreurs • Rattrapage bienveillant',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.accentDark,
+                  // Indicateur de Phase Erreurs (Section 3.4)
+                  if (state.isErrorPhase)
+                    Container(
+                      margin: const EdgeInsets.only(top: 4, bottom: 4),
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: AppColors.accentLight,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.accentDark.withValues(alpha: 0.4)),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.refresh_rounded, size: 14, color: AppColors.accentDark),
+                          SizedBox(width: 6),
+                          Text(
+                            'Phase Erreurs • Rattrapage bienveillant',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.accentDark,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              ),
 
-            const SizedBox(height: 8),
+                  const SizedBox(height: 8),
 
-            // Contenu principal selon le type d'exercice
-            Expanded(
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
-                child: _buildExerciseWidget(currentItem, state, controller, settings),
+                  // Contenu principal selon le type d'exercice
+                  Expanded(
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 300),
+                      child: _buildExerciseWidget(currentItem, state, controller, settings),
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
+            ],
+          ),
         ),
+        bottomSheet: state.isShowingFeedback
+            ? FeedbackSheet(
+                isSuccess: state.lastAnswerSuccess,
+                phrase: currentItem.phrase,
+                hasMinorTypo: state.lastAnswerHasMinorTypo,
+                isTtsPlaying: state.isTtsPlaying,
+                onPlayAudio: () => controller.playTts(slow: false),
+                onContinue: () => controller.continueAfterFeedback(),
+                onClose: () => controller.dismissFeedback(),
+              )
+            : null,
       ),
-      bottomSheet: state.isShowingFeedback
-          ? FeedbackSheet(
-              isSuccess: state.lastAnswerSuccess,
-              phrase: currentItem.phrase,
-              hasMinorTypo: state.lastAnswerHasMinorTypo,
-              isTtsPlaying: state.isTtsPlaying,
-              onPlayAudio: () => controller.playTts(slow: false),
-              onContinue: () => controller.continueAfterFeedback(),
-              onClose: () => controller.dismissFeedback(),
-            )
-          : null,
     );
   }
 
