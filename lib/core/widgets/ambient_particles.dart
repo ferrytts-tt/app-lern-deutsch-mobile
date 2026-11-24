@@ -80,10 +80,10 @@ class _AmbientParticlesState extends State<AmbientParticles> with SingleTickerPr
         _Particle(
           x: _rng.nextDouble(),
           y: _rng.nextDouble(),
-          size: 3.0 + _rng.nextDouble() * 6.5,
-          speed: 0.04 + _rng.nextDouble() * 0.08,
+          size: 6.0 + _rng.nextDouble() * 12.0,
+          speed: 0.035 + _rng.nextDouble() * 0.07,
           phase: _rng.nextDouble() * 2 * math.pi,
-          amplitude: 8.0 + _rng.nextDouble() * 14.0,
+          amplitude: 12.0 + _rng.nextDouble() * 22.0,
           colorIndex: _rng.nextInt(5),
           type: _rng.nextInt(3),
         ),

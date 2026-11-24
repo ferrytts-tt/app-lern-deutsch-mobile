@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../core/widgets/floating_widget.dart';
 import '../../../core/widgets/mascot_widget.dart';
 import '../../../data/database/app_database.dart';
 import '../../../domain/models/media_content.dart';
@@ -348,14 +347,9 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
         children: [
           Row(
             children: [
-              const FloatingWidget(
-                distance: 4.0,
-                duration: Duration(milliseconds: 2400),
-                child: MascotWidget(
-                  size: 68,
-                  mood: MascotMood.happy,
-                  customAsset: 'assets/images/squirrel_3d.png',
-                ),
+              const MascotWidget(
+                size: 76,
+                mood: MascotMood.happy,
               ),
               const SizedBox(width: 14),
               Expanded(

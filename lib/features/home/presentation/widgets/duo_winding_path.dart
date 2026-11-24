@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_progress_bar.dart';
 import '../../../../core/widgets/duo_button.dart';
-import '../../../../core/widgets/floating_widget.dart';
 import '../../../../core/widgets/flying_rewards_overlay.dart';
 import '../../../../core/widgets/mascot_widget.dart';
 import '../../../../domain/models/phrase.dart';
@@ -543,27 +542,27 @@ class DuoWindingPath extends StatelessWidget {
     );
   }
 
-  /// Mascotte 3D qui flotte avec une bulle de dialogue Duolingo
+  /// Mascotte 3D vivante Candy Crush & Duolingo avec bulle de dialogue interactive
   Widget _buildMascotWithSpeechBubble(BuildContext context, int activeLotNum) {
-    return GestureDetector(
-      onTap: () {
-        HapticFeedback.mediumImpact();
-        final box = context.findRenderObject() as RenderBox?;
-        final pos = box?.localToGlobal(Offset.zero) ?? const Offset(150, 300);
-        FlyingRewards.spawn(
-          context: context,
-          from: pos + const Offset(100, 200),
-          to: const Offset(310, 48),
-          count: 5,
-          color: const Color(0xFFFFD700),
-          icon: Icons.star_rounded,
-        );
-      },
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Bulle de dialogue interactive
-          Container(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Bulle de dialogue interactive avec rebond
+        GestureDetector(
+          onTap: () {
+            HapticFeedback.mediumImpact();
+            final box = context.findRenderObject() as RenderBox?;
+            final pos = box?.localToGlobal(Offset.zero) ?? const Offset(150, 300);
+            FlyingRewards.spawn(
+              context: context,
+              from: pos + const Offset(50, 50),
+              to: const Offset(310, 48),
+              count: 6,
+              color: const Color(0xFFFFD700),
+              icon: Icons.star_rounded,
+            );
+          },
+          child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
               color: isDark ? const Color(0xFF1E293B) : Colors.white,
@@ -596,20 +595,27 @@ class DuoWindingPath extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 3),
+        ),
+        const SizedBox(height: 4),
 
-          // Mascotte Écureuil 3D animée
-          const FloatingWidget(
-            distance: 4.5,
-            duration: Duration(milliseconds: 2000),
-            child: MascotWidget(
-              size: 82,
-              mood: MascotMood.happy,
-              customAsset: 'assets/images/squirrel_3d.png',
-            ),
-          ),
-        ],
-      ),
+        // Mascotte Écureuil 3D vivante avec Jelly Physics, Candy Shimmer & Réactions au tap
+        MascotWidget(
+          size: 92,
+          mood: MascotMood.happy,
+          onTap: () {
+            final box = context.findRenderObject() as RenderBox?;
+            final pos = box?.localToGlobal(Offset.zero) ?? const Offset(150, 300);
+            FlyingRewards.spawn(
+              context: context,
+              from: pos + const Offset(100, 150),
+              to: const Offset(310, 48),
+              count: 6,
+              color: const Color(0xFFFFD700),
+              icon: Icons.star_rounded,
+            );
+          },
+        ),
+      ],
     );
   }
 

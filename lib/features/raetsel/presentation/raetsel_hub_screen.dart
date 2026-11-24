@@ -178,7 +178,6 @@ class _RaetselHubScreenState extends ConsumerState<RaetselHubScreen> {
                   const MascotWidget(
                     size: 96,
                     mood: MascotMood.thinking,
-                    customAsset: 'assets/images/squirrel_3d.png',
                   ),
                   const SizedBox(height: 16),
                   Container(

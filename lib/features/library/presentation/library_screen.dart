@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/services/tts_service.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/ambient_particles.dart';
 import '../../../core/widgets/app_progress_bar.dart';
 import '../../../core/widgets/arabic_text_view.dart';
-import '../../../core/widgets/floating_widget.dart';
 import '../../../core/widgets/german_text_annotator.dart';
 import '../../../core/widgets/mascot_widget.dart';
 import '../../../domain/models/phrase.dart';
@@ -51,18 +51,25 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       child: Scaffold(
         backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
         body: SafeArea(
-          child: Column(
+          child: Stack(
             children: [
-              // 1. En-tête Duolingo avec sélecteur d'onglet [Vocabulaire / Écoute]
-              _buildTopHeader(isDark: isDark),
+              const Positioned.fill(
+                child: AmbientParticles(particleCount: 16),
+              ),
+              Column(
+                children: [
+                  // 1. En-tête Duolingo avec sélecteur d'onglet [Vocabulaire / Écoute]
+                  _buildTopHeader(isDark: isDark),
 
-              // 2. Contenu selon l'onglet sélectionné
-              Expanded(
-                child: _selectedTabIndex == 1
-                    // Onglet Écoute & Dialogues (50 lots de dialogues parlés Conrad & Katja)
-                    ? const MediaSectionScreen(isEmbeddedInTab: true)
-                    // Onglet Bibliothèque de Vocabulaire Thématique
-                    : _buildVocabularyContent(context: context, state: state, isDark: isDark),
+                  // 2. Contenu selon l'onglet sélectionné
+                  Expanded(
+                    child: _selectedTabIndex == 1
+                        // Onglet Écoute & Dialogues (50 lots de dialogues parlés Conrad & Katja)
+                        ? const MediaSectionScreen(isEmbeddedInTab: true)
+                        // Onglet Bibliothèque de Vocabulaire Thématique
+                        : _buildVocabularyContent(context: context, state: state, isDark: isDark),
+                  ),
+                ],
               ),
             ],
           ),
@@ -344,15 +351,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       ),
       child: Row(
         children: [
-          FloatingWidget(
-            distance: 4.0,
-            duration: const Duration(milliseconds: 2000),
-            animate: MascotWidget.enableAnimations,
-            child: const MascotWidget(
-              size: 64,
-              mood: MascotMood.happy,
-              customAsset: 'assets/images/squirrel_3d.png',
-            ),
+          const MascotWidget(
+            size: 74,
+            mood: MascotMood.happy,
           ),
           const SizedBox(width: 14),
           Expanded(

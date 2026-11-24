@@ -85,9 +85,8 @@ class RaetselVictoryScreen extends StatelessWidget {
                   // Mascotte 3D en fête
                   const Center(
                     child: MascotWidget(
-                      size: 96,
+                      size: 110,
                       mood: MascotMood.celebrating,
-                      customAsset: 'assets/images/squirrel_3d.png',
                     ),
                   ),
                   const SizedBox(height: 14),

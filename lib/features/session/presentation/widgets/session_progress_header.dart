@@ -38,7 +38,6 @@ class SessionProgressHeader extends StatelessWidget {
             const MascotWidget(
               size: 86,
               mood: MascotMood.thinking,
-              customAsset: 'assets/images/squirrel_3d.png',
             ),
             const SizedBox(height: 12),
             Text(

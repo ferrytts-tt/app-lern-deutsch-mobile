@@ -85,9 +85,8 @@ class FeedbackSheet extends StatelessWidget {
               children: [
                 // Mascotte 3D réactive
                 MascotWidget(
-                  size: 72,
+                  size: 78,
                   mood: isSuccess ? MascotMood.celebrating : MascotMood.sad,
-                  customAsset: 'assets/images/squirrel_3d.png',
                 ),
 
                 const SizedBox(width: 14),

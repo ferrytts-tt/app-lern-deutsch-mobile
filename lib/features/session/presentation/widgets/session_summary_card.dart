@@ -80,7 +80,6 @@ class SessionSummaryCard extends StatelessWidget {
                     const MascotWidget(
                       mood: MascotMood.celebrating,
                       size: 110,
-                      customAsset: 'assets/images/squirrel_3d.png',
                     ),
 
                     const SizedBox(height: 14),
