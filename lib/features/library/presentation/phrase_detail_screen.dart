@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../core/services/audio_recording_service.dart';
 import '../../../core/services/tts_service.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_progress_bar.dart';
-import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/mic_button.dart';
 import '../../../core/widgets/spoken_phrase_card.dart';
 import '../../../data/database/app_database.dart';
@@ -13,7 +12,7 @@ import '../../../domain/models/phrase.dart';
 import '../../../domain/models/topic.dart';
 import '../../../domain/models/user_phrase.dart';
 
-/// Écran complet de détail d'une phrase allemande.
+/// Écran complet de détail d'une phrase allemande au design 3D Duolingo.
 class PhraseDetailScreen extends StatefulWidget {
   final String phraseId;
 
@@ -45,6 +44,12 @@ class _PhraseDetailScreenState extends State<PhraseDetailScreen> {
     super.initState();
     _loadPhraseData();
     _listenAudio();
+  }
+
+  @override
+  void dispose() {
+    _tts.stop();
+    super.dispose();
   }
 
   void _listenAudio() {
@@ -81,6 +86,7 @@ class _PhraseDetailScreenState extends State<PhraseDetailScreen> {
 
   Future<void> _toggleShadowing() async {
     if (_phrase == null) return;
+    HapticFeedback.mediumImpact();
     if (_isRecording) {
       final path = await _audio.stopRecording();
       if (path != null) {
@@ -121,223 +127,391 @@ class _PhraseDetailScreenState extends State<PhraseDetailScreen> {
     final userPhrase = _userPhrase;
     final level = userPhrase?.level ?? 0;
 
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
-      appBar: AppBar(
-        title: Text(topic.title, style: AppTextStyles.titleMedium(isDark: isDark)),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-        child: Column(
-          children: [
-            // Grande carte principale de la phrase parlée (Étape 2)
-            SpokenPhraseCard(
-              phrase: phrase,
-              preferredTranslationLanguage: 'ar',
-              initialShowTranslation: true,
-              initialShowStandard: true,
-              onPlayNormal: () => _speak(slow: false),
-              onPlaySlow: () => _speak(slow: true),
-              onTooEasy: () async {
-                final messenger = ScaffoldMessenger.of(context);
-                final current = _userPhrase ?? UserPhrase(phraseId: phrase.id, dueAt: DateTime.now());
-                final updated = const SrsEngine().markAsTooEasy(current);
-                await _database.saveProgression(updated);
-                if (mounted) {
-                  setState(() => _userPhrase = updated);
-                  messenger.showSnackBar(
-                    const SnackBar(
-                      content: Text('Phrase marquée comme connue (Niveau 4, révision dans 7 jours) !'),
-                      backgroundColor: AppColors.primary,
-                    ),
-                  );
-                }
-              },
-            ),
-
-            const SizedBox(height: 20),
-
-            // Section Shadowing à la demande
-            CustomCard(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      const Icon(Icons.record_voice_over_rounded, color: AppColors.accentDark, size: 22),
-                      const SizedBox(width: 10),
-                      Text(
-                        'Shadowing à la demande',
-                        style: AppTextStyles.bodyLarge(isDark: isDark).copyWith(fontWeight: FontWeight.bold),
-                      ),
-                    ],
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Scaffold(
+        backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        appBar: AppBar(
+          backgroundColor: isDark ? AppColors.surfaceDark : Colors.white,
+          elevation: 0,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          title: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: topic.themeColor.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  topic.title,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: topic.themeColor,
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Entraîne-toi à répéter la phrase avec le bon rythme et réécoute-toi.',
-                    style: AppTextStyles.caption(isDark: isDark),
-                  ),
-                  const SizedBox(height: 18),
-                  MicButton(
-                    isRecording: _isRecording,
-                    onPressed: _toggleShadowing,
-                    label: _isRecording
-                        ? 'Enregistrement en cours...'
-                        : (_isPlayingUserVoice ? 'Réécoute de ta voix...' : 'Appuie pour t’enregistrer'),
-                  ),
-                ],
+                ),
               ),
-            ),
-
-            const SizedBox(height: 20),
-
-            // Carte Niveau SRS et prochaine révision
-            CustomCard(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Maîtrise de la phrase',
-                        style: AppTextStyles.bodyLarge(isDark: isDark).copyWith(fontWeight: FontWeight.bold),
-                      ),
-                      Text(
-                        level >= 6 ? 'Maîtrisée ⭐' : 'Niveau $level / 6',
-                        style: TextStyle(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  AppProgressBar(
-                    value: (level / 6).clamp(0.05, 1.0),
-                    height: 10,
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      const Icon(Icons.event_repeat_rounded, size: 18, color: AppColors.textSecondaryLight),
-                      const SizedBox(width: 8),
-                      Text(
-                        _formatNextReview(userPhrase?.dueAt),
-                        style: AppTextStyles.bodyMedium(isDark: isDark),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      const Icon(Icons.check_circle_outline_rounded, size: 18, color: AppColors.primary),
-                      const SizedBox(width: 8),
-                      Text(
-                        '${userPhrase?.reps ?? 0} répétitions réussies · ${userPhrase?.lapses ?? 0} erreurs douces',
-                        style: AppTextStyles.caption(isDark: isDark),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-
-            if (_examples.isNotEmpty) ...[
-              const SizedBox(height: 20),
-              CustomCard(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.edit_note_rounded, color: AppColors.primary, size: 22),
-                        const SizedBox(width: 8),
-                        Text(
-                          'Mes exemples créés (${_examples.length})',
-                          style: AppTextStyles.bodyLarge(isDark: isDark).copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    ..._examples.map((ex) {
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: 8),
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF1B2F22) : AppColors.primaryLight,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          '• ${ex['example_de'] ?? ''}',
-                          style: AppTextStyles.bodyMedium(isDark: isDark).copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      );
-                    }),
-                  ],
+              const SizedBox(width: 8),
+              Text(
+                'Détail',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w900,
+                  color: isDark ? Colors.white : const Color(0xFF0F172A),
                 ),
               ),
             ],
+          ),
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(1.0),
+            child: Container(
+              color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+              height: 1.0,
+            ),
+          ),
+        ),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+          child: Column(
+            children: [
+              // 1. Grande carte principale de la phrase parlée
+              SpokenPhraseCard(
+                phrase: phrase,
+                preferredTranslationLanguage: 'ar',
+                initialShowTranslation: true,
+                initialShowStandard: true,
+                onPlayNormal: () => _speak(slow: false),
+                onPlaySlow: () => _speak(slow: true),
+                onTooEasy: () async {
+                  HapticFeedback.lightImpact();
+                  final messenger = ScaffoldMessenger.of(context);
+                  final current = _userPhrase ?? UserPhrase(phraseId: phrase.id, dueAt: DateTime.now());
+                  final updated = const SrsEngine().markAsTooEasy(current);
+                  await _database.saveProgression(updated);
+                  if (mounted) {
+                    setState(() => _userPhrase = updated);
+                    messenger.showSnackBar(
+                      const SnackBar(
+                        content: Text('Phrase marquée comme connue (Niveau 4, révision dans 7 jours) !'),
+                        backgroundColor: AppColors.primary,
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                  }
+                },
+              ),
 
-            const SizedBox(height: 20),
+              const SizedBox(height: 18),
 
-            // Historique des passages
-            if (_attempts.isNotEmpty)
-              CustomCard(
-                padding: const EdgeInsets.all(20),
+              // 2. Studio de Shadowing 3D à la demande
+              _buildShadowingStudio(isDark: isDark),
+
+              const SizedBox(height: 18),
+
+              // 3. Carte Niveau SRS & Maîtrise 3D
+              _buildSrsMasteryCard(userPhrase: userPhrase, level: level, isDark: isDark),
+
+              // 4. Exemples créés par le candidat
+              if (_examples.isNotEmpty) ...[
+                const SizedBox(height: 18),
+                _buildExamplesCard(isDark: isDark),
+              ],
+
+              // 5. Historique des passages
+              if (_attempts.isNotEmpty) ...[
+                const SizedBox(height: 18),
+                _buildAttemptsHistoryCard(isDark: isDark),
+              ],
+
+              const SizedBox(height: 32),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Studio 3D de Shadowing vocal interactif
+  Widget _buildShadowingStudio({required bool isDark}) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.surfaceDark : Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: const Color(0xFFF59E0B).withValues(alpha: isDark ? 0.35 : 0.25),
+          width: 1.5,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFF59E0B).withValues(alpha: isDark ? 0.2 : 0.08),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.record_voice_over_rounded, color: Color(0xFFF59E0B), size: 20),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Historique des révisions',
-                      style: AppTextStyles.bodyLarge(isDark: isDark).copyWith(fontWeight: FontWeight.bold),
+                      'Shadowing à la demande',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
+                        color: isDark ? Colors.white : const Color(0xFF0F172A),
+                      ),
                     ),
-                    const SizedBox(height: 12),
-                    ..._attempts.map((att) {
-                      final success = (att['success'] as int) == 1;
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6.0),
-                        child: Row(
-                          children: [
-                            Icon(
-                              success ? Icons.check_circle_rounded : Icons.replay_rounded,
-                              color: success ? AppColors.primary : AppColors.gentleError,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                att['exercise_type'] ?? 'Exercice',
-                                style: AppTextStyles.bodyMedium(isDark: isDark),
-                              ),
-                            ),
-                            Text(
-                              success ? 'Réussi' : 'À revoir',
-                              style: TextStyle(
-                                color: success ? AppColors.primary : AppColors.gentleError,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13,
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }),
+                    Text(
+                      'Répète après Conrad & Katja et écoute ton rythme',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: isDark ? Colors.white60 : const Color(0xFF64748B),
+                      ),
+                    ),
                   ],
                 ),
               ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          MicButton(
+            isRecording: _isRecording,
+            onPressed: _toggleShadowing,
+            label: _isRecording
+                ? 'Enregistrement en cours...'
+                : (_isPlayingUserVoice ? 'Réécoute de ta voix...' : 'Appuie pour t’enregistrer'),
+          ),
+        ],
+      ),
+    );
+  }
 
-            const SizedBox(height: 24),
-          ],
+  /// Carte 3D de Maîtrise SRS
+  Widget _buildSrsMasteryCard({
+    required UserPhrase? userPhrase,
+    required int level,
+    required bool isDark,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.surfaceDark : Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+          width: 1.5,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Maîtrise SRS',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w900,
+                  color: isDark ? Colors.white : const Color(0xFF0F172A),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  level >= 6 ? 'Maîtrisée ⭐' : 'Niveau $level / 6',
+                  style: const TextStyle(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 12.5,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          AppProgressBar(
+            value: (level / 6).clamp(0.05, 1.0),
+            height: 10,
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              const Icon(Icons.event_repeat_rounded, size: 18, color: AppColors.primary),
+              const SizedBox(width: 8),
+              Text(
+                _formatNextReview(userPhrase?.dueAt),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? Colors.white : const Color(0xFF0F172A),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              const Icon(Icons.check_circle_outline_rounded, size: 18, color: Color(0xFF10B981)),
+              const SizedBox(width: 8),
+              Text(
+                '${userPhrase?.reps ?? 0} répétitions réussies · ${userPhrase?.lapses ?? 0} erreurs douces',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isDark ? Colors.white60 : const Color(0xFF64748B),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Exemples créés
+  Widget _buildExamplesCard({required bool isDark}) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.surfaceDark : Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+          width: 1.5,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.edit_note_rounded, color: AppColors.primary, size: 22),
+              const SizedBox(width: 8),
+              Text(
+                'Mes exemples créés (${_examples.length})',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w900,
+                  color: isDark ? Colors.white : const Color(0xFF0F172A),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          ..._examples.map((ex) {
+            return Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF1B2F22) : AppColors.primaryLight,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                '• ${ex['example_de'] ?? ''}',
+                style: TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? Colors.white : const Color(0xFF0F172A),
+                ),
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
+
+  /// Historique des passages
+  Widget _buildAttemptsHistoryCard({required bool isDark}) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.surfaceDark : Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+          width: 1.5,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Historique des révisions',
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w900,
+              color: isDark ? Colors.white : const Color(0xFF0F172A),
+            ),
+          ),
+          const SizedBox(height: 12),
+          ..._attempts.map((att) {
+            final success = (att['success'] as int) == 1;
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6.0),
+              child: Row(
+                children: [
+                  Icon(
+                    success ? Icons.check_circle_rounded : Icons.replay_rounded,
+                    color: success ? AppColors.primary : AppColors.gentleError,
+                    size: 18,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      att['exercise_type'] ?? 'Exercice',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? Colors.white70 : const Color(0xFF334155),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    success ? 'Réussi' : 'À revoir',
+                    style: TextStyle(
+                      color: success ? AppColors.primary : AppColors.gentleError,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
+        ],
       ),
     );
   }
@@ -346,14 +520,14 @@ class _PhraseDetailScreenState extends State<PhraseDetailScreen> {
     if (dueAt == null) return 'Prochaine révision : non planifiée';
     final now = DateTime.now();
     if (dueAt.isBefore(now)) {
-      return 'Prochaine révision : Disponible maintenant !';
+      return 'Disponible maintenant !';
     }
     final diffDays = dueAt.difference(now).inDays;
     if (diffDays == 0) {
-      return 'Prochaine révision : Aujourd’hui';
+      return 'Aujourd’hui';
     } else if (diffDays == 1) {
-      return 'Prochaine révision : Demain';
+      return 'Demain';
     }
-    return 'Prochaine révision : Dans $diffDays jours';
+    return 'Dans $diffDays jours';
   }
 }
