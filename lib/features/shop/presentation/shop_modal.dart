@@ -5,6 +5,7 @@ import '../../../core/services/pronunciation_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/duo_confetti.dart';
+import '../../../core/widgets/mascot_widget.dart';
 import '../../../data/database/app_database.dart';
 import '../../../domain/models/user_profile.dart';
 
@@ -300,6 +301,79 @@ class _ShopModalState extends State<ShopModal> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // Bannière 3D Coffre aux Diamants & Mascotte Hoppla
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 20),
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: isDark
+                                  ? [const Color(0xFF0C243B), const Color(0xFF1E293B)]
+                                  : [const Color(0xFFE0F2FE), const Color(0xFFBAE6FD).withValues(alpha: 0.6)],
+                            ),
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border(
+                              top: BorderSide(
+                                color: isDark ? const Color(0xFF38BDF8).withValues(alpha: 0.4) : Colors.white,
+                                width: 1,
+                              ),
+                              bottom: const BorderSide(color: Color(0xFF0284C7), width: 3.5),
+                              left: const BorderSide(color: Color(0xFF38BDF8), width: 1.2),
+                              right: const BorderSide(color: Color(0xFF38BDF8), width: 1.2),
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.25 : 0.15),
+                                blurRadius: 14,
+                                offset: const Offset(0, 5),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            children: [
+                              MascotWidget(
+                                size: 76,
+                                mood: MascotMood.happy,
+                                animate: MascotWidget.enableAnimations,
+                              ),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        const Text('💎', style: TextStyle(fontSize: 16)),
+                                        const SizedBox(width: 6),
+                                        Text(
+                                          'Coffre aux Diamants',
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w900,
+                                            color: isDark ? Colors.white : const Color(0xFF0369A1),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      'Gagne des diamants en révisant et débloque des protections de série et bonus exclusifs !',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: isDark ? Colors.grey.shade300 : const Color(0xFF0C4A6E),
+                                        height: 1.35,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
                         // Titre section Boosts
                         Row(
                           children: [
@@ -507,16 +581,30 @@ class _ShopModalState extends State<ShopModal> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: isDark ? AppColors.surfaceDark : Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: isPurchased
-              ? AppColors.primary.withValues(alpha: 0.45)
-              : (isDark ? AppColors.borderDark : AppColors.borderLight),
-          width: 1.2,
+        borderRadius: BorderRadius.circular(20),
+        border: Border(
+          top: BorderSide(
+            color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
+            width: 1,
+          ),
+          bottom: BorderSide(
+            color: isPurchased
+                ? AppColors.primaryDark
+                : (isDark ? const Color(0xFF0F172A) : const Color(0xFFCBD5E1)),
+            width: 3.5,
+          ),
+          left: BorderSide(
+            color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
+            width: 1.2,
+          ),
+          right: BorderSide(
+            color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
+            width: 1.2,
+          ),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.03),
+            color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.04),
             blurRadius: 8,
             offset: const Offset(0, 3),
           ),
@@ -525,16 +613,20 @@ class _ShopModalState extends State<ShopModal> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Icône produit
+          // Icône produit 3D
           Container(
-            width: 48,
-            height: 48,
+            width: 52,
+            height: 52,
             decoration: BoxDecoration(
               color: iconBg,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: iconColor.withValues(alpha: 0.35),
+                width: 1.5,
+              ),
             ),
             alignment: Alignment.center,
-            child: Icon(iconData, size: 24, color: iconColor),
+            child: Icon(iconData, size: 26, color: iconColor),
           ),
           const SizedBox(width: 14),
 
@@ -552,7 +644,7 @@ class _ShopModalState extends State<ShopModal> {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
-                          color: isDark ? Colors.white : Colors.black87,
+                          color: isDark ? Colors.white : const Color(0xFF0F172A),
                         ),
                       ),
                     ),
@@ -564,6 +656,10 @@ class _ShopModalState extends State<ShopModal> {
                               ? (isDark ? const Color(0xFF14301E) : const Color(0xFFDCFCE7))
                               : (isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0)),
                           borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: isPurchased ? AppColors.primary : Colors.transparent,
+                            width: 1,
+                          ),
                         ),
                         child: Text(
                           statusLabel,
@@ -589,39 +685,79 @@ class _ShopModalState extends State<ShopModal> {
                 ),
                 const SizedBox(height: 12),
 
-                // Bouton d'achat
+                // Bouton d'achat 3D tactile
                 Align(
                   alignment: Alignment.centerRight,
-                  child: ElevatedButton(
-                    onPressed: isPurchased ? null : onBuy,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: isPurchased
-                          ? Colors.grey.shade400
-                          : (canAfford ? const Color(0xFF0284C7) : Colors.grey.shade600),
-                      foregroundColor: Colors.white,
-                      elevation: isPurchased ? 0 : 2,
+                  child: GestureDetector(
+                    onTap: isPurchased ? null : onBuy,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 150),
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (!isPurchased) ...[
-                          const Icon(Icons.diamond_rounded, size: 13, color: Colors.white),
-                          const SizedBox(width: 4),
-                          Text(
-                            '$price',
-                            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13),
+                      decoration: BoxDecoration(
+                        color: isPurchased
+                            ? (isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0))
+                            : (canAfford ? const Color(0xFF0284C7) : const Color(0xFF64748B)),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border(
+                          top: BorderSide(
+                            color: Colors.white.withValues(alpha: isPurchased ? 0.1 : 0.3),
+                            width: 1,
                           ),
-                          const SizedBox(width: 6),
-                        ],
-                        Text(
-                          isPurchased ? 'Possédé' : 'Acheter',
-                          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
+                          bottom: BorderSide(
+                            color: isPurchased
+                                ? (isDark ? const Color(0xFF1E293B) : const Color(0xFFCBD5E1))
+                                : (canAfford ? const Color(0xFF0369A1) : const Color(0xFF475569)),
+                            width: 3.5,
+                          ),
+                          left: BorderSide(
+                            color: isPurchased
+                                ? (isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1))
+                                : (canAfford ? const Color(0xFF0284C7) : const Color(0xFF64748B)),
+                            width: 1,
+                          ),
+                          right: BorderSide(
+                            color: isPurchased
+                                ? (isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1))
+                                : (canAfford ? const Color(0xFF0284C7) : const Color(0xFF64748B)),
+                            width: 1,
+                          ),
                         ),
-                      ],
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.12),
+                            blurRadius: 4,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (!isPurchased) ...[
+                            const Icon(Icons.diamond_rounded, size: 14, color: Colors.white),
+                            const SizedBox(width: 4),
+                            Text(
+                              '$price',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w900,
+                                fontSize: 13,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          Text(
+                            isPurchased ? 'Possédé' : 'Acheter',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 12,
+                              color: isPurchased
+                                  ? (isDark ? Colors.grey.shade400 : Colors.grey.shade600)
+                                  : Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

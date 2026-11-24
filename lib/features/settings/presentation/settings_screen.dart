@@ -8,7 +8,9 @@ import '../../../core/services/tts_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/custom_card.dart';
+import '../../../core/widgets/mascot_widget.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../shop/presentation/shop_modal.dart';
 import '../../subscription/presentation/premium_paywall_modal.dart';
 import 'settings_controller.dart';
 
@@ -286,10 +288,192 @@ class SettingsScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // En-tête 3D avec Mascotte Hoppla
+            Container(
+              margin: const EdgeInsets.only(bottom: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: isDark
+                      ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
+                      : [const Color(0xFFE8F5E9), const Color(0xFFC8E6C9).withValues(alpha: 0.5)],
+                ),
+                borderRadius: BorderRadius.circular(20),
+                border: Border(
+                  top: BorderSide(
+                    color: isDark ? const Color(0xFF334155) : Colors.white,
+                    width: 1,
+                  ),
+                  bottom: const BorderSide(color: AppColors.primaryDark, width: 3.5),
+                  left: BorderSide(
+                    color: isDark ? const Color(0xFF334155) : const Color(0xFFA5D6A7),
+                    width: 1.2,
+                  ),
+                  right: BorderSide(
+                    color: isDark ? const Color(0xFF334155) : const Color(0xFFA5D6A7),
+                    width: 1.2,
+                  ),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: isDark ? 0.2 : 0.1),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  MascotWidget(
+                    size: 72,
+                    mood: MascotMood.happy,
+                    animate: MascotWidget.enableAnimations,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Personnalise ton expérience !',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w900,
+                            color: isDark ? Colors.white : AppColors.primaryDark,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Ajuste ton rythme, la voix de Katja & Conrad, et synchronise ton compte pour ne rien perdre.',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: isDark ? Colors.grey.shade300 : const Color(0xFF065F46),
+                            height: 1.3,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
             // 0. Espace Candidat & Synchronisation Cloud
             _buildSectionTitle('Compte Candidat & Cloud', isDark),
             _CandidateAccountCard(isDark: isDark),
             const SizedBox(height: 12),
+
+            // 0.1. Boutique Hoppla & Diamants
+            _buildSectionTitle('Boutique & Récompenses', isDark),
+            Container(
+              margin: const EdgeInsets.only(bottom: 16),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () => ShopModal.show(context),
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF0C243B) : const Color(0xFFF0F9FF),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border(
+                        top: BorderSide(
+                          color: isDark ? const Color(0xFF0284C7).withValues(alpha: 0.4) : Colors.white,
+                          width: 1,
+                        ),
+                        bottom: const BorderSide(color: Color(0xFF0284C7), width: 3.5),
+                        left: const BorderSide(color: Color(0xFF38BDF8), width: 1.2),
+                        right: const BorderSide(color: Color(0xFF38BDF8), width: 1.2),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.25 : 0.12),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF0284C7).withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: const Color(0xFF0284C7), width: 1.5),
+                          ),
+                          child: const Icon(Icons.storefront_rounded, color: Color(0xFF0284C7), size: 26),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  const Text('💎', style: TextStyle(fontSize: 16)),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    'Boutique Hoppla !',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w900,
+                                      color: isDark ? Colors.white : const Color(0xFF0369A1),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                'Échange tes diamants contre des Jokers d\'examen, gels de série et packs secrets.',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: isDark ? Colors.grey.shade400 : const Color(0xFF0C4A6E),
+                                  height: 1.3,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF0284C7),
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFF0284C7).withValues(alpha: 0.3),
+                                blurRadius: 4,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'Ouvrir',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              SizedBox(width: 4),
+                              Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 10),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
 
             // 0.2. Abonnement Hoppla Pro & Accès Admin
             _buildSectionTitle('Abonnement & Accès', isDark),
@@ -1016,11 +1200,32 @@ class _ThemeOptionChip extends StatelessWidget {
                 ? AppColors.primary
                 : (isDark ? AppColors.surfaceDark : AppColors.backgroundLight),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: isSelected
-                  ? AppColors.primary
-                  : (isDark ? AppColors.borderDark : AppColors.borderLight),
-            ),
+            border: isSelected
+                ? Border(
+                    top: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.35),
+                      width: 1,
+                    ),
+                    bottom: const BorderSide(
+                      color: AppColors.primaryDark,
+                      width: 3.5,
+                    ),
+                    left: const BorderSide(color: AppColors.primary, width: 1),
+                    right: const BorderSide(color: AppColors.primary, width: 1),
+                  )
+                : Border.all(
+                    color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                    width: 1.2,
+                  ),
+            boxShadow: isSelected
+                ? [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.25),
+                      blurRadius: 6,
+                      offset: const Offset(0, 2),
+                    ),
+                  ]
+                : null,
           ),
           child: Column(
             children: [
