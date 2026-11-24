@@ -28,11 +28,11 @@ class PrimaryButton extends StatelessWidget {
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor ?? AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: const Color(0xFF451A03),
           disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.5),
           shape: const StadiumBorder(),
           elevation: 2,
-          shadowColor: AppColors.primary.withValues(alpha: 0.25),
+          shadowColor: AppColors.primaryDark.withValues(alpha: 0.25),
           padding: const EdgeInsets.symmetric(horizontal: 24),
         ),
         child: isLoading
@@ -41,7 +41,7 @@ class PrimaryButton extends StatelessWidget {
                 width: 24,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF451A03)),
                 ),
               )
             : Row(
@@ -49,13 +49,13 @@ class PrimaryButton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) ...[
-                    Icon(icon, size: 22, color: Colors.white),
+                    Icon(icon, size: 22, color: const Color(0xFF451A03)),
                     const SizedBox(width: 8),
                   ],
                   Flexible(
                     child: Text(
                       label,
-                      style: AppTextStyles.buttonPrimary,
+                      style: AppTextStyles.buttonPrimary.copyWith(color: const Color(0xFF451A03)),
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                     ),

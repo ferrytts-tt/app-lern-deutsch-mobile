@@ -25,11 +25,11 @@ import '../../../domain/models/user_phrase.dart';
 import '../../../domain/models/user_profile.dart';
 import '../../media/data/media_repository.dart';
 import '../../media/domain/media_unlock_manager.dart';
-import '../../raetsel/domain/raetsel_manager.dart';
 import '../../shop/presentation/shop_modal.dart';
 import '../../../core/services/subscription_service.dart';
 import '../../subscription/presentation/premium_paywall_modal.dart';
 import 'widgets/duo_winding_path.dart';
+import 'widgets/home_bento_action_hub.dart';
 
 class _DailyQuestItem {
   final String id;
@@ -89,13 +89,10 @@ class _HomeScreenState extends State<HomeScreen> {
   int _streakDays = 0;
   UserProfile _profile = const UserProfile();
   SharedPreferences? _prefs;
-  bool _isRaetselUnlocked = false;
-  int _raetselLevelNum = 1;
 
   @override
   void initState() {
     super.initState();
-    RaetselManager.instance.unlockNotifier.addListener(_onProgressionChanged);
     ProgressionUpdateNotifier.instance.addListener(_onProgressionChanged);
     SubscriptionService.instance.premiumNotifier.addListener(_onProgressionChanged);
     _loadDashboardData();
@@ -103,7 +100,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
-    RaetselManager.instance.unlockNotifier.removeListener(_onProgressionChanged);
     ProgressionUpdateNotifier.instance.removeListener(_onProgressionChanged);
     SubscriptionService.instance.premiumNotifier.removeListener(_onProgressionChanged);
     _isAutoPlayingBatch = false;
@@ -427,8 +423,6 @@ class _HomeScreenState extends State<HomeScreen> {
       final int todayXp = prefs.getInt(dayKey) ?? 0;
       final int todayAudioCount = prefs.getInt('audio_count_$todayDateKey') ?? (hasListened ? 1 : 0);
       final int totalGems = prefs.getInt('total_gems') ?? 0;
-      final bool isRaetselUnlocked = await RaetselManager.instance.isUnlocked(prefs: prefs);
-      final int raetselLevel = await RaetselManager.instance.getCurrentLevelNumber(prefs: prefs);
 
       if (mounted) {
         setState(() {
@@ -446,8 +440,6 @@ class _HomeScreenState extends State<HomeScreen> {
           _todayXp = todayXp;
           _todayAudioCount = todayAudioCount;
           _totalGems = totalGems;
-          _isRaetselUnlocked = isRaetselUnlocked;
-          _raetselLevelNum = raetselLevel;
           _isLoading = false;
         });
       }
@@ -862,15 +854,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     // 3. Bento Hub : Grand Examen de Palier (20/30) & Répétitions SRS côté à côté
                     _buildBentoActionHub(isDark: isDark),
 
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
 
-                    // 4.1 Carte Hoppla Rätsel (Mots croisés à niveaux) si débloqué après l'Examen 1
-                    if (_isRaetselUnlocked) ...[
-                      _buildRaetselCard(isDark: isDark),
-                      const SizedBox(height: 14),
-                    ],
-
-                    // 5. Les 10 phrases du lot actif (Interactif avec écoute audio Conrad/Katja et annotations)
+                    // 4. Les 10 phrases du lot actif (Interactif avec écoute audio Conrad/Katja et annotations)
                     _buildTodayTenPhrasesSection(isDark: isDark),
 
                     const SizedBox(height: 14),
@@ -966,7 +952,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 leadingWidget: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.play_arrow_rounded, color: Colors.white, size: 22),
+                    Icon(Icons.play_arrow_rounded, color: Color(0xFF451A03), size: 22),
                     SizedBox(width: 4),
                     Text('🚀', style: TextStyle(fontSize: 16)),
                   ],
@@ -1388,14 +1374,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF10B981), Color(0xFF059669)],
+                        colors: [Color(0xFFFF2E7E), Color(0xFFE11D48)],
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                       ),
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: const [
                         BoxShadow(
-                          color: Color(0xFF047857),
+                          color: Color(0xFFBE123C),
                           offset: Offset(0, 3),
                           blurRadius: 0,
                         ),
@@ -1428,229 +1414,76 @@ class _HomeScreenState extends State<HomeScreen> {
 
   /// Bento Hub : Regroupe le Grand Examen de Palier et la Spirale SRS dans un format moderne à 2 colonnes
   Widget _buildBentoActionHub({required bool isDark}) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final isNarrow = constraints.maxWidth < 440;
-        if (isNarrow) {
-          return Column(
-            children: [
-              _buildPalierExamTile(isDark: isDark),
-              const SizedBox(height: 12),
-              _buildRepetitionsTile(isDark: isDark),
-            ],
-          );
-        }
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(child: _buildPalierExamTile(isDark: isDark)),
-            const SizedBox(width: 12),
-            Expanded(child: _buildRepetitionsTile(isDark: isDark)),
-          ],
-        );
-      },
-    );
-  }
-
-  /// Tuile Bento : Grand Examen de Palier (tous les 30 phrases, seuil 20/30)
-  Widget _buildPalierExamTile({required bool isDark}) {
     if (_allPhrases.isEmpty) return const SizedBox.shrink();
 
     final palierIndex = (_currentBatchIndex ~/ 3) + 1;
     final palierStart = (palierIndex - 1) * 30;
     final palierEnd = (palierIndex * 30).clamp(0, _allPhrases.length);
     final palierPhrases = _allPhrases.sublist(palierStart, palierEnd);
+    final palierTotal = palierPhrases.length;
 
-    final completedInPalier = palierPhrases.where((p) {
-      final prog = _userProgress[p.id];
-      return prog != null && (prog.level > 0 || prog.reps > 0);
-    }).length;
-
-    final bool isExamPassed = MediaUnlockManager.isPalierExamPassed(palierIndex, _prefs);
-    final int? lastScore = _prefs?.getInt('palier_exam_${palierIndex}_score');
-    final bool are30PhrasesCompleted = _isPalierReadyForExam(palierIndex);
+    final completedInPalier = palierPhrases
+        .where((p) => HomeBentoActionHub.isPhraseStarted(_userProgress[p.id]))
+        .length;
 
     final lotA = (palierIndex - 1) * 3 + 1;
     final lotB = lotA + 1;
     final lotC = lotA + 2;
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.surfaceDark : Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: isExamPassed
-              ? AppColors.primary.withValues(alpha: 0.5)
-              : (are30PhrasesCompleted
-                  ? const Color(0xFFF59E0B).withValues(alpha: 0.6)
-                  : (isDark ? const Color(0xFF312E81).withValues(alpha: 0.6) : const Color(0xFFC7D2FE))),
-          width: 1.6,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF6366F1).withValues(alpha: 0.06),
-            blurRadius: 14,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: isExamPassed
-                      ? (isDark ? const Color(0xFF14301E) : const Color(0xFFDCFCE7))
-                      : (are30PhrasesCompleted
-                          ? (isDark ? const Color(0xFF332005) : const Color(0xFFFEF3C7))
-                          : (isDark ? const Color(0xFF1E1B4B) : const Color(0xFFEEF2FF))),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: isDark ? Colors.transparent : const Color(0xFFC7D2FE).withValues(alpha: 0.6),
-                    width: 1,
+    return HomeBentoActionHub(
+      isDark: isDark,
+      currentBatchIndex: _currentBatchIndex,
+      maxUnlockedBatch: _calculateUnlockedBatchIndex(),
+      allPhrases: _allPhrases,
+      userProgress: _userProgress,
+      isExamPassed: MediaUnlockManager.isPalierExamPassed(palierIndex, _prefs),
+      lastExamScore: _prefs?.getInt('palier_exam_${palierIndex}_score'),
+      isPalierReadyForExam: _isPalierReadyForExam(palierIndex),
+      onOpenExam: () async {
+        await TtsService.instance.stop();
+        if (!mounted) return;
+        setState(() => _isPlayingAudio = false);
+        context
+            .push('/palier-exam?palier=$palierIndex', extra: palierPhrases)
+            .then((_) {
+          if (mounted) _loadDashboardData();
+        });
+      },
+      onLockedExamTap: () {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Row(
+              children: [
+                const Icon(Icons.lock_rounded, color: Colors.orangeAccent),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Examen P$palierIndex verrouillé. Validez d\'abord les Lots L$lotA, L$lotB et L$lotC ($completedInPalier/$palierTotal phrases terminées).',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      isExamPassed
-                          ? Icons.workspace_premium_rounded
-                          : (are30PhrasesCompleted ? Icons.school_rounded : Icons.lock_rounded),
-                      size: 13,
-                      color: isExamPassed
-                          ? AppColors.primary
-                          : (are30PhrasesCompleted ? const Color(0xFFD97706) : const Color(0xFF4338CA)),
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      'PALIER $palierIndex',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
-                        color: isExamPassed
-                            ? AppColors.primary
-                            : (are30PhrasesCompleted ? const Color(0xFFD97706) : const Color(0xFF312E81)),
-                        letterSpacing: 0.4,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
-                  color: isExamPassed
-                      ? AppColors.primary.withValues(alpha: 0.12)
-                      : (lastScore != null
-                          ? Colors.red.withValues(alpha: 0.12)
-                          : (isDark ? const Color(0xFF1E1B4B) : const Color(0xFFEEF2FF))),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  lastScore != null ? '$lastScore/30 pts' : 'Seuil 20/30',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: isExamPassed
-                        ? AppColors.primary
-                        : (lastScore != null
-                            ? Colors.redAccent
-                            : (isDark ? const Color(0xFFA5B4FC) : const Color(0xFF4338CA))),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            isExamPassed
-                ? 'Examen Validé ! 🎓'
-                : (are30PhrasesCompleted ? 'Examen Prêt ! 🏆' : 'Grand Examen (30 Q) · Verrouillé 🔒'),
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w900,
-              color: isDark ? Colors.white : const Color(0xFF0F172A),
+              ],
             ),
+            backgroundColor: const Color(0xFF0F172A),
+            behavior: SnackBarBehavior.floating,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            duration: const Duration(seconds: 3),
           ),
-          const SizedBox(height: 2),
-          Text(
-            isExamPassed
-                ? 'Note : ${lastScore ?? 20}/30 · Approuvé'
-                : (are30PhrasesCompleted
-                    ? 'Note min. 20/30 requise · Lots L$lotA, L$lotB, L$lotC validés'
-                    : '$completedInPalier / 30 phrases prêtes (Requis : Lots L$lotA, L$lotB, L$lotC)'),
-            style: TextStyle(
-              fontSize: 11,
-              color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: LinearProgressIndicator(
-              value: palierPhrases.isNotEmpty ? (completedInPalier / palierPhrases.length).clamp(0.0, 1.0) : 0.0,
-              minHeight: 7,
-              backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFEEF2F6),
-              valueColor: AlwaysStoppedAnimation<Color>(
-                isExamPassed ? AppColors.primary : (are30PhrasesCompleted ? const Color(0xFFF59E0B) : const Color(0xFF6366F1)),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: DuoButton(
-              label: isExamPassed
-                  ? '🔄 Repasser'
-                  : (are30PhrasesCompleted ? '🎓 Passer l\'Examen' : '🔒 Verrouillé ($completedInPalier/30)'),
-              variant: (!isExamPassed && are30PhrasesCompleted)
-                  ? DuoButtonVariant.secondary
-                  : DuoButtonVariant.outline,
-              icon: isExamPassed
-                  ? Icons.replay_rounded
-                  : (are30PhrasesCompleted ? Icons.school_rounded : Icons.lock_rounded),
-              onPressed: (isExamPassed || are30PhrasesCompleted)
-                  ? () async {
-                      await TtsService.instance.stop();
-                      if (!mounted) return;
-                      setState(() => _isPlayingAudio = false);
-                      context.push('/palier-exam?palier=$palierIndex', extra: palierPhrases).then((_) {
-                        if (mounted) _loadDashboardData();
-                      });
-                    }
-                  : () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Row(
-                            children: [
-                              const Icon(Icons.lock_rounded, color: Colors.orangeAccent),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Text(
-                                  'Examen P$palierIndex verrouillé 🔒. Validez d\'abord les Lots L$lotA, L$lotB et L$lotC ($completedInPalier/30 phrases terminées).',
-                                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-                                ),
-                              ),
-                            ],
-                          ),
-                          backgroundColor: const Color(0xFF0F172A),
-                          behavior: SnackBarBehavior.floating,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                          duration: const Duration(seconds: 3),
-                        ),
-                      );
-                    },
-            ),
-          ),
-        ],
-      ),
+        );
+      },
+      onStartRepetitions: () async {
+        await TtsService.instance.stop();
+        if (!mounted) return;
+        setState(() => _isPlayingAudio = false);
+        final repIds = _buildRepetitionPhraseIds(targetCount: 10);
+        context
+            .push('/session', extra: repIds)
+            .then((_) => _loadDashboardData());
+      },
     );
   }
 
@@ -1662,7 +1495,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final maxUnlockedBatch = _calculateUnlockedBatchIndex();
     // Vivier englobant tous les lots débloqués depuis le premier Lot 1 (phrases 1 à 10) jusqu'au lot courant
-    final maxPhraseIndex = ((maxUnlockedBatch + 1) * 10).clamp(0, _allPhrases.length);
+    final maxPhraseIndex =
+        ((maxUnlockedBatch + 1) * 10).clamp(0, _allPhrases.length);
     final poolPhrases = _allPhrases.sublist(0, maxPhraseIndex);
 
     // 1. Détecter les vraies erreurs (fautes réelles) et les phrases en cours d'assimilation
@@ -1674,13 +1508,10 @@ class _HomeScreenState extends State<HomeScreen> {
       final prog = _userProgress[phrase.id];
       if (prog == null) continue;
 
-      final bool hasRealError = prog.lastResult == false ||
-          prog.consecutiveErrors > 0 ||
-          (prog.lapses > 0 && prog.level <= 1) ||
-          prog.isDifficult;
-
+      final bool hasRealError = HomeBentoActionHub.hasRealError(prog);
       final bool isFragile = prog.level == 1 && !hasRealError;
-      final bool isLearned = prog.level > 1 || (prog.reps > 0 && prog.lastResult == true);
+      final bool isLearned =
+          prog.level > 1 || (prog.reps > 0 && prog.lastResult == true);
 
       if (hasRealError) {
         realErrorPhrases.add(phrase);
@@ -1738,290 +1569,6 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return selectedIds;
-  }
-
-  /// Tuile Bento : Répétitions & Ancrage (SRS)
-  Widget _buildRepetitionsTile({required bool isDark}) {
-    final maxUnlockedBatch = _calculateUnlockedBatchIndex();
-    final maxPhraseIndex = ((maxUnlockedBatch + 1) * 10).clamp(0, _allPhrases.length);
-    final poolPhrases = _allPhrases.sublist(0, maxPhraseIndex);
-
-    final realErrorPhrases = poolPhrases.where((p) {
-      final prog = _userProgress[p.id];
-      return prog != null && (
-          prog.lastResult == false ||
-          prog.consecutiveErrors > 0 ||
-          (prog.lapses > 0 && prog.level <= 1) ||
-          prog.isDifficult
-      );
-    }).toList();
-
-    final currentLotNum = _currentBatchIndex + 1;
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.surfaceDark : Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: realErrorPhrases.isNotEmpty
-              ? const Color(0xFFF59E0B).withValues(alpha: 0.6)
-              : (isDark ? AppColors.borderDark : const Color(0xFFBAE6FD)),
-          width: 1.6,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF0284C7).withValues(alpha: 0.06),
-            blurRadius: 14,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF0C243B) : const Color(0xFFE0F2FE),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: isDark ? Colors.transparent : const Color(0xFFBAE6FD).withValues(alpha: 0.6),
-                    width: 1,
-                  ),
-                ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.sync_rounded, size: 14, color: Color(0xFF0284C7)),
-                    SizedBox(width: 4),
-                    Text(
-                      'SRS SPIRALE',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF0284C7),
-                        letterSpacing: 0.4,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
-                  color: realErrorPhrases.isNotEmpty
-                      ? const Color(0xFFFEF3C7)
-                      : (isDark ? const Color(0xFF14301E) : const Color(0xFFDCFCE7)),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  realErrorPhrases.isNotEmpty ? '${realErrorPhrases.length} erreurs' : '✨ Au top',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w900,
-                    color: realErrorPhrases.isNotEmpty ? const Color(0xFFB45309) : AppColors.primary,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Répétitions & Ancrage',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w900,
-              color: isDark ? Colors.white : const Color(0xFF0F172A),
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            realErrorPhrases.isNotEmpty
-                ? '⚠️ ${realErrorPhrases.length} phrase${realErrorPhrases.length > 1 ? 's' : ''} avec erreur à refaire'
-                : 'Vivier Lots 1 à $currentLotNum (${poolPhrases.length} phrases)',
-            style: TextStyle(
-              fontSize: 11,
-              color: realErrorPhrases.isNotEmpty
-                  ? (isDark ? const Color(0xFFFBBF24) : const Color(0xFFB45309))
-                  : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
-              fontWeight: FontWeight.w700,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: LinearProgressIndicator(
-              value: realErrorPhrases.isEmpty ? 1.0 : (1.0 - (realErrorPhrases.length / poolPhrases.length.clamp(1, 100))).clamp(0.1, 1.0),
-              minHeight: 7,
-              backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFEEF2F6),
-              valueColor: AlwaysStoppedAnimation<Color>(
-                realErrorPhrases.isNotEmpty ? const Color(0xFFF59E0B) : const Color(0xFF0284C7),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: DuoButton(
-              label: realErrorPhrases.isNotEmpty ? '🔁 Refaire les erreurs (${realErrorPhrases.length})' : '🔁 Réviser',
-              variant: realErrorPhrases.isNotEmpty ? DuoButtonVariant.secondary : DuoButtonVariant.outline,
-              icon: Icons.repeat_rounded,
-              onPressed: () async {
-                await TtsService.instance.stop();
-                if (!mounted) return;
-                setState(() => _isPlayingAudio = false);
-                final repIds = _buildRepetitionPhraseIds(targetCount: 10);
-                context.push('/session', extra: repIds).then((_) => _loadDashboardData());
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Carte interactive Hoppla Rätsel (Mots croisés à niveaux)
-  /// Débloquée immédiatement après la réussite de l'Examen 1 (20/30)
-  Widget _buildRaetselCard({required bool isDark}) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: isDark
-              ? [const Color(0xFF0F766E), const Color(0xFF134E4A)]
-              : [const Color(0xFF14B8A6), const Color(0xFF0D9488)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF0D9488).withValues(alpha: isDark ? 0.35 : 0.25),
-            blurRadius: 14,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: () {
-            context.go('/raetsel');
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                // Badge icône puzzle
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.22),
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  child: const Icon(
-                    Icons.extension_rounded,
-                    color: Colors.white,
-                    size: 32,
-                  ),
-                ),
-                const SizedBox(width: 14),
-                // Titre et détails
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.25),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: const Text(
-                              'HOPPLA RÄTSEL',
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          const Icon(Icons.bolt_rounded, size: 14, color: AppColors.accentLight),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Jouer au Niveau $_raetselLevelNum',
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      const Text(
-                        'Mots croisés avec tes phrases apprises',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white70,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                // Bouton Jouer
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.12),
-                        blurRadius: 5,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Jouer',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w900,
-                          color: Color(0xFF0F766E),
-                        ),
-                      ),
-                      SizedBox(width: 4),
-                      Icon(
-                        Icons.play_arrow_rounded,
-                        size: 18,
-                        color: Color(0xFF0F766E),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
   }
 
   Widget _buildProgressCard({

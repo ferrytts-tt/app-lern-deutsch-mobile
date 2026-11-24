@@ -56,15 +56,15 @@ class DuoWindingPath extends StatelessWidget {
     return pattern[lotIndex % pattern.length];
   }
 
-  /// Palette de couleur dynamique selon le palier
+  /// Palette de couleur dynamique selon le palier (mettant en avant le rose et jaune vifs)
   List<Color> _getPalierColors(int palierIndex) {
     const palierPalettes = [
-      [Color(0xFF10B981), Color(0xFF059669)], // Palier 1 : Menthe / Vert Forêt
-      [Color(0xFF3B82F6), Color(0xFF1D4ED8)], // Palier 2 : Bleu Océan
+      [Color(0xFFFF2E7E), Color(0xFFBE185D)], // Palier 1 : Rose Vif Bonbon / Fuchsia
+      [Color(0xFFFF9600), Color(0xFFD97706)], // Palier 2 : Or Solaire / Ambre Doré
       [Color(0xFF8B5CF6), Color(0xFF6D28D9)], // Palier 3 : Violet Améthyste
-      [Color(0xFFF59E0B), Color(0xFFD97706)], // Palier 4 : Ambre Doré
-      [Color(0xFFEC4899), Color(0xFFBE185D)], // Palier 5 : Rose Framboise
-      [Color(0xFF14B8A6), Color(0xFF0F766E)], // Palier 6 : Turquoise
+      [Color(0xFF06B6D4), Color(0xFF0891B2)], // Palier 4 : Cyan Lagon
+      [Color(0xFF10B981), Color(0xFF059669)], // Palier 5 : Émeraude
+      [Color(0xFFF43F5E), Color(0xFFE11D48)], // Palier 6 : Framboise
     ];
     return palierPalettes[(palierIndex - 1) % palierPalettes.length];
   }

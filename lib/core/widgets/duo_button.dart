@@ -94,11 +94,17 @@ class _DuoButtonState extends State<DuoButton> {
     if (!_isEnabled) {
       return isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8);
     }
+    if (widget.customColor != null) {
+      return widget.customColor!.computeLuminance() > 0.55
+          ? const Color(0xFF451A03)
+          : Colors.white;
+    }
     if (widget.variant == DuoButtonVariant.outline) {
       return isDark ? Colors.white : AppColors.textPrimaryLight;
     }
-    if (widget.variant == DuoButtonVariant.accent) {
-      return const Color(0xFF4A3500);
+    if (widget.variant == DuoButtonVariant.primary ||
+        widget.variant == DuoButtonVariant.accent) {
+      return const Color(0xFF451A03);
     }
     return Colors.white;
   }

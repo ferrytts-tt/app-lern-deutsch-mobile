@@ -110,7 +110,7 @@ void main() {
     expect(find.text('0 / 30'), findsOneWidget);
   });
 
-  testWidgets('Réussir l\'Examen 1 débloque Hoppla Rätsel en direct et affiche la carte sur l\'accueil', (tester) async {
+  testWidgets('Réussir l\'Examen 1 débloque l\'onglet Hoppla Rätsel sans carte sur l\'accueil', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 1.0;
 
@@ -129,21 +129,25 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.text('Jouer au Niveau 1'), findsNothing);
+    expect(find.text('HOPPLA RÄTSEL'), findsNothing);
 
     // Débloquer l'Examen 1 via RaetselManager sans redémarrage
     await RaetselManager.instance.onExam1Passed(prefs: prefs);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    // La carte "Jouer au Niveau 1" apparaît sur l'accueil
-    expect(find.text('Jouer au Niveau 1'), findsOneWidget);
+    // La carte Hoppla Rätsel n'apparaît plus sur l'accueil
+    expect(find.text('Jouer au Niveau 1'), findsNothing);
+    expect(find.text('HOPPLA RÄTSEL'), findsNothing);
 
-    // Taper sur la carte ouvre le mode Rätsel
-    await tester.tap(find.text('Jouer au Niveau 1'));
+    // Taper sur l'onglet puzzle de la barre du bas ouvre le mode Rätsel débloqué
+    final puzzleIcon = find.byIcon(Icons.extension_rounded).last;
+    await tester.tap(puzzleIcon);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
     // On est maintenant sur Rätsel
+    expect(find.byType(RaetselLockedDialog), findsNothing);
     expect(find.text('Niveau 1'), findsOneWidget);
   });
 }

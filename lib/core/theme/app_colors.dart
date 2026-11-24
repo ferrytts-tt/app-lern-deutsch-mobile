@@ -5,20 +5,20 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // --- Verts (croissance, action principale, das) ---
-  static const Color primary = Color(0xFF10B981);
-  static const Color primaryDark = Color(0xFF059669);
-  static const Color primaryLight = Color(0xFFD1FAE5);
+  // --- Jaune Vif (Action principale, boutons énergiques, solaire) ---
+  static const Color primary = Color(0xFFFFC800);
+  static const Color primaryDark = Color(0xFFD97706);
+  static const Color primaryLight = Color(0xFFFEF3C7);
 
-  // --- Bleus (information, écoute audio, der) ---
-  static const Color secondary = Color(0xFF3B82F6);
-  static const Color secondaryDark = Color(0xFF1D4ED8);
-  static const Color secondaryLight = Color(0xFFDBEAFE);
+  // --- Rose Vif (Action secondaire, dynamisme bonbon, fuchsia néon) ---
+  static const Color secondary = Color(0xFFFF2E7E);
+  static const Color secondaryDark = Color(0xFFBE185D);
+  static const Color secondaryLight = Color(0xFFFCE7F3);
 
-  // --- Jaunes & Or (récompenses, séries, micro shadowing, die) ---
-  static const Color accent = Color(0xFFF59E0B);
-  static const Color accentDark = Color(0xFFD97706);
-  static const Color accentLight = Color(0xFFFEF3C7);
+  // --- Accent & Oranges (récompenses, séries, micro shadowing) ---
+  static const Color accent = Color(0xFFFF9600);
+  static const Color accentDark = Color(0xFFC2410C);
+  static const Color accentLight = Color(0xFFFFEDD5);
 
   // --- Neutres & Surfaces (Thème Clair) ---
   static const Color backgroundLight = Color(0xFFF8FAFC);

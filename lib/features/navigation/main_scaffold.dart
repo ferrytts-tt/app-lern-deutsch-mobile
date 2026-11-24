@@ -150,47 +150,46 @@ class _MainScaffoldState extends State<MainScaffold> with SingleTickerProviderSt
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  // 1. Accueil (Pilule verte pastel avec maison 3D)
+                  // 1. Accueil (Pilule jaune solaire 3D style Duolingo)
                   _PillNavBarItem(
                     label: 'Accueil',
                     isSelected: currentIndex == 0,
                     activeBgColor: isDark
-                        ? const Color(0xFF064E3B).withValues(alpha: 0.5)
-                        : const Color(0xFFD4F7E7),
+                        ? const Color(0xFF451A03).withValues(alpha: 0.5)
+                        : const Color(0xFFFEF3C7),
                     activeBorderColor: isDark
-                        ? const Color(0xFF059669)
-                        : const Color(0xFFA7F3D0),
+                        ? const Color(0xFFD97706)
+                        : const Color(0xFFFCD34D),
                     activeTextColor: isDark
-                        ? const Color(0xFF34D399)
-                        : const Color(0xFF065F46),
+                        ? const Color(0xFFFDE68A)
+                        : const Color(0xFF92400E),
                     icon: Icons.cottage_rounded,
-                    gradientColors: const [Color(0xFF10B981), Color(0xFF059669)],
+                    gradientColors: const [Color(0xFFFFC800), Color(0xFFFF9600)],
                     onTap: () => _onTap(0),
                   ),
 
-                  // 2. Écoute (Casque audio avec dégradé bleu/violet/rose chatoyant)
+                  // 2. Écoute (Casque audio rose vif bonbon éclatant)
                   _PillNavBarItem(
                     label: 'Écoute',
                     isSelected: currentIndex == 1,
                     activeBgColor: isDark
-                        ? const Color(0xFF2E1065).withValues(alpha: 0.5)
-                        : const Color(0xFFEDE9FE),
+                        ? const Color(0xFF500724).withValues(alpha: 0.5)
+                        : const Color(0xFFFCE7F3),
                     activeBorderColor: isDark
-                        ? const Color(0xFF7C3AED)
-                        : const Color(0xFFDDD6FE),
+                        ? const Color(0xFFDB2777)
+                        : const Color(0xFFF472B6),
                     activeTextColor: isDark
-                        ? const Color(0xFFA78BFA)
-                        : const Color(0xFF5B21B6),
+                        ? const Color(0xFFFBCFE8)
+                        : const Color(0xFF9D174D),
                     icon: Icons.headphones_rounded,
                     gradientColors: const [
-                      Color(0xFF3B82F6),
-                      Color(0xFF8B5CF6),
-                      Color(0xFFEC4899),
+                      Color(0xFFFF2E7E),
+                      Color(0xFFFF66A0),
                     ],
                     onTap: () => _onTap(1),
                   ),
 
-                  // 3. Rätsel (Mots croisés avec pièce de puzzle dégradée & cadenas d'or)
+                  // 3. Rätsel (Mots croisés avec pièce de puzzle rose/or & cadenas d'or)
                   _RaetselPillNavBarItem(
                     isUnlocked: _isRaetselUnlocked,
                     isSelected: currentIndex == 2,
@@ -198,27 +197,27 @@ class _MainScaffoldState extends State<MainScaffold> with SingleTickerProviderSt
                     onTap: _onRaetselTap,
                   ),
 
-                  // 4. Progrès (Courbe analytique montante avec étoile scintillante)
+                  // 4. Progrès (Courbe analytique montante rose néon & étoile or)
                   _ProgressPillNavBarItem(
                     isSelected: currentIndex == 3,
                     onTap: () => _onTap(3),
                   ),
 
-                  // 5. Réglages (Sliders égaliseur lavande/violet)
+                  // 5. Réglages (Sliders égaliseur dégradé jaune solaire & rose bonbon)
                   _PillNavBarItem(
                     label: 'Réglages',
                     isSelected: currentIndex == 4,
                     activeBgColor: isDark
-                        ? const Color(0xFF1E1B4B).withValues(alpha: 0.5)
-                        : const Color(0xFFF3E8FF),
+                        ? const Color(0xFF381525).withValues(alpha: 0.5)
+                        : const Color(0xFFFFF1F5),
                     activeBorderColor: isDark
-                        ? const Color(0xFF6366F1)
-                        : const Color(0xFFE9D5FF),
+                        ? const Color(0xFFBE185D)
+                        : const Color(0xFFFBCFE8),
                     activeTextColor: isDark
-                        ? const Color(0xFFC4B5FD)
-                        : const Color(0xFF581C87),
+                        ? const Color(0xFFF472B6)
+                        : const Color(0xFF831843),
                     icon: Icons.tune_rounded,
-                    gradientColors: const [Color(0xFF818CF8), Color(0xFF6366F1)],
+                    gradientColors: const [Color(0xFFFFC800), Color(0xFFFF2E7E)],
                     onTap: () => _onTap(4),
                   ),
                 ],
@@ -328,11 +327,11 @@ class _RaetselPillNavBarItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    // Couleurs dégradées de la pièce de puzzle
+    // Couleurs dégradées de la pièce de puzzle (Rose vif & Or solaire)
     final puzzleGradients = const [
-      Color(0xFF8B5CF6),
-      Color(0xFFD946EF),
-      Color(0xFFEC4899),
+      Color(0xFFFF2E7E),
+      Color(0xFFFF6090),
+      Color(0xFFFFC800),
     ];
 
     if (!isUnlocked) {
@@ -371,7 +370,7 @@ class _RaetselPillNavBarItem extends StatelessWidget {
                     child: const Icon(
                       Icons.lock_rounded,
                       size: 11,
-                      color: Color(0xFFF59E0B),
+                      color: Color(0xFFFFC800),
                     ),
                   ),
                 ),
@@ -382,19 +381,19 @@ class _RaetselPillNavBarItem extends StatelessWidget {
       );
     }
 
-    // Débloqué : utilise la pilule rose/magenta pastel
+    // Débloqué : utilise la pilule rose bonbon pastel
     return _PillNavBarItem(
       label: 'Rätsel',
       isSelected: isSelected,
       activeBgColor: isDark
-          ? const Color(0xFF831843).withValues(alpha: 0.45)
+          ? const Color(0xFF500724).withValues(alpha: 0.45)
           : const Color(0xFFFCE7F3),
       activeBorderColor: isDark
           ? const Color(0xFFDB2777)
-          : const Color(0xFFFBCFE8),
+          : const Color(0xFFF472B6),
       activeTextColor: isDark
-          ? const Color(0xFFF472B6)
-          : const Color(0xFF831843),
+          ? const Color(0xFFFBCFE8)
+          : const Color(0xFF9D174D),
       icon: Icons.extension_rounded,
       gradientColors: puzzleGradients,
       onTap: onTap,
@@ -402,7 +401,7 @@ class _RaetselPillNavBarItem extends StatelessWidget {
   }
 }
 
-/// Élément spécial pour l'onglet Progrès : Courbe montante avec étincelle d'or/rose
+/// Élément spécial pour l'onglet Progrès : Courbe montante rose vif & or solaire
 class _ProgressPillNavBarItem extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
@@ -416,9 +415,9 @@ class _ProgressPillNavBarItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final chartGradients = const [
-      Color(0xFF06B6D4),
-      Color(0xFF3B82F6),
-      Color(0xFF8B5CF6),
+      Color(0xFFFF2E7E),
+      Color(0xFFFF9600),
+      Color(0xFFFFC800),
     ];
 
     return Material(
@@ -435,20 +434,20 @@ class _ProgressPillNavBarItem extends StatelessWidget {
           decoration: BoxDecoration(
             color: isSelected
                 ? (isDark
-                    ? const Color(0xFF0C4A6E).withValues(alpha: 0.45)
-                    : const Color(0xFFE0F2FE))
+                    ? const Color(0xFF500724).withValues(alpha: 0.45)
+                    : const Color(0xFFFCE7F3))
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(24),
             border: isSelected
                 ? Border.all(
-                    color: isDark ? const Color(0xFF0284C7) : const Color(0xFFBAE6FD),
+                    color: isDark ? const Color(0xFFDB2777) : const Color(0xFFF472B6),
                     width: 1.2,
                   )
                 : null,
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: const Color(0xFF0284C7).withValues(alpha: 0.15),
+                      color: const Color(0xFFFF2E7E).withValues(alpha: 0.2),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -472,7 +471,7 @@ class _ProgressPillNavBarItem extends StatelessWidget {
                     right: -4,
                     child: ShaderMask(
                       shaderCallback: (bounds) => const LinearGradient(
-                        colors: [Color(0xFFF59E0B), Color(0xFFEC4899)],
+                        colors: [Color(0xFFFFC800), Color(0xFFFF2E7E)],
                       ).createShader(bounds),
                       blendMode: BlendMode.srcIn,
                       child: const Icon(
@@ -492,7 +491,7 @@ class _ProgressPillNavBarItem extends StatelessWidget {
                     fontSize: 13.5,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0.2,
-                    color: isDark ? const Color(0xFF38BDF8) : const Color(0xFF0369A1),
+                    color: isDark ? const Color(0xFFFBCFE8) : const Color(0xFF9D174D),
                   ),
                 ),
               ],
