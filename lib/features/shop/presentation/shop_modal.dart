@@ -314,16 +314,16 @@ class _ShopModalState extends State<ShopModal> {
                                   : [const Color(0xFFE0F2FE), const Color(0xFFBAE6FD).withValues(alpha: 0.6)],
                             ),
                             borderRadius: BorderRadius.circular(20),
-                            border: Border(
-                              top: BorderSide(
-                                color: isDark ? const Color(0xFF38BDF8).withValues(alpha: 0.4) : Colors.white,
-                                width: 1,
-                              ),
-                              bottom: const BorderSide(color: Color(0xFF0284C7), width: 3.5),
-                              left: const BorderSide(color: Color(0xFF38BDF8), width: 1.2),
-                              right: const BorderSide(color: Color(0xFF38BDF8), width: 1.2),
+                            border: Border.all(
+                              color: isDark ? const Color(0xFF0284C7).withValues(alpha: 0.4) : const Color(0xFF38BDF8),
+                              width: 1.5,
                             ),
                             boxShadow: [
+                              BoxShadow(
+                                color: isDark ? const Color(0xFF082F49) : const Color(0xFF0284C7).withValues(alpha: 0.35),
+                                offset: const Offset(0, 3.5),
+                                blurRadius: 0,
+                              ),
                               BoxShadow(
                                 color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.25 : 0.15),
                                 blurRadius: 14,
@@ -582,27 +582,20 @@ class _ShopModalState extends State<ShopModal> {
       decoration: BoxDecoration(
         color: isDark ? AppColors.surfaceDark : Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border(
-          top: BorderSide(
-            color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-            width: 1,
-          ),
-          bottom: BorderSide(
-            color: isPurchased
-                ? AppColors.primaryDark
-                : (isDark ? const Color(0xFF0F172A) : const Color(0xFFCBD5E1)),
-            width: 3.5,
-          ),
-          left: BorderSide(
-            color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-            width: 1.2,
-          ),
-          right: BorderSide(
-            color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-            width: 1.2,
-          ),
+        border: Border.all(
+          color: isPurchased
+              ? AppColors.primary.withValues(alpha: 0.5)
+              : (isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
+          width: 1.5,
         ),
         boxShadow: [
+          BoxShadow(
+            color: isPurchased
+                ? AppColors.primaryDark.withValues(alpha: 0.3)
+                : (isDark ? const Color(0xFF0F172A) : const Color(0xFFCBD5E1)),
+            offset: const Offset(0, 3.5),
+            blurRadius: 0,
+          ),
           BoxShadow(
             color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.04),
             blurRadius: 8,
@@ -698,35 +691,19 @@ class _ShopModalState extends State<ShopModal> {
                             ? (isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0))
                             : (canAfford ? const Color(0xFF0284C7) : const Color(0xFF64748B)),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border(
-                          top: BorderSide(
-                            color: Colors.white.withValues(alpha: isPurchased ? 0.1 : 0.3),
-                            width: 1,
-                          ),
-                          bottom: BorderSide(
-                            color: isPurchased
-                                ? (isDark ? const Color(0xFF1E293B) : const Color(0xFFCBD5E1))
-                                : (canAfford ? const Color(0xFF0369A1) : const Color(0xFF475569)),
-                            width: 3.5,
-                          ),
-                          left: BorderSide(
-                            color: isPurchased
-                                ? (isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1))
-                                : (canAfford ? const Color(0xFF0284C7) : const Color(0xFF64748B)),
-                            width: 1,
-                          ),
-                          right: BorderSide(
-                            color: isPurchased
-                                ? (isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1))
-                                : (canAfford ? const Color(0xFF0284C7) : const Color(0xFF64748B)),
-                            width: 1,
-                          ),
+                        border: Border.all(
+                          color: isPurchased
+                              ? (isDark ? const Color(0xFF475569) : const Color(0xFFCBD5E1))
+                              : (canAfford ? const Color(0xFF38BDF8) : const Color(0xFF94A3B8)),
+                          width: 1,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.12),
-                            blurRadius: 4,
-                            offset: const Offset(0, 2),
+                            color: isPurchased
+                                ? (isDark ? const Color(0xFF0F172A) : const Color(0xFF94A3B8))
+                                : (canAfford ? const Color(0xFF0369A1) : const Color(0xFF475569)),
+                            offset: const Offset(0, 3),
+                            blurRadius: 0,
                           ),
                         ],
                       ),

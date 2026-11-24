@@ -299,22 +299,16 @@ class SettingsScreen extends ConsumerWidget {
                       : [const Color(0xFFE8F5E9), const Color(0xFFC8E6C9).withValues(alpha: 0.5)],
                 ),
                 borderRadius: BorderRadius.circular(20),
-                border: Border(
-                  top: BorderSide(
-                    color: isDark ? const Color(0xFF334155) : Colors.white,
-                    width: 1,
-                  ),
-                  bottom: const BorderSide(color: AppColors.primaryDark, width: 3.5),
-                  left: BorderSide(
-                    color: isDark ? const Color(0xFF334155) : const Color(0xFFA5D6A7),
-                    width: 1.2,
-                  ),
-                  right: BorderSide(
-                    color: isDark ? const Color(0xFF334155) : const Color(0xFFA5D6A7),
-                    width: 1.2,
-                  ),
+                border: Border.all(
+                  color: isDark ? const Color(0xFF334155) : const Color(0xFFA5D6A7),
+                  width: 1.5,
                 ),
                 boxShadow: [
+                  BoxShadow(
+                    color: isDark ? const Color(0xFF0F172A) : AppColors.primaryDark.withValues(alpha: 0.3),
+                    offset: const Offset(0, 3.5),
+                    blurRadius: 0,
+                  ),
                   BoxShadow(
                     color: AppColors.primary.withValues(alpha: isDark ? 0.2 : 0.1),
                     blurRadius: 12,
@@ -378,16 +372,16 @@ class SettingsScreen extends ConsumerWidget {
                     decoration: BoxDecoration(
                       color: isDark ? const Color(0xFF0C243B) : const Color(0xFFF0F9FF),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border(
-                        top: BorderSide(
-                          color: isDark ? const Color(0xFF0284C7).withValues(alpha: 0.4) : Colors.white,
-                          width: 1,
-                        ),
-                        bottom: const BorderSide(color: Color(0xFF0284C7), width: 3.5),
-                        left: const BorderSide(color: Color(0xFF38BDF8), width: 1.2),
-                        right: const BorderSide(color: Color(0xFF38BDF8), width: 1.2),
+                      border: Border.all(
+                        color: isDark ? const Color(0xFF0284C7).withValues(alpha: 0.4) : const Color(0xFF38BDF8),
+                        width: 1.5,
                       ),
                       boxShadow: [
+                        BoxShadow(
+                          color: isDark ? const Color(0xFF082F49) : const Color(0xFF0284C7).withValues(alpha: 0.35),
+                          offset: const Offset(0, 3.5),
+                          blurRadius: 0,
+                        ),
                         BoxShadow(
                           color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.25 : 0.12),
                           blurRadius: 10,
@@ -1200,29 +1194,18 @@ class _ThemeOptionChip extends StatelessWidget {
                 ? AppColors.primary
                 : (isDark ? AppColors.surfaceDark : AppColors.backgroundLight),
             borderRadius: BorderRadius.circular(14),
-            border: isSelected
-                ? Border(
-                    top: BorderSide(
-                      color: Colors.white.withValues(alpha: 0.35),
-                      width: 1,
-                    ),
-                    bottom: const BorderSide(
-                      color: AppColors.primaryDark,
-                      width: 3.5,
-                    ),
-                    left: const BorderSide(color: AppColors.primary, width: 1),
-                    right: const BorderSide(color: AppColors.primary, width: 1),
-                  )
-                : Border.all(
-                    color: isDark ? AppColors.borderDark : AppColors.borderLight,
-                    width: 1.2,
-                  ),
+            border: Border.all(
+              color: isSelected
+                  ? AppColors.primary
+                  : (isDark ? AppColors.borderDark : AppColors.borderLight),
+              width: 1.5,
+            ),
             boxShadow: isSelected
                 ? [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.25),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
+                    const BoxShadow(
+                      color: AppColors.primaryDark,
+                      offset: Offset(0, 3),
+                      blurRadius: 0,
                     ),
                   ]
                 : null,

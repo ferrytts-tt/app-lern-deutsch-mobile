@@ -611,31 +611,17 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
           border: isSelected
-              ? Border(
-                  top: BorderSide(
-                    color: isDark ? const Color(0xFF475569) : Colors.white,
-                    width: 1,
-                  ),
-                  bottom: BorderSide(
-                    color: isDark ? const Color(0xFF0F172A) : const Color(0xFFCBD5E1),
-                    width: 3.5,
-                  ),
-                  left: BorderSide(
-                    color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                    width: 1,
-                  ),
-                  right: BorderSide(
-                    color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                    width: 1,
-                  ),
+              ? Border.all(
+                  color: isDark ? const Color(0xFF475569) : const Color(0xFFCBD5E1),
+                  width: 1.5,
                 )
               : null,
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.08),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
+                    color: isDark ? const Color(0xFF0F172A) : const Color(0xFFCBD5E1),
+                    offset: const Offset(0, 3),
+                    blurRadius: 0,
                   ),
                 ]
               : null,
@@ -735,29 +721,15 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF1E293B) : Colors.white,
             borderRadius: BorderRadius.circular(18),
-            border: Border(
-              top: BorderSide(
-                color: isDark ? const Color(0xFF475569) : Colors.grey.shade200,
-                width: 1,
-              ),
-              bottom: BorderSide(
-                color: isDark ? const Color(0xFF0F172A) : const Color(0xFFCBD5E1),
-                width: 4,
-              ),
-              left: BorderSide(
-                color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                width: 1.5,
-              ),
-              right: BorderSide(
-                color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                width: 1.5,
-              ),
+            border: Border.all(
+              color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
+              width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.06),
-                offset: const Offset(0, 3),
-                blurRadius: 4,
+                color: isDark ? const Color(0xFF0F172A) : const Color(0xFFCBD5E1),
+                offset: const Offset(0, 4),
+                blurRadius: 0,
               ),
             ],
           ),
