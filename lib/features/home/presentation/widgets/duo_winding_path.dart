@@ -319,57 +319,71 @@ class DuoWindingPath extends StatelessWidget {
     // Calcul de l'alignement pour le décalage horizontal sinusoïdal
     // horizontalOffset est entre -0.55 et +0.55
     final alignment = Alignment(horizontalOffset, 0);
+    final rowHeight = (isCurrent || lotNum == 2) ? 148.0 : 106.0;
+    final nodeWidth = isCurrent ? 96.0 : 72.0;
 
-    return Container(
-      height: (isCurrent || lotNum == 2) ? 142 : 106,
-      alignment: alignment,
-      child: Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.center,
-        children: [
-          // Mascotte Lectrice UNIQUEMENT devant le Lot 2 (marche en WebP transparent 1 fois puis reste en place)
-          // Rien devant le Lot 1 ni devant les autres lots selon la demande de l'utilisateur
-          if (lotNum == 2)
-            Positioned(
-              left: horizontalOffset <= 0 ? 90 : null,
-              right: horizontalOffset > 0 ? 90 : null,
-              top: -12,
-              child: const Lot2MascotReadingWidget(
-                width: 170,
-                height: 108,
-                showSpeechBubble: true,
-                speechText: 'Lot 2 · Lecture 📖',
-              ),
-            ),
+    return SizedBox(
+      height: rowHeight,
+      width: double.infinity,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final w = constraints.maxWidth;
+          final nodeCenterX = w / 2 + horizontalOffset * (w - nodeWidth) / 2;
 
-          // Plot 3D tactile du niveau
-          GestureDetector(
-            onTap: () {
-              HapticFeedback.lightImpact();
-              if (isUnlocked) {
-                onSelectLot(lotIndex);
-                _showLotSheet(context, lotIndex);
-              } else {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Lot $lotNum verrouillé 🔒. Termine d\'abord le lot précédent.'),
-                    behavior: SnackBarBehavior.floating,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                    duration: const Duration(seconds: 2),
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              // Plot 3D tactile du niveau
+              Align(
+                alignment: alignment,
+                child: GestureDetector(
+                  onTap: () {
+                    HapticFeedback.lightImpact();
+                    if (isUnlocked) {
+                      onSelectLot(lotIndex);
+                      _showLotSheet(context, lotIndex);
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Lot $lotNum verrouillé 🔒. Termine d\'abord le lot précédent.'),
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          duration: const Duration(seconds: 2),
+                        ),
+                      );
+                    }
+                  },
+                  child: _buildTactileNodeButton(
+                    lotNum: lotNum,
+                    isCurrent: isCurrent,
+                    isUnlocked: isUnlocked,
+                    isMastered: isMastered,
+                    completedCount: completedCount,
+                    palierColors: palierColors,
                   ),
-                );
-              }
-            },
-            child: _buildTactileNodeButton(
-              lotNum: lotNum,
-              isCurrent: isCurrent,
-              isUnlocked: isUnlocked,
-              isMastered: isMastered,
-              completedCount: completedCount,
-              palierColors: palierColors,
-            ),
-          ),
-        ],
+                ),
+              ),
+
+              // Mascotte Lectrice UNIQUEMENT devant le Lot 2 (dans les limites du Stack pour recevoir le clic)
+              if (lotNum == 2)
+                Positioned(
+                  left: horizontalOffset <= 0
+                      ? nodeCenterX + nodeWidth / 2 + 12
+                      : null,
+                  right: horizontalOffset > 0
+                      ? (w - nodeCenterX + nodeWidth / 2 + 12)
+                      : null,
+                  top: 4,
+                  child: const Lot2MascotReadingWidget(
+                    width: 170,
+                    height: 108,
+                    showSpeechBubble: true,
+                    speechText: 'Lot 2 · Lecture 📖',
+                  ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }

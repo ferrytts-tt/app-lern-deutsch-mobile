@@ -72,6 +72,7 @@ void main() {
       // Mascotte lectrice uniquement devant le Lot 2, sans conteneur coloré de fond
       expect(find.byType(Lot2MascotReadingWidget), findsOneWidget);
       expect(find.text('Lot 2 · Lecture 📖'), findsOneWidget);
+      expect(find.text('Komm, mach hin!'), findsNothing);
 
       final containerWithAquaBg = find.descendant(
         of: find.byType(Lot2MascotReadingWidget),
@@ -84,6 +85,12 @@ void main() {
         ),
       );
       expect(containerWithAquaBg, findsNothing);
+
+      // Clic sur la mascotte arrêtée -> déclenche l'écriture allemande « Komm, mach hin! »
+      await tester.tap(find.byType(Lot2MascotReadingWidget));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Komm, mach hin!'), findsOneWidget);
     },
   );
 }
