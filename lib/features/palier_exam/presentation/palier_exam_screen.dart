@@ -16,6 +16,7 @@ import '../../../core/widgets/mascot_widget.dart';
 import '../../../data/database/app_database.dart';
 import '../../../domain/engine/palier_exam_generator.dart';
 import '../../../domain/models/phrase.dart';
+import '../domain/palier_exam_rating.dart';
 import '../../media/domain/media_unlock_manager.dart';
 import '../../raetsel/domain/raetsel_manager.dart';
 import '../../sync/data/sync_service.dart';
@@ -1539,9 +1540,10 @@ class _PalierExamScreenState extends State<PalierExamScreen> {
     );
   }
 
-  /// Écran final : Bilan officiel sur 30 points
+  /// Écran final : Bilan officiel sur 30 points avec barème allemand
   Widget _buildResultScreen(bool isDark) {
-    final passed = _score >= 20;
+    final rating = PalierExamRating.fromScore(_score);
+    final passed = rating.isPassed;
 
     return DuoConfettiOverlay(
       isPlaying: passed,
@@ -1553,106 +1555,133 @@ class _PalierExamScreenState extends State<PalierExamScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 20),
+                const SizedBox(height: 10),
 
-                  // Mascotte
+                // 1. Mascotte : Vidéo 3D animée en boucle (fond vert éliminé, médaille d'or & étoiles scintillantes)
+                if (passed)
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 220, maxWidth: 320),
+                    child: AspectRatio(
+                      aspectRatio: 480 / 360,
+                      child: Image.asset(
+                        'assets/animations/mascot_exam_victory.webp',
+                        fit: BoxFit.contain,
+                        gaplessPlayback: true,
+                      ),
+                    ),
+                  )
+                else
                   MascotWidget(
-                    mood: passed ? MascotMood.celebrating : MascotMood.confused,
+                    mood: MascotMood.confused,
                     size: 110,
                   ),
 
-                  const SizedBox(height: 20),
+                const SizedBox(height: 16),
 
-                  // Titre de statut
-                  Text(
-                    passed ? 'EXAMEN APPROUVÉ ! 🎉' : 'EXAMEN NON VALIDÉ ❌',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w900,
-                      color: passed ? const Color(0xFF16A34A) : Colors.red,
-                    ),
-                    textAlign: TextAlign.center,
+                // 2. Titre de statut & Mention officielle
+                Text(
+                  passed ? 'EXAMEN APPROUVÉ ! ${rating.emoji}' : 'EXAMEN NON VALIDÉ ❌',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
+                    color: rating.primaryColor,
+                    letterSpacing: 0.3,
                   ),
+                  textAlign: TextAlign.center,
+                ),
 
-                  const SizedBox(height: 8),
+                const SizedBox(height: 8),
 
-                  Text(
-                    passed
-                        ? 'Félicitations ! Tu as validé le Palier ${widget.palierIndex}. Le lot suivant est officiellement débloqué !'
-                        : 'Il te faut au moins 20/30 pour débloquer le lot suivant. Tu dois repasser le test.',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                      height: 1.4,
-                    ),
-                    textAlign: TextAlign.center,
+                Text(
+                  rating.description,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                    height: 1.45,
                   ),
+                  textAlign: TextAlign.center,
+                ),
 
-                  const SizedBox(height: 24),
+                const SizedBox(height: 22),
 
-                  // Carte de score sur 30
-                  CustomCard(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      children: [
-                        Text(
-                          '$_score / 30',
-                          style: TextStyle(
-                            fontSize: 48,
-                            fontWeight: FontWeight.w900,
-                            color: passed ? const Color(0xFF16A34A) : Colors.red,
+                // 3. Carte de score sur 30 & Avis selon le barème officiel
+                CustomCard(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    children: [
+                      Text(
+                        '$_score / 30',
+                        style: TextStyle(
+                          fontSize: 50,
+                          fontWeight: FontWeight.w900,
+                          color: rating.primaryColor,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      // Badge Officiel en Allemand selon le barème
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? rating.primaryColor.withValues(alpha: 0.22)
+                              : rating.badgeBackgroundColor,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: rating.primaryColor.withValues(alpha: 0.5),
+                            width: 1.3,
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(rating.emoji, style: const TextStyle(fontSize: 16)),
+                            const SizedBox(width: 8),
+                            Text(
+                              '${rating.rating.toUpperCase()} (${rating.sublabel}) · ${((_score / 30) * 100).round()}%',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w900,
+                                color: isDark ? rating.primaryColor : rating.badgeTextColor,
+                                letterSpacing: 0.3,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (passed) ...[
+                        const SizedBox(height: 14),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                           decoration: BoxDecoration(
-                            color: passed
-                                ? const Color(0xFF16A34A).withValues(alpha: 0.15)
-                                : Colors.red.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            passed
-                                ? 'Seuil 20/30 atteint (${((_score / 30) * 100).round()}%)'
-                                : 'Échec : seuil de 20/30 non atteint (${((_score / 30) * 100).round()}%)',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: passed ? const Color(0xFF16A34A) : Colors.red,
+                            color: const Color(0xFF0284C7).withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: const Color(0xFF0284C7).withValues(alpha: 0.25),
                             ),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text('🎁', style: TextStyle(fontSize: 16)),
+                              SizedBox(width: 8),
+                              Text(
+                                '+25 💎  et  +100 XP ajoutés à ton solde !',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 12.5,
+                                  color: Color(0xFF0284C7),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        if (passed) ...[
-                          const SizedBox(height: 12),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF0284C7).withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text('🎁', style: TextStyle(fontSize: 14)),
-                                SizedBox(width: 6),
-                                Text(
-                                  '+25 💎  et  +100 XP ajoutés à ton solde !',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 12,
-                                    color: Color(0xFF0284C7),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
                       ],
-                    ),
+                    ],
                   ),
+                ),
 
-                  const SizedBox(height: 28),
+                const SizedBox(height: 28),
 
                   // Option Joker Seconde Chance (Boutique)
                   if (!passed && _score >= 18 && _examJokers > 0) ...[

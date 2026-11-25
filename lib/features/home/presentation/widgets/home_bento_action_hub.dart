@@ -3,6 +3,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/duo_button.dart';
 import '../../../../domain/models/phrase.dart';
 import '../../../../domain/models/user_phrase.dart';
+import '../../../palier_exam/domain/palier_exam_rating.dart';
 
 /// Hub Bento à 2 colonnes (ou empilé sur écran étroit < 440px) regroupant :
 /// 1. Le Grand Examen de Palier (30 questions, seuil 20/30)
@@ -125,7 +126,9 @@ class HomeBentoActionHub extends StatelessWidget {
       pillBg = isDark ? const Color(0xFF064E3B) : const Color(0xFFD1FAE5);
       pillText = isDark ? const Color(0xFF34D399) : const Color(0xFF065F46);
       pillIcon = Icons.workspace_premium_rounded;
-      statusText = '${lastExamScore ?? 20}/$palierTotal';
+      final scoreVal = lastExamScore ?? 20;
+      final rating = PalierExamRating.fromScore(scoreVal);
+      statusText = '${rating.rating} ($scoreVal/$palierTotal)';
       statusBg = isDark ? const Color(0xFF064E3B) : const Color(0xFFDCFCE7);
       statusTextColor =
           isDark ? const Color(0xFF34D399) : const Color(0xFF059669);
@@ -134,8 +137,8 @@ class HomeBentoActionHub extends StatelessWidget {
       emblemBorder = isDark ? const Color(0xFF059669) : const Color(0xFFA7F3D0);
       emblemIconColor = AppColors.primary;
       emblemIcon = Icons.emoji_events_rounded;
-      titleText = 'Examen validé';
-      subtitleText = 'Palier $palierIndex maîtrisé · Seuil 20/$palierTotal';
+      titleText = 'Examen validé · ${rating.rating}';
+      subtitleText = 'Palier $palierIndex maîtrisé · ${rating.sublabel}';
       barFillColor = AppColors.primary;
     } else if (isPalierReadyForExam) {
       final hasFailedAttempt = lastExamScore != null;
@@ -147,8 +150,9 @@ class HomeBentoActionHub extends StatelessWidget {
       pillBg = isDark ? const Color(0xFF312E81) : const Color(0xFFE0E7FF);
       pillText = isDark ? const Color(0xFFA5B4FC) : const Color(0xFF3730A3);
       pillIcon = Icons.school_rounded;
+      final failedRating = hasFailedAttempt ? PalierExamRating.fromScore(lastExamScore!) : null;
       statusText =
-          hasFailedAttempt ? '$lastExamScore/$palierTotal pts' : 'Prêt';
+          hasFailedAttempt ? '${failedRating!.rating} ($lastExamScore/$palierTotal)' : 'Prêt';
       statusBg = hasFailedAttempt
           ? (isDark
               ? const Color(0xFF431E0B)
@@ -164,9 +168,9 @@ class HomeBentoActionHub extends StatelessWidget {
       emblemIconColor =
           isDark ? const Color(0xFFA5B4FC) : const Color(0xFF4F46E5);
       emblemIcon = Icons.school_rounded;
-      titleText = hasFailedAttempt ? 'Refaire l\'examen' : 'Examen débloqué';
+      titleText = hasFailedAttempt ? 'Refaire l\'examen (${failedRating!.rating})' : 'Examen débloqué';
       subtitleText = hasFailedAttempt
-          ? 'Score : $lastExamScore/$palierTotal · Seuil 20/$palierTotal'
+          ? 'Dernier score : $lastExamScore/$palierTotal · Seuil requis 20/$palierTotal'
           : '$palierTotal questions · Seuil 20/$palierTotal';
       barFillColor = const Color(0xFF4F46E5);
     } else {
