@@ -482,31 +482,45 @@ class SettingsScreen extends ConsumerWidget {
             // 1. Thème d'affichage
             _buildSectionTitle('Apparence & Thème', isDark),
             CustomCard(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               child: Row(
                 children: [
-                  _ThemeOptionChip(
-                    label: 'Système',
-                    icon: Icons.brightness_auto_rounded,
-                    isSelected: settings.themeMode == ThemeMode.system,
-                    onTap: () => controller.setThemeMode(ThemeMode.system),
-                    isDark: isDark,
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: AppColors.tealBackground.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(Icons.palette_rounded, color: AppColors.tealBackground),
                   ),
-                  const SizedBox(width: 8),
-                  _ThemeOptionChip(
-                    label: 'Clair',
-                    icon: Icons.light_mode_rounded,
-                    isSelected: settings.themeMode == ThemeMode.light,
-                    onTap: () => controller.setThemeMode(ThemeMode.light),
-                    isDark: isDark,
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Palette Pastel & Lumineuse',
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                        ),
+                        SizedBox(height: 2),
+                        Text(
+                          'Teal #49CBD0 · Jaune #FFDC44 · Rose #FF4A8E',
+                          style: TextStyle(fontSize: 12, color: AppColors.textSecondaryLight),
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(width: 8),
-                  _ThemeOptionChip(
-                    label: 'Sombre',
-                    icon: Icons.dark_mode_rounded,
-                    isSelected: settings.themeMode == ThemeMode.dark,
-                    onTap: () => controller.setThemeMode(ThemeMode.dark),
-                    isDark: isDark,
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: AppColors.tealBackground,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Text(
+                      'Actif',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
+                    ),
                   ),
                 ],
               ),

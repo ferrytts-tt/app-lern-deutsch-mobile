@@ -34,8 +34,8 @@ class DeutschFastApp extends ConsumerWidget {
       title: 'Hoppla!',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: settings.themeMode,
+      darkTheme: AppTheme.lightTheme,
+      themeMode: ThemeMode.light,
       routerConfig: appRouter,
       localizationsDelegates: const [
         AppLocalizations.delegate,

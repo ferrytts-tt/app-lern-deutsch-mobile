@@ -12,6 +12,7 @@ import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/duo_button.dart';
 import '../../../core/widgets/duo_confetti.dart';
 import '../../../core/widgets/german_text_annotator.dart';
+import '../../../core/widgets/mascot_box.dart';
 import '../../../core/widgets/mascot_widget.dart';
 import '../../../data/database/app_database.dart';
 import '../../../domain/engine/palier_exam_generator.dart';
@@ -1557,10 +1558,13 @@ class _PalierExamScreenState extends State<PalierExamScreen> {
               children: [
                 const SizedBox(height: 10),
 
-                // 1. Mascotte : Vidéo 3D animée en boucle (fond vert éliminé, médaille d'or & étoiles scintillantes)
+                // 1. Mascotte : Case harmonisée à la couleur Teal #49CBD0 (fusion intégrale sans démarcation)
                 if (passed)
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxHeight: 220, maxWidth: 320),
+                  MascotBox(
+                    backgroundColor: AppColors.tealBackground,
+                    borderRadius: BorderRadius.circular(28),
+                    maxWidth: 320,
+                    maxHeight: 240,
                     child: AspectRatio(
                       aspectRatio: 480 / 360,
                       child: Image.asset(
