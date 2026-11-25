@@ -6,6 +6,7 @@ import '../../../../../core/widgets/duo_button.dart';
 import '../../../../../core/widgets/german_text_annotator.dart';
 import '../../../../../core/widgets/arabic_text_view.dart';
 import '../../../../../core/widgets/mascot_widget.dart';
+import '../../../../../core/widgets/transparent_sprite_video.dart';
 import '../../../../../domain/models/phrase.dart';
 
 /// Tiroir de feedback Duolingo ultra-dynamique, rassurant et motivant.
@@ -56,7 +57,7 @@ class FeedbackSheet extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
@@ -76,74 +77,99 @@ class FeedbackSheet extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final celebrateSize = constraints.maxWidth >= 420 ? 136.0 : 114.0;
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Mascotte 3D réactive
-                MascotWidget(
-                  size: 78,
-                  mood: isSuccess ? MascotMood.celebrating : MascotMood.sad,
-                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    // Mascotte 3D réactive : vidéo transparente agrandie lors d'une bonne réponse
+                    if (isSuccess)
+                      TransparentSpriteVideo(
+                        key: ValueKey('feedback_celebrate_${phrase.id}'),
+                        sheetAsset:
+                            'assets/animations/mascot_celebrate_sheet.webp',
+                        fallbackAsset:
+                            'assets/animations/mascot_celebrate_final.png',
+                        cols: 8,
+                        rows: 9,
+                        frameCount: 72,
+                        duration: const Duration(milliseconds: 3000),
+                        width: celebrateSize,
+                        height: celebrateSize,
+                        repeat: false,
+                        showFallbackWhileLoading: true,
+                      )
+                    else
+                      const MascotWidget(
+                        size: 78,
+                        mood: MascotMood.sad,
+                      ),
 
-                const SizedBox(width: 14),
+                    const SizedBox(width: 12),
 
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(statusIcon, size: 22, color: titleColor),
-                          const SizedBox(width: 6),
-                          Text(
-                            titleText,
-                            style: TextStyle(
-                              color: titleColor,
-                              fontSize: 19,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: -0.3,
-                            ),
+                          Row(
+                            children: [
+                              Icon(statusIcon, size: 22, color: titleColor),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  titleText,
+                                  style: TextStyle(
+                                    color: titleColor,
+                                    fontSize: 19,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: -0.3,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
+                          if (!isSuccess) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              'Ne t\'inquiète pas, tu vas la revoir bientôt !',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: isDark
+                                    ? Colors.white60
+                                    : const Color(0xFF991B1B),
+                              ),
+                            ),
+                          ],
                         ],
                       ),
-                      if (!isSuccess) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          'Ne t\'inquiète pas, tu vas la revoir bientôt !',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white60 : const Color(0xFF991B1B),
-                          ),
-                        ),
-                      ],
+                    ),
+
+                    AudioButton(
+                      size: 46,
+                      isPlaying: isTtsPlaying,
+                      onPressed: onPlayAudio,
+                    ),
+
+                    if (onClose != null) ...[
+                      const SizedBox(width: 4),
+                      IconButton(
+                        icon: const Icon(Icons.close_rounded, size: 22),
+                        tooltip: 'Fermer',
+                        color:
+                            isDark ? Colors.white60 : const Color(0xFF6B7280),
+                        onPressed: onClose,
+                      ),
                     ],
-                  ),
+                  ],
                 ),
 
-                AudioButton(
-                  size: 46,
-                  isPlaying: isTtsPlaying,
-                  onPressed: onPlayAudio,
-                ),
-
-                if (onClose != null) ...[
-                  const SizedBox(width: 4),
-                  IconButton(
-                    icon: const Icon(Icons.close_rounded, size: 22),
-                    tooltip: 'Fermer',
-                    color: isDark ? Colors.white60 : const Color(0xFF6B7280),
-                    onPressed: onClose,
-                  ),
-                ],
-              ],
-            ),
-
-            const SizedBox(height: 12),
+                const SizedBox(height: 10),
 
             // Conteneur de la phrase modèle allemande
             Container(
@@ -228,7 +254,9 @@ class FeedbackSheet extends StatelessWidget {
               onPressed: onContinue,
             ),
           ],
-        ),
+        );
+      },
+    ),
       ),
     );
   }
