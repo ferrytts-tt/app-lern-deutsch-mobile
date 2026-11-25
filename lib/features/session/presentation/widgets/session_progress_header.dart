@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/widgets/duo_button.dart';
-import '../../../../core/widgets/mascot_widget.dart';
+import '../../../../core/widgets/transparent_sprite_video.dart';
 
 /// En-tête de séance style Duolingo avec jauge bonbon (Candy Progress Bar),
 /// compteur XP/Combo dynamique et dialogue de pause bienveillant avec mascotte.
@@ -31,15 +31,23 @@ class SessionProgressHeader extends StatelessWidget {
             width: 1.5,
           ),
         ),
-        titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-        contentPadding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
+        titlePadding: const EdgeInsets.fromLTRB(24, 18, 24, 0),
+        contentPadding: const EdgeInsets.fromLTRB(24, 14, 24, 20),
         title: Column(
           children: [
-            const MascotWidget(
-              size: 86,
-              mood: MascotMood.thinking,
+            const TransparentSpriteVideo(
+              sheetAsset: 'assets/animations/mascot_pause_sleep_sheet.webp',
+              fallbackAsset: 'assets/animations/mascot_pause_sleep_final.png',
+              cols: 8,
+              rows: 12,
+              frameCount: 96,
+              duration: Duration(milliseconds: 4000),
+              width: 175,
+              height: 136,
+              repeat: true,
+              showFallbackWhileLoading: true,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             Text(
               'Faire une pause ?',
               style: TextStyle(

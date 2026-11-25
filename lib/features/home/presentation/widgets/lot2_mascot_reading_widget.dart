@@ -1,11 +1,10 @@
-import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/flying_rewards_overlay.dart';
 import '../../../../core/widgets/mascot_widget.dart';
+import '../../../../core/widgets/transparent_sprite_video.dart';
 
 /// Mascotte lectrice animée devant le Lot 2, sans aucun fond :
 /// - Affiche la vidéo de la mascotte qui marche et lit avec ses lunettes
@@ -37,23 +36,10 @@ class Lot2MascotReadingWidget extends StatefulWidget {
 
 class _Lot2MascotReadingWidgetState extends State<Lot2MascotReadingWidget>
     with TickerProviderStateMixin {
-  static const int _frameCount = 84;
-  static const int _cols = 8;
-  static const int _rows = 11;
-  static const String _sheetAsset =
-      'assets/animations/mascot_reading_lot2_sheet.webp';
-  static const String _finalAsset =
-      'assets/animations/mascot_reading_lot2_final.png';
-
-  static ui.Image? _cachedSheet;
-  static Future<ui.Image?>? _loadingFuture;
-
   late final AnimationController _walkController;
   late final AnimationController _jumpController;
   late final AnimationController _phraseTimerController;
 
-  ui.Image? _sheetImage;
-  bool _loadFailed = false;
   bool _showEncouragement = false;
 
   @override
@@ -78,45 +64,6 @@ class _Lot2MascotReadingWidgetState extends State<Lot2MascotReadingWidget>
 
     if (!MascotWidget.enableAnimations) {
       _walkController.value = 1.0;
-      return;
-    }
-
-    _initAndPlayOnce();
-  }
-
-  Future<void> _initAndPlayOnce() async {
-    final sheet = await _loadSpriteSheet();
-    if (!mounted) return;
-
-    if (sheet == null) {
-      setState(() => _loadFailed = true);
-      return;
-    }
-
-    setState(() {
-      _sheetImage = sheet;
-    });
-    // Joue une seule fois de frame 0 -> 83 puis reste définitivement à sa place
-    unawaited(_walkController.forward(from: 0.0));
-  }
-
-  static Future<ui.Image?> _loadSpriteSheet() {
-    if (_cachedSheet != null) {
-      return Future.value(_cachedSheet);
-    }
-    return _loadingFuture ??= _decodeSpriteSheet();
-  }
-
-  static Future<ui.Image?> _decodeSpriteSheet() async {
-    try {
-      final data = await rootBundle.load(_sheetAsset);
-      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
-      final frame = await codec.getNextFrame();
-      _cachedSheet = frame.image;
-      return _cachedSheet;
-    } catch (_) {
-      _loadingFuture = null;
-      return null;
     }
   }
 
@@ -203,10 +150,20 @@ class _Lot2MascotReadingWidgetState extends State<Lot2MascotReadingWidget>
                       scaleX: jumpPhysics.scaleX,
                       scaleY: jumpPhysics.scaleY,
                       alignment: const Alignment(0.45, 0.95),
-                      child: SizedBox(
+                      child: TransparentSpriteVideo(
+                        sheetAsset:
+                            'assets/animations/mascot_reading_lot2_sheet.webp',
+                        fallbackAsset:
+                            'assets/animations/mascot_reading_lot2_final.png',
+                        cols: 8,
+                        rows: 11,
+                        frameCount: 84,
+                        duration: const Duration(milliseconds: 3500),
                         width: widget.width,
                         height: widget.height,
-                        child: _buildMascotVisual(),
+                        repeat: false,
+                        showFallbackWhileLoading: false,
+                        externalController: _walkController,
                       ),
                     ),
                   ),
@@ -336,41 +293,6 @@ class _Lot2MascotReadingWidgetState extends State<Lot2MascotReadingWidget>
       scaleY: 1.0 - 0.14 * (1.0 - spring),
     );
   }
-
-  Widget _buildMascotVisual() {
-    if (!MascotWidget.enableAnimations || _loadFailed) {
-      return Image.asset(
-        _finalAsset,
-        fit: BoxFit.contain,
-        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-      );
-    }
-
-    final sheet = _sheetImage;
-    if (sheet == null) {
-      return const SizedBox.shrink();
-    }
-
-    return AnimatedBuilder(
-      animation: _walkController,
-      builder: (context, _) {
-        final frameIndex =
-            (_walkController.value * (_frameCount - 1)).round().clamp(
-              0,
-              _frameCount - 1,
-            );
-        return CustomPaint(
-          size: Size(widget.width, widget.height),
-          painter: _SpriteFramePainter(
-            sheet: sheet,
-            frameIndex: frameIndex,
-            cols: _cols,
-            rows: _rows,
-          ),
-        );
-      },
-    );
-  }
 }
 
 class _JumpTransform {
@@ -385,45 +307,4 @@ class _JumpTransform {
     this.scaleY = 1.0,
     this.rotation = 0.0,
   });
-}
-
-class _SpriteFramePainter extends CustomPainter {
-  final ui.Image sheet;
-  final int frameIndex;
-  final int cols;
-  final int rows;
-
-  const _SpriteFramePainter({
-    required this.sheet,
-    required this.frameIndex,
-    required this.cols,
-    required this.rows,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final cellW = sheet.width / cols;
-    final cellH = sheet.height / rows;
-    final col = frameIndex % cols;
-    final row = frameIndex ~/ cols;
-
-    // Légère marge intérieure de 0,25 px pour éviter tout bavage inter-cellules
-    final src = Rect.fromLTWH(
-      col * cellW + 0.25,
-      row * cellH + 0.25,
-      cellW - 0.5,
-      cellH - 0.5,
-    );
-
-    final fitted = applyBoxFit(BoxFit.contain, Size(cellW, cellH), size);
-    final dst = Alignment.center.inscribe(fitted.destination, Offset.zero & size);
-
-    final paint = Paint()..filterQuality = FilterQuality.high;
-    canvas.drawImageRect(sheet, src, dst, paint);
-  }
-
-  @override
-  bool shouldRepaint(_SpriteFramePainter oldDelegate) {
-    return oldDelegate.sheet != sheet || oldDelegate.frameIndex != frameIndex;
-  }
 }
