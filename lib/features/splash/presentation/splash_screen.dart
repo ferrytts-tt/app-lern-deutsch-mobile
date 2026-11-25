@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/constants/app_constants.dart';
-import '../../../core/widgets/app_progress_bar.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../data/database/app_database.dart';
 
-/// Écran Splash de démarrage : initialise la base de données, importe phrases.json
-/// et redirige vers Onboarding (1er lancement) ou Accueil.
-/// L'écureuil Hoppla! effectue une animation de saut pendant 3 secondes.
+/// Écran Splash de démarrage immersif :
+/// Affiche la vidéo / animation de bienvenue de la mascotte Hoppla (Waving & Blinking)
+/// avec "Willkommen Hoppla !", la barre de chargement intégrée,
+/// et redirige vers Onboarding (1er lancement) ou Accueil après initialisation.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -16,33 +17,21 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen>
-    with TickerProviderStateMixin {
+    with SingleTickerProviderStateMixin {
   double _progress = 0.0;
-  String _statusText = 'Initialisation...';
+  String _statusText = 'Préparation des leçons...';
+  bool _hasCompletedOnboarding = false;
+  bool _hasNavigated = false;
+  late final DateTime _startTime;
 
-  // Animation de saut (bounce vertical)
-  late AnimationController _jumpController;
-  late Animation<double> _jumpAnimation;
-
-  // Animation d'apparition (fade in)
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
 
   @override
   void initState() {
     super.initState();
+    _startTime = DateTime.now();
 
-    // Animation de saut : monte et descend en boucle
-    _jumpController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 500),
-    );
-    _jumpAnimation = Tween<double>(begin: 0, end: -30).animate(
-      CurvedAnimation(parent: _jumpController, curve: Curves.easeInOut),
-    );
-    _jumpController.repeat(reverse: true);
-
-    // Animation fade-in de l'écureuil
     _fadeController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 600),
@@ -58,124 +47,219 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
-    _jumpController.dispose();
     _fadeController.dispose();
     super.dispose();
   }
 
   Future<void> _initializeApp() async {
     try {
-      setState(() {
-        _progress = 0.3;
-        _statusText = 'Préparation des phrases...';
-      });
+      if (mounted) {
+        setState(() {
+          _progress = 0.25;
+          _statusText = 'Préparation des phrases...';
+        });
+      }
 
       await AppDatabase.instance.importPhrasesFromJson();
 
-      setState(() {
-        _progress = 0.8;
-        _statusText = 'Prêt !';
-      });
+      if (mounted) {
+        setState(() {
+          _progress = 0.75;
+          _statusText = 'Chargement de votre profil...';
+        });
+      }
 
-      // Vérifier les préférences (premier lancement vs retour)
       final prefs = await SharedPreferences.getInstance();
-      final hasCompletedOnboarding =
+      _hasCompletedOnboarding =
           prefs.getBool(AppConstants.prefHasCompletedOnboarding) ?? false;
 
-      setState(() {
-        _progress = 1.0;
-      });
-
-      // Laisser l'animation de saut tourner au minimum 3 secondes depuis le début
-      await Future.delayed(const Duration(milliseconds: 400));
-
-      if (!mounted) return;
-
-      if (hasCompletedOnboarding) {
-        context.go('/home');
-      } else {
-        context.go('/onboarding');
+      if (mounted) {
+        setState(() {
+          _progress = 1.0;
+          _statusText = 'Willkommen bei Hoppla ! 🇩🇪';
+        });
       }
+
+      // Laisser l'animation complète de bienvenue (3.0s) se dérouler
+      final elapsed = DateTime.now().difference(_startTime);
+      const minDuration = Duration(milliseconds: 3200);
+      if (elapsed < minDuration) {
+        await Future.delayed(minDuration - elapsed);
+      }
+
+      _proceed();
     } catch (e) {
       if (mounted) {
-        context.go('/home');
+        _proceed();
       }
+    }
+  }
+
+  void _proceed() {
+    if (_hasNavigated || !mounted) return;
+    _hasNavigated = true;
+    if (_hasCompletedOnboarding) {
+      context.go('/home');
+    } else {
+      context.go('/onboarding');
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Color(0xFF86D1D6), Color(0xFF66AFCF)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+      ),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: Stack(
             children: [
-              const Spacer(flex: 2),
-
-              // Écureuil animé avec saut
-              FadeTransition(
-                opacity: _fadeAnimation,
-                child: AnimatedBuilder(
-                  animation: _jumpAnimation,
-                  builder: (context, child) {
-                    return Transform.translate(
-                      offset: Offset(0, _jumpAnimation.value),
-                      child: child,
-                    );
-                  },
-                  child: Image.asset(
-                    'assets/images/hoppla_squirrel.jpg',
-                    width: 240,
-                    height: 240,
-                    fit: BoxFit.contain,
+              // 1. Bouton tactile "Passer ➔" en haut à droite
+              Positioned(
+                top: 12,
+                right: 16,
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: _proceed,
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.25),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.45),
+                          width: 1.2,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.06),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'Passer',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                              letterSpacing: 0.3,
+                            ),
+                          ),
+                          SizedBox(width: 4),
+                          Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 16,
+                            color: Colors.white,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 8),
-
-              // Ombre portée sous l'écureuil (effet rebond réaliste)
-              AnimatedBuilder(
-                animation: _jumpAnimation,
-                builder: (context, _) {
-                  // Plus l'écureuil est haut, plus l'ombre est petite et floue
-                  final ratio = 1.0 - (-_jumpAnimation.value / 30) * 0.4;
-                  return Container(
-                    width: 100 * ratio,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.08 * ratio),
-                      borderRadius: BorderRadius.circular(50),
+              // 2. Vidéo / Animation de la Mascotte Hoppla (Waving & Blinking)
+              Center(
+                child: FadeTransition(
+                  opacity: _fadeAnimation,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: 420,
+                      maxHeight: 740,
                     ),
-                  );
-                },
-              ),
+                    child: AspectRatio(
+                      aspectRatio: 360 / 640,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(28),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            // Animation GIF native fluide 60fps
+                            Image.asset(
+                              'assets/animations/mascot_welcome.gif',
+                              fit: BoxFit.contain,
+                              width: double.infinity,
+                              height: double.infinity,
+                              gaplessPlayback: true,
+                            ),
 
-              const Spacer(flex: 2),
-
-              // Barre de chargement fine et texte d'état
-              SizedBox(
-                width: 180,
-                child: AppProgressBar(
-                  value: _progress,
-                  height: 8,
+                            // 3. Barre de progression intégrée sur le placeholder inférieur
+                            Positioned(
+                              bottom: 24,
+                              left: 48,
+                              right: 48,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    height: 12,
+                                    padding: const EdgeInsets.all(2),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withValues(alpha: 0.88),
+                                      borderRadius: BorderRadius.circular(12),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(alpha: 0.12),
+                                          blurRadius: 6,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ],
+                                    ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(10),
+                                      child: LinearProgressIndicator(
+                                        value: _progress,
+                                        backgroundColor: const Color(0xFFE2E8F0),
+                                        valueColor:
+                                            const AlwaysStoppedAnimation<Color>(
+                                          AppColors.primary, // Jaune vif solaire
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    _statusText,
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white,
+                                      shadows: [
+                                        Shadow(
+                                          color: Colors.black38,
+                                          blurRadius: 6,
+                                          offset: Offset(0, 1.5),
+                                        ),
+                                      ],
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
-
-              const SizedBox(height: 12),
-
-              Text(
-                _statusText,
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: Colors.grey,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-
-              const SizedBox(height: 24),
             ],
           ),
         ),
