@@ -4,8 +4,6 @@ import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_progress_bar.dart';
 import '../../../../core/widgets/duo_button.dart';
-import '../../../../core/widgets/flying_rewards_overlay.dart';
-import '../../../../core/widgets/mascot_widget.dart';
 import 'lot2_mascot_reading_widget.dart';
 import '../../../../domain/models/phrase.dart';
 import '../../../../domain/models/user_phrase.dart';
@@ -323,22 +321,22 @@ class DuoWindingPath extends StatelessWidget {
     final alignment = Alignment(horizontalOffset, 0);
 
     return Container(
-      height: (isCurrent || lotNum == 2) ? 140 : 106,
+      height: (isCurrent || lotNum == 2) ? 142 : 106,
       alignment: alignment,
       child: Stack(
         clipBehavior: Clip.none,
         alignment: Alignment.center,
         children: [
-          // Mascotte Lectrice UNIQUEMENT devant le Lot 2 (animation GIF 1 fois puis reste en place)
+          // Mascotte Lectrice UNIQUEMENT devant le Lot 2 (marche en WebP transparent 1 fois puis reste en place)
           // Rien devant le Lot 1 ni devant les autres lots selon la demande de l'utilisateur
           if (lotNum == 2)
             Positioned(
-              left: horizontalOffset <= 0 ? 94 : null,
-              right: horizontalOffset > 0 ? 96 : null,
-              top: -8,
+              left: horizontalOffset <= 0 ? 90 : null,
+              right: horizontalOffset > 0 ? 90 : null,
+              top: -12,
               child: const Lot2MascotReadingWidget(
-                width: 150,
-                height: 98,
+                width: 170,
+                height: 108,
                 showSpeechBubble: true,
                 speechText: 'Lot 2 · Lecture 📖',
               ),
@@ -544,83 +542,6 @@ class DuoWindingPath extends StatelessWidget {
                   : (isDark ? Colors.white70 : const Color(0xFF334155)),
             ),
           ),
-        ),
-      ],
-    );
-  }
-
-  /// Mascotte 3D vivante Candy Crush & Duolingo avec bulle de dialogue interactive
-  Widget _buildMascotWithSpeechBubble(BuildContext context, int activeLotNum) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // Bulle de dialogue interactive avec rebond
-        GestureDetector(
-          onTap: () {
-            HapticFeedback.mediumImpact();
-            final box = context.findRenderObject() as RenderBox?;
-            final pos = box?.localToGlobal(Offset.zero) ?? const Offset(150, 300);
-            FlyingRewards.spawn(
-              context: context,
-              from: pos + const Offset(50, 50),
-              to: const Offset(310, 48),
-              count: 6,
-              color: const Color(0xFFFFD700),
-              icon: Icons.star_rounded,
-            );
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E293B) : Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: AppColors.tealBackground.withValues(alpha: 0.6),
-                width: 1.4,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.1),
-                  blurRadius: 8,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.rocket_launch_rounded, size: 13, color: AppColors.primary),
-                const SizedBox(width: 5),
-                Text(
-                  'Prêt pour le Lot $activeLotNum ?',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white : const Color(0xFF0F172A),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 4),
-
-        // Mascotte Écureuil 3D vivante avec Jelly Physics, Candy Shimmer & Réactions au tap
-        MascotWidget(
-          size: 92,
-          mood: MascotMood.happy,
-          onTap: () {
-            final box = context.findRenderObject() as RenderBox?;
-            final pos = box?.localToGlobal(Offset.zero) ?? const Offset(150, 300);
-            FlyingRewards.spawn(
-              context: context,
-              from: pos + const Offset(100, 150),
-              to: const Offset(310, 48),
-              count: 6,
-              color: const Color(0xFFFFD700),
-              icon: Icons.star_rounded,
-            );
-          },
         ),
       ],
     );
