@@ -1021,14 +1021,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF10B981), Color(0xFF059669)],
+                      colors: [AppColors.tealBackground, Color(0xFF2C9E9F)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF059669).withValues(alpha: 0.35),
+                        color: AppColors.tealBackground.withValues(alpha: 0.35),
                         blurRadius: 4,
                         offset: const Offset(0, 1.5),
                       ),

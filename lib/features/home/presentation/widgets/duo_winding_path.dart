@@ -56,15 +56,15 @@ class DuoWindingPath extends StatelessWidget {
     return pattern[lotIndex % pattern.length];
   }
 
-  /// Palette de couleur dynamique selon le palier (mettant en avant le rose et jaune vifs)
+  /// Palette de couleur dynamique selon le palier (palette officielle du personnage)
   List<Color> _getPalierColors(int palierIndex) {
     const palierPalettes = [
-      [Color(0xFFFF2E7E), Color(0xFFBE185D)], // Palier 1 : Rose Vif Bonbon / Fuchsia
-      [Color(0xFFFF9600), Color(0xFFD97706)], // Palier 2 : Or Solaire / Ambre Doré
-      [Color(0xFF8B5CF6), Color(0xFF6D28D9)], // Palier 3 : Violet Améthyste
-      [Color(0xFF06B6D4), Color(0xFF0891B2)], // Palier 4 : Cyan Lagon
-      [Color(0xFF10B981), Color(0xFF059669)], // Palier 5 : Émeraude
-      [Color(0xFFF43F5E), Color(0xFFE11D48)], // Palier 6 : Framboise
+      [AppColors.playfulPink, Color(0xFFD81B60)], // Palier 1 : Playful Pink #FF4A8E
+      [AppColors.sunsetOrange, Color(0xFFE03820)], // Palier 2 : Sunset Orange #FF5E48
+      [AppColors.lavenderBlue, Color(0xFF6B75D7)], // Palier 3 : Lavender-Blue #8893EB
+      [AppColors.tealBackground, Color(0xFF2C9E9F)], // Palier 4 : Teal Background #49CBD0
+      [AppColors.goldenStar, Color(0xFFD98E00)], // Palier 5 : Golden Star #FFAF1B
+      [AppColors.bubblegumPink, Color(0xFFE0789E)], // Palier 6 : Bubblegum Pink #FF9EC2
     ];
     return palierPalettes[(palierIndex - 1) % palierPalettes.length];
   }
@@ -390,8 +390,8 @@ class DuoWindingPath extends StatelessWidget {
       bottomColor = isDark ? const Color(0xFF1E293B) : const Color(0xFFCBD5E1);
       icon = Icons.lock_rounded;
     } else if (isMastered) {
-      topColor = const Color(0xFF10B981);
-      bottomColor = const Color(0xFF047857);
+      topColor = AppColors.tealBackground;
+      bottomColor = const Color(0xFF2C9E9F);
       icon = Icons.star_rounded;
     } else if (isCurrent) {
       topColor = palierColors[0];
@@ -568,7 +568,7 @@ class DuoWindingPath extends StatelessWidget {
               color: isDark ? const Color(0xFF1E293B) : Colors.white,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: const Color(0xFF10B981).withValues(alpha: 0.6),
+                color: AppColors.tealBackground.withValues(alpha: 0.6),
                 width: 1.4,
               ),
               boxShadow: [
@@ -633,7 +633,7 @@ class DuoWindingPath extends StatelessWidget {
           fromFraction: (fromOffset + 1.0) / 2.0,
           toFraction: (toOffset + 1.0) / 2.0,
           color: isUnlocked
-              ? (isDark ? const Color(0xFF10B981) : const Color(0xFF34D399))
+              ? (isDark ? AppColors.tealBackground : AppColors.paleAqua)
               : (isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1)),
         ),
       ),
@@ -704,9 +704,9 @@ class DuoWindingPath extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: examPassed
-                      ? const [Color(0xFF10B981), Color(0xFF059669)]
+                      ? const [AppColors.tealBackground, Color(0xFF2C9E9F)]
                       : (examReady
-                          ? const [Color(0xFFF59E0B), Color(0xFFD97706)]
+                          ? const [AppColors.goldenStar, Color(0xFFD98E00)]
                           : (isDark ? const [Color(0xFF334155), Color(0xFF1E293B)] : const [Color(0xFFF1F5F9), Color(0xFFE2E8F0)])),
                 ),
                 borderRadius: BorderRadius.circular(18),
