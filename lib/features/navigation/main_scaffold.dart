@@ -124,20 +124,16 @@ class _MainScaffoldState extends State<MainScaffold> with SingleTickerProviderSt
         body: widget.navigationShell,
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
-            color: isDark
-                ? const Color(0xFF0F172A).withValues(alpha: 0.96)
-                : Colors.white.withValues(alpha: 0.98),
+            color: Colors.white.withValues(alpha: 0.98),
             border: Border(
               top: BorderSide(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                color: const Color(0xFF8893EB).withValues(alpha: 0.15),
                 width: 1.5,
               ),
             ),
             boxShadow: [
               BoxShadow(
-                color: isDark
-                    ? Colors.black.withValues(alpha: 0.3)
-                    : const Color(0xFF6366F1).withValues(alpha: 0.06),
+                color: const Color(0xFF8893EB).withValues(alpha: 0.08),
                 blurRadius: 16,
                 offset: const Offset(0, -4),
               ),
@@ -150,46 +146,34 @@ class _MainScaffoldState extends State<MainScaffold> with SingleTickerProviderSt
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  // 1. Accueil (Pilule jaune solaire 3D style Duolingo)
+                  // 1. Accueil (Lavender-Blue & Bubblegum Pink)
                   _PillNavBarItem(
                     label: 'Accueil',
                     isSelected: currentIndex == 0,
-                    activeBgColor: isDark
-                        ? const Color(0xFF451A03).withValues(alpha: 0.5)
-                        : const Color(0xFFFEF3C7),
-                    activeBorderColor: isDark
-                        ? const Color(0xFFD97706)
-                        : const Color(0xFFFCD34D),
-                    activeTextColor: isDark
-                        ? const Color(0xFFFDE68A)
-                        : const Color(0xFF92400E),
+                    activeBgColor: const Color(0xFFEFF1FD),
+                    activeBorderColor: const Color(0xFF8893EB).withValues(alpha: 0.6),
+                    activeTextColor: const Color(0xFF4F59BA),
                     icon: Icons.cottage_rounded,
-                    gradientColors: const [Color(0xFFFFC800), Color(0xFFFF9600)],
+                    gradientColors: const [Color(0xFF8893EB), Color(0xFFFF9EC2)],
                     onTap: () => _onTap(0),
                   ),
 
-                  // 2. Écoute (Casque audio rose vif bonbon éclatant)
+                  // 2. Écoute (Bubblegum Pink & Lavender-Blue)
                   _PillNavBarItem(
                     label: 'Écoute',
                     isSelected: currentIndex == 1,
-                    activeBgColor: isDark
-                        ? const Color(0xFF500724).withValues(alpha: 0.5)
-                        : const Color(0xFFFCE7F3),
-                    activeBorderColor: isDark
-                        ? const Color(0xFFDB2777)
-                        : const Color(0xFFF472B6),
-                    activeTextColor: isDark
-                        ? const Color(0xFFFBCFE8)
-                        : const Color(0xFF9D174D),
+                    activeBgColor: const Color(0xFFFFF0F6),
+                    activeBorderColor: const Color(0xFFFF9EC2).withValues(alpha: 0.7),
+                    activeTextColor: const Color(0xFFBA3172),
                     icon: Icons.headphones_rounded,
                     gradientColors: const [
-                      Color(0xFFFF2E7E),
-                      Color(0xFFFF66A0),
+                      Color(0xFFFF9EC2),
+                      Color(0xFF8893EB),
                     ],
                     onTap: () => _onTap(1),
                   ),
 
-                  // 3. Rätsel (Mots croisés avec pièce de puzzle rose/or & cadenas d'or)
+                  // 3. Rätsel (Mots croisés Lavender-Blue & Bubblegum Pink avec cadenas doré)
                   _RaetselPillNavBarItem(
                     isUnlocked: _isRaetselUnlocked,
                     isSelected: currentIndex == 2,
@@ -197,27 +181,21 @@ class _MainScaffoldState extends State<MainScaffold> with SingleTickerProviderSt
                     onTap: _onRaetselTap,
                   ),
 
-                  // 4. Progrès (Courbe analytique montante rose néon & étoile or)
+                  // 4. Progrès (Courbe Bubblegum Pink & Lavender-Blue avec étoile dorée)
                   _ProgressPillNavBarItem(
                     isSelected: currentIndex == 3,
                     onTap: () => _onTap(3),
                   ),
 
-                  // 5. Réglages (Sliders égaliseur dégradé jaune solaire & rose bonbon)
+                  // 5. Réglages (Lavender-Blue & Bubblegum Pink)
                   _PillNavBarItem(
                     label: 'Réglages',
                     isSelected: currentIndex == 4,
-                    activeBgColor: isDark
-                        ? const Color(0xFF381525).withValues(alpha: 0.5)
-                        : const Color(0xFFFFF1F5),
-                    activeBorderColor: isDark
-                        ? const Color(0xFFBE185D)
-                        : const Color(0xFFFBCFE8),
-                    activeTextColor: isDark
-                        ? const Color(0xFFF472B6)
-                        : const Color(0xFF831843),
+                    activeBgColor: const Color(0xFFEFF1FD),
+                    activeBorderColor: const Color(0xFF8893EB).withValues(alpha: 0.6),
+                    activeTextColor: const Color(0xFF4F59BA),
                     icon: Icons.tune_rounded,
-                    gradientColors: const [Color(0xFFFFC800), Color(0xFFFF2E7E)],
+                    gradientColors: const [Color(0xFF8893EB), Color(0xFFFF9EC2)],
                     onTap: () => _onTap(4),
                   ),
                 ],
@@ -327,11 +305,10 @@ class _RaetselPillNavBarItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    // Couleurs dégradées de la pièce de puzzle (Rose vif & Or solaire)
+    // Couleurs dégradées de la pièce de puzzle (Lavender-Blue & Bubblegum Pink)
     final puzzleGradients = const [
-      Color(0xFFFF2E7E),
-      Color(0xFFFF6090),
-      Color(0xFFFFC800),
+      Color(0xFF8893EB),
+      Color(0xFFFF9EC2),
     ];
 
     if (!isUnlocked) {
@@ -370,7 +347,7 @@ class _RaetselPillNavBarItem extends StatelessWidget {
                     child: const Icon(
                       Icons.lock_rounded,
                       size: 11,
-                      color: Color(0xFFFFC800),
+                      color: Color(0xFFFFAF1B),
                     ),
                   ),
                 ),
@@ -381,19 +358,13 @@ class _RaetselPillNavBarItem extends StatelessWidget {
       );
     }
 
-    // Débloqué : utilise la pilule rose bonbon pastel
+    // Débloqué : utilise la pilule Lavender-Blue & Bubblegum Pink
     return _PillNavBarItem(
       label: 'Rätsel',
       isSelected: isSelected,
-      activeBgColor: isDark
-          ? const Color(0xFF500724).withValues(alpha: 0.45)
-          : const Color(0xFFFCE7F3),
-      activeBorderColor: isDark
-          ? const Color(0xFFDB2777)
-          : const Color(0xFFF472B6),
-      activeTextColor: isDark
-          ? const Color(0xFFFBCFE8)
-          : const Color(0xFF9D174D),
+      activeBgColor: const Color(0xFFEFF1FD),
+      activeBorderColor: const Color(0xFF8893EB).withValues(alpha: 0.6),
+      activeTextColor: const Color(0xFF4F59BA),
       icon: Icons.extension_rounded,
       gradientColors: puzzleGradients,
       onTap: onTap,
@@ -401,7 +372,7 @@ class _RaetselPillNavBarItem extends StatelessWidget {
   }
 }
 
-/// Élément spécial pour l'onglet Progrès : Courbe montante rose vif & or solaire
+/// Élément spécial pour l'onglet Progrès : Courbe montante Bubblegum Pink & Lavender-Blue
 class _ProgressPillNavBarItem extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
@@ -413,11 +384,9 @@ class _ProgressPillNavBarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final chartGradients = const [
-      Color(0xFFFF2E7E),
-      Color(0xFFFF9600),
-      Color(0xFFFFC800),
+      Color(0xFFFF9EC2),
+      Color(0xFF8893EB),
     ];
 
     return Material(
@@ -433,21 +402,19 @@ class _ProgressPillNavBarItem extends StatelessWidget {
               : const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           decoration: BoxDecoration(
             color: isSelected
-                ? (isDark
-                    ? const Color(0xFF500724).withValues(alpha: 0.45)
-                    : const Color(0xFFFCE7F3))
+                ? const Color(0xFFFFF0F6)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(24),
             border: isSelected
                 ? Border.all(
-                    color: isDark ? const Color(0xFFDB2777) : const Color(0xFFF472B6),
+                    color: const Color(0xFFFF9EC2).withValues(alpha: 0.7),
                     width: 1.2,
                   )
                 : null,
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: const Color(0xFFFF2E7E).withValues(alpha: 0.2),
+                      color: const Color(0xFFFF9EC2).withValues(alpha: 0.25),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -471,7 +438,7 @@ class _ProgressPillNavBarItem extends StatelessWidget {
                     right: -4,
                     child: ShaderMask(
                       shaderCallback: (bounds) => const LinearGradient(
-                        colors: [Color(0xFFFFC800), Color(0xFFFF2E7E)],
+                        colors: [Color(0xFFFFAF1B), Color(0xFFFF9EC2)],
                       ).createShader(bounds),
                       blendMode: BlendMode.srcIn,
                       child: const Icon(
@@ -485,13 +452,13 @@ class _ProgressPillNavBarItem extends StatelessWidget {
               ),
               if (isSelected) ...[
                 const SizedBox(width: 6),
-                Text(
+                const Text(
                   'Progrès',
                   style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0.2,
-                    color: isDark ? const Color(0xFFFBCFE8) : const Color(0xFF9D174D),
+                    color: Color(0xFFBA3172),
                   ),
                 ),
               ],
