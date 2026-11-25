@@ -135,12 +135,22 @@ class _Lot2MascotReadingWidgetState extends State<Lot2MascotReadingWidget> {
                 ? Image.asset(
                     'assets/animations/mascot_reading_lot2_final.png',
                     fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => Image.asset(
+                      'assets/animations/mascot_reading_lot2_aqua_final.png',
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) => const SizedBox(),
+                    ),
                   )
                 : Image.asset(
                     'assets/animations/mascot_reading_lot2.webp',
                     key: ValueKey('reading_play_$_playKey'),
                     fit: BoxFit.contain,
                     gaplessPlayback: true,
+                    errorBuilder: (context, error, stackTrace) => Image.asset(
+                      'assets/animations/mascot_reading_lot2_final.png',
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) => const SizedBox(),
+                    ),
                   ),
           ),
         ],

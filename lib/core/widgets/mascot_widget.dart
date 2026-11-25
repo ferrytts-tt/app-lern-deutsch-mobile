@@ -226,23 +226,16 @@ class MascotWidgetState extends State<MascotWidget> with TickerProviderStateMixi
   static String _getAssetForMood(MascotMood mood) {
     switch (mood) {
       case MascotMood.celebrating:
-        return 'assets/images/squirrel_celebrate.png';
+        return 'assets/animations/mascot_exam_victory.webp';
       case MascotMood.happy:
-        return 'assets/images/squirrel_happy.png';
-      case MascotMood.angry:
-        return 'assets/images/squirrel_angry.png';
-      case MascotMood.sad:
-        return 'assets/images/squirrel_sad.png';
-      case MascotMood.thinking:
-        return 'assets/images/squirrel_thinking.png';
-      case MascotMood.sleepy:
-        return 'assets/images/squirrel_sleepy.png';
       case MascotMood.proud:
-        return 'assets/images/squirrel_proud.png';
-      case MascotMood.confused:
-        return 'assets/images/squirrel_confused.png';
       case MascotMood.idle:
-        return 'assets/images/squirrel_idle.png';
+      case MascotMood.sleepy:
+      case MascotMood.thinking:
+      case MascotMood.angry:
+      case MascotMood.sad:
+      case MascotMood.confused:
+        return 'assets/animations/mascot_welcome.webp';
     }
   }
 
@@ -307,8 +300,10 @@ class MascotWidgetState extends State<MascotWidget> with TickerProviderStateMixi
             // Détermination dynamique de l'asset : bascule en mode fête au tap !
             final String activeAsset;
             if (isTapped || widget.mood == MascotMood.celebrating) {
-              activeAsset = 'assets/images/squirrel_celebrate.png';
-            } else if (widget.customAsset != null && widget.customAsset != 'assets/images/squirrel_3d.png') {
+              activeAsset = 'assets/animations/mascot_exam_victory.webp';
+            } else if (widget.customAsset != null &&
+                widget.customAsset != 'assets/images/squirrel_3d.png' &&
+                !widget.customAsset!.contains('squirrel')) {
               activeAsset = widget.customAsset!;
             } else {
               activeAsset = _getAssetForMood(widget.mood);
