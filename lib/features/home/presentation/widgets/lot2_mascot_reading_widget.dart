@@ -128,27 +128,43 @@ class _Lot2MascotReadingWidgetState extends State<Lot2MascotReadingWidget> {
             ),
             const SizedBox(height: 4),
           ],
-          SizedBox(
+          Container(
             width: widget.width,
             height: widget.height,
+            decoration: BoxDecoration(
+              color: const Color(0xFFB8E6E2), // Teinte Pale Aqua exacte du fond de la vidéo
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: AppColors.tealBackground.withValues(alpha: 0.35),
+                width: 1.5,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.tealBackground.withValues(alpha: 0.22),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            clipBehavior: Clip.antiAlias,
             child: _isAnimationDone
                 ? Image.asset(
-                    'assets/animations/mascot_reading_lot2_final.png',
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => Image.asset(
-                      'assets/animations/mascot_reading_lot2_aqua_final.png',
-                      fit: BoxFit.contain,
+                    'assets/animations/mascot_reading_lot2_aqua_final.png',
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Image.asset(
+                      'assets/animations/mascot_reading_lot2_final.png',
+                      fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => const SizedBox(),
                     ),
                   )
                 : Image.asset(
-                    'assets/animations/mascot_reading_lot2.webp',
+                    'assets/animations/mascot_reading_lot2.gif',
                     key: ValueKey('reading_play_$_playKey'),
-                    fit: BoxFit.contain,
+                    fit: BoxFit.cover,
                     gaplessPlayback: true,
                     errorBuilder: (context, error, stackTrace) => Image.asset(
-                      'assets/animations/mascot_reading_lot2_final.png',
-                      fit: BoxFit.contain,
+                      'assets/animations/mascot_reading_lot2_aqua_final.png',
+                      fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => const SizedBox(),
                     ),
                   ),

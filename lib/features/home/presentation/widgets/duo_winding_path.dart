@@ -323,32 +323,25 @@ class DuoWindingPath extends StatelessWidget {
     final alignment = Alignment(horizontalOffset, 0);
 
     return Container(
-      height: (isCurrent || lotNum == 2) ? 135 : 106,
+      height: (isCurrent || lotNum == 2) ? 140 : 106,
       alignment: alignment,
       child: Stack(
         clipBehavior: Clip.none,
         alignment: Alignment.center,
         children: [
-          // Mascotte Lectrice devant le Lot 2 (animation 1 fois puis reste en place)
+          // Mascotte Lectrice UNIQUEMENT devant le Lot 2 (animation GIF 1 fois puis reste en place)
+          // Rien devant le Lot 1 ni devant les autres lots selon la demande de l'utilisateur
           if (lotNum == 2)
             Positioned(
               left: horizontalOffset <= 0 ? 94 : null,
               right: horizontalOffset > 0 ? 96 : null,
               top: -8,
               child: const Lot2MascotReadingWidget(
-                width: 145,
-                height: 105,
+                width: 150,
+                height: 98,
                 showSpeechBubble: true,
                 speechText: 'Lot 2 · Lecture 📖',
               ),
-            )
-          // Mascotte 3D + Bulle de dialogue si c'est le lot actif
-          else if (isCurrent)
-            Positioned(
-              left: horizontalOffset <= 0 ? 94 : null,
-              right: horizontalOffset > 0 ? 94 : null,
-              top: 0,
-              child: _buildMascotWithSpeechBubble(context, lotNum),
             ),
 
           // Plot 3D tactile du niveau
