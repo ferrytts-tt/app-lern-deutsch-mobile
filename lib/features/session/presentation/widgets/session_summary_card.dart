@@ -4,7 +4,7 @@ import '../../../../core/widgets/ambient_particles.dart';
 import '../../../../core/widgets/custom_card.dart';
 import '../../../../core/widgets/duo_button.dart';
 import '../../../../core/widgets/duo_confetti.dart';
-import '../../../../core/widgets/mascot_widget.dart';
+import '../../../../core/widgets/transparent_sprite_video.dart';
 
 /// Carte de bilan de fin de séance style Duolingo avec célébration magique,
 /// mascotte 3D, particules, métriques bonbons et ajustement du rythme.
@@ -76,13 +76,25 @@ class SessionSummaryCard extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: 580),
                 child: Column(
                   children: [
-                    // Mascotte en fête 3D style Duolingo
-                    const MascotWidget(
-                      mood: MascotMood.celebrating,
-                      size: 110,
+                    // Vidéo transparente agrandie de la mascotte en fête sans arrière-plan
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final mascotSize = constraints.maxWidth >= 420 ? 210.0 : 176.0;
+                        return TransparentSpriteVideo(
+                          sheetAsset: 'assets/animations/mascot_summary_sheet.webp',
+                          fallbackAsset: 'assets/animations/mascot_summary_final.png',
+                          cols: 12,
+                          rows: 8,
+                          frameCount: 96,
+                          duration: const Duration(milliseconds: 8000),
+                          width: mascotSize,
+                          height: mascotSize,
+                          repeat: true,
+                        );
+                      },
                     ),
 
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 8),
 
                     // Titre triomphal en relief
                     ShaderMask(
