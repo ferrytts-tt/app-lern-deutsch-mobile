@@ -73,4 +73,43 @@ void main() {
       expect(spriteCompact.height, 114.0);
     },
   );
+
+  testWidgets(
+    'FeedbackSheet affiche la vidéo transparente agrandie sans fond lors d\'une mauvaise réponse',
+    (tester) async {
+      MascotWidget.enableAnimations = false;
+      tester.view.physicalSize = const Size(520, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.bottomCenter,
+              child: FeedbackSheet(
+                isSuccess: false,
+                phrase: samplePhrase,
+                onContinue: () {},
+                onPlayAudio: () {},
+                onClose: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Bonne réponse :'), findsOneWidget);
+      expect(find.byType(MascotWidget), findsNothing);
+
+      final sadSprite = tester.widget<TransparentSpriteVideo>(
+        find.byType(TransparentSpriteVideo),
+      );
+      expect(sadSprite.sheetAsset, 'assets/animations/mascot_sad_sheet.webp');
+      expect(sadSprite.repeat, isTrue);
+      expect(sadSprite.width, 136.0);
+      expect(sadSprite.height, 136.0);
+    },
+  );
 }

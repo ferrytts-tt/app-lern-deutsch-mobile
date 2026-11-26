@@ -5,7 +5,6 @@ import '../../../../../core/widgets/audio_button.dart';
 import '../../../../../core/widgets/duo_button.dart';
 import '../../../../../core/widgets/german_text_annotator.dart';
 import '../../../../../core/widgets/arabic_text_view.dart';
-import '../../../../../core/widgets/mascot_widget.dart';
 import '../../../../../core/widgets/transparent_sprite_video.dart';
 import '../../../../../domain/models/phrase.dart';
 
@@ -79,7 +78,7 @@ class FeedbackSheet extends StatelessWidget {
         top: false,
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final celebrateSize = constraints.maxWidth >= 420 ? 136.0 : 114.0;
+            final mascotSize = constraints.maxWidth >= 420 ? 136.0 : 114.0;
             return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,28 +86,26 @@ class FeedbackSheet extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // Mascotte 3D réactive : vidéo transparente agrandie lors d'une bonne réponse
-                    if (isSuccess)
-                      TransparentSpriteVideo(
-                        key: ValueKey('feedback_celebrate_${phrase.id}'),
-                        sheetAsset:
-                            'assets/animations/mascot_celebrate_sheet.webp',
-                        fallbackAsset:
-                            'assets/animations/mascot_celebrate_final.png',
-                        cols: 8,
-                        rows: 9,
-                        frameCount: 72,
-                        duration: const Duration(milliseconds: 3000),
-                        width: celebrateSize,
-                        height: celebrateSize,
-                        repeat: false,
-                        showFallbackWhileLoading: true,
-                      )
-                    else
-                      const MascotWidget(
-                        size: 78,
-                        mood: MascotMood.sad,
+                    // Mascotte 3D réactive : vidéos transparentes agrandies selon le résultat
+                    TransparentSpriteVideo(
+                      key: ValueKey(
+                        'feedback_${isSuccess ? 'ok' : 'ko'}_${phrase.id}',
                       ),
+                      sheetAsset: isSuccess
+                          ? 'assets/animations/mascot_celebrate_sheet.webp'
+                          : 'assets/animations/mascot_sad_sheet.webp',
+                      fallbackAsset: isSuccess
+                          ? 'assets/animations/mascot_celebrate_final.png'
+                          : 'assets/animations/mascot_sad_final.png',
+                      cols: isSuccess ? 8 : 10,
+                      rows: isSuccess ? 9 : 10,
+                      frameCount: isSuccess ? 72 : 96,
+                      duration: Duration(milliseconds: isSuccess ? 3000 : 5333),
+                      width: mascotSize,
+                      height: mascotSize,
+                      repeat: !isSuccess,
+                      showFallbackWhileLoading: true,
+                    ),
 
                     const SizedBox(width: 12),
 
