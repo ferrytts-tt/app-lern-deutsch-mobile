@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../core/widgets/mascot_widget.dart';
+import '../../../core/widgets/transparent_sprite_video.dart';
 import '../../../data/database/app_database.dart';
 import '../../../domain/models/media_content.dart';
 import '../../../domain/models/phrase.dart';
@@ -345,55 +345,7 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
       ),
       child: Column(
         children: [
-          Row(
-            children: [
-              const MascotWidget(
-                size: 76,
-                mood: MascotMood.happy,
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          'Immersion Audio & Musique',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w900,
-                            color: isDark ? Colors.white : const Color(0xFF312E81),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF10B981),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: const Text(
-                            'ACTIF',
-                            style: TextStyle(fontSize: 9, fontWeight: FontWeight.w900, color: Colors.white),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Écoute Conrad & Katja en situation réelle et mémorise les phrases grâce aux chansons de chaque lot.',
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        color: isDark ? Colors.white70 : const Color(0xFF4338CA),
-                        height: 1.35,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          MediaHeroIntroHeader(isDark: isDark),
           const SizedBox(height: 16),
           // Statistiques rapides
           Container(
@@ -1491,6 +1443,80 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// En-tête de la carte Héro avec la mascotte dansante agrandie sans arrière-plan.
+class MediaHeroIntroHeader extends StatelessWidget {
+  final bool isDark;
+
+  const MediaHeroIntroHeader({super.key, required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final mascotSize = constraints.maxWidth >= 420 ? 136.0 : 110.0;
+        return Row(
+          children: [
+            TransparentSpriteVideo(
+              sheetAsset: 'assets/animations/mascot_audio_dance_sheet.webp',
+              fallbackAsset: 'assets/animations/mascot_audio_dance_final.png',
+              cols: 12,
+              rows: 8,
+              frameCount: 96,
+              duration: const Duration(milliseconds: 8000),
+              width: mascotSize,
+              height: mascotSize,
+              repeat: true,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          'Immersion Audio & Musique',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                            color: isDark ? Colors.white : const Color(0xFF312E81),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF10B981),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: const Text(
+                          'ACTIF',
+                          style: TextStyle(fontSize: 9, fontWeight: FontWeight.w900, color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Écoute Conrad & Katja en situation réelle et mémorise les phrases grâce aux chansons de chaque lot.',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: isDark ? Colors.white70 : const Color(0xFF4338CA),
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
