@@ -167,6 +167,7 @@ class DuoWindingPath extends StatelessWidget {
             final isUnlocked = lotIndex <= maxUnlockedBatch;
             final completedCount = _getCompletedCountForBatch(lotIndex);
             final hOffset = _getHorizontalOffset(lotIndex);
+            final showReadingMascot = (lotIndex + 1 == 2) && !examPassed;
 
             return Column(
               children: [
@@ -178,6 +179,7 @@ class DuoWindingPath extends StatelessWidget {
                   completedCount: completedCount,
                   horizontalOffset: hOffset,
                   palierColors: palierColors,
+                  showReadingMascot: showReadingMascot,
                 ),
                 // Petit connecteur vertical doux entre les plots
                 _buildPathConnector(
@@ -312,6 +314,7 @@ class DuoWindingPath extends StatelessWidget {
     required int completedCount,
     required double horizontalOffset,
     required List<Color> palierColors,
+    bool showReadingMascot = false,
   }) {
     final lotNum = lotIndex + 1;
     final isMastered = completedCount >= 10;
@@ -319,7 +322,7 @@ class DuoWindingPath extends StatelessWidget {
     // Calcul de l'alignement pour le décalage horizontal sinusoïdal
     // horizontalOffset est entre -0.55 et +0.55
     final alignment = Alignment(horizontalOffset, 0);
-    final rowHeight = (isCurrent || lotNum == 2) ? 148.0 : 106.0;
+    final rowHeight = (isCurrent || showReadingMascot) ? 148.0 : 106.0;
     final nodeWidth = isCurrent ? 96.0 : 72.0;
 
     return SizedBox(
@@ -364,8 +367,8 @@ class DuoWindingPath extends StatelessWidget {
                 ),
               ),
 
-              // Mascotte Lectrice UNIQUEMENT devant le Lot 2 (dans les limites du Stack pour recevoir le clic)
-              if (lotNum == 2)
+              // Mascotte Lectrice devant le Lot 2 uniquement tant que l'examen du Palier 1 (Lots 1-3) n'est pas validé
+              if (showReadingMascot)
                 Positioned(
                   left: horizontalOffset <= 0
                       ? nodeCenterX + nodeWidth / 2 + 12

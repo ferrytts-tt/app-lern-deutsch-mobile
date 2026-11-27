@@ -93,4 +93,45 @@ void main() {
       expect(find.text('Komm, mach hin!'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'DuoWindingPath masque la mascotte du Lot 2 une fois les Lots 1-3 et l\'Examen du Palier 1 terminés',
+    (tester) async {
+      MascotWidget.enableAnimations = false;
+      tester.view.physicalSize = const Size(440, 1600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: DuoWindingPath(
+                totalBatches: 6,
+                currentBatchIndex: 3,
+                maxUnlockedBatch: 3,
+                allPhrases: buildPhrases(60),
+                userProgress: const {},
+                isPalierExamPassed: (p) => p == 1,
+                isPalierReadyForExam: (p) => p == 1,
+                onSelectLot: (_) {},
+                onStartLot: (_) {},
+                onOpenExam: (_) {},
+                onClaimChest: () {},
+                isChestClaimedToday: false,
+                isDark: false,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      expect(find.text('Lot 2'), findsOneWidget);
+      expect(find.text('Lot 4'), findsOneWidget);
+      expect(find.byType(Lot2MascotReadingWidget), findsNothing);
+      expect(find.text('Lot 2 · Lecture 📖'), findsNothing);
+    },
+  );
 }
