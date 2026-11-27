@@ -82,9 +82,14 @@ class SessionSummaryCard extends StatelessWidget {
                         final mascotSize = constraints.maxWidth >= 420 ? 210.0 : 176.0;
                         return TransparentSpriteVideo(
                           sheetAsset: 'assets/animations/mascot_summary_sheet.webp',
+                          extraSheetAssets: const [
+                            'assets/animations/mascot_summary_sheet_2.webp',
+                            'assets/animations/mascot_summary_sheet_3.webp',
+                            'assets/animations/mascot_summary_sheet_4.webp',
+                          ],
                           fallbackAsset: 'assets/animations/mascot_summary_final.png',
-                          cols: 12,
-                          rows: 8,
+                          cols: 4,
+                          rows: 6,
                           frameCount: 96,
                           duration: const Duration(milliseconds: 8000),
                           width: mascotSize,

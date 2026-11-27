@@ -50,9 +50,14 @@ void main() {
         find.byType(TransparentSpriteVideo),
       );
       expect(spriteLarge.sheetAsset, 'assets/animations/mascot_summary_sheet.webp');
+      expect(spriteLarge.extraSheetAssets, const [
+        'assets/animations/mascot_summary_sheet_2.webp',
+        'assets/animations/mascot_summary_sheet_3.webp',
+        'assets/animations/mascot_summary_sheet_4.webp',
+      ]);
       expect(spriteLarge.fallbackAsset, 'assets/animations/mascot_summary_final.png');
-      expect(spriteLarge.cols, 12);
-      expect(spriteLarge.rows, 8);
+      expect(spriteLarge.cols, 4);
+      expect(spriteLarge.rows, 6);
       expect(spriteLarge.frameCount, 96);
       expect(spriteLarge.repeat, isTrue);
       expect(spriteLarge.width, 210.0);

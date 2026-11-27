@@ -61,6 +61,11 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
               'assets/animations/mascot_celebrate_sheet.webp',
             ),
           );
+          unawaited(
+            TransparentSpriteVideo.warmUp(
+              'assets/animations/mascot_celebrate_sheet_2.webp',
+            ),
+          );
         }
       });
     }

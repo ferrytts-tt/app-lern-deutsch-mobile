@@ -19,9 +19,13 @@ class Palier2MascotGardenWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return TransparentSpriteVideo(
       sheetAsset: 'assets/animations/mascot_palier2_garden_sheet.webp',
+      extraSheetAssets: const [
+        'assets/animations/mascot_palier2_garden_sheet_2.webp',
+        'assets/animations/mascot_palier2_garden_sheet_3.webp',
+      ],
       fallbackAsset: 'assets/animations/mascot_palier2_garden_final.png',
-      cols: 8,
-      rows: 12,
+      cols: 4,
+      rows: 8,
       frameCount: 96,
       duration: const Duration(milliseconds: 8000),
       width: width,

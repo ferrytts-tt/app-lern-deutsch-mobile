@@ -37,9 +37,13 @@ class SessionProgressHeader extends StatelessWidget {
           children: [
             const TransparentSpriteVideo(
               sheetAsset: 'assets/animations/mascot_pause_sleep_sheet.webp',
+              extraSheetAssets: [
+                'assets/animations/mascot_pause_sleep_sheet_2.webp',
+                'assets/animations/mascot_pause_sleep_sheet_3.webp',
+              ],
               fallbackAsset: 'assets/animations/mascot_pause_sleep_final.png',
-              cols: 8,
-              rows: 12,
+              cols: 4,
+              rows: 8,
               frameCount: 96,
               duration: Duration(milliseconds: 4000),
               width: 175,

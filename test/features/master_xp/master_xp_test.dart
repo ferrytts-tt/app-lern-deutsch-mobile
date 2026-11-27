@@ -359,8 +359,12 @@ void main() {
         find.byType(TransparentSpriteVideo),
       );
       expect(spriteLarge.sheetAsset, 'assets/animations/mascot_master_xp_sheet.webp');
+      expect(spriteLarge.extraSheetAssets, const [
+        'assets/animations/mascot_master_xp_sheet_2.webp',
+        'assets/animations/mascot_master_xp_sheet_3.webp',
+      ]);
       expect(spriteLarge.fallbackAsset, 'assets/animations/mascot_master_xp_final.png');
-      expect(spriteLarge.cols, 12);
+      expect(spriteLarge.cols, 4);
       expect(spriteLarge.rows, 8);
       expect(spriteLarge.frameCount, 96);
       expect(spriteLarge.repeat, isFalse);

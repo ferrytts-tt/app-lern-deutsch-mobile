@@ -65,8 +65,12 @@ void main() {
         find.byType(TransparentSpriteVideo),
       );
       expect(sprite.sheetAsset, 'assets/animations/mascot_audio_dance_sheet.webp');
+      expect(sprite.extraSheetAssets, const [
+        'assets/animations/mascot_audio_dance_sheet_2.webp',
+        'assets/animations/mascot_audio_dance_sheet_3.webp',
+      ]);
       expect(sprite.fallbackAsset, 'assets/animations/mascot_audio_dance_final.png');
-      expect(sprite.cols, 12);
+      expect(sprite.cols, 4);
       expect(sprite.rows, 8);
       expect(sprite.frameCount, 96);
       expect(sprite.repeat, isTrue);

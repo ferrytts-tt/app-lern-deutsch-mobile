@@ -1462,8 +1462,12 @@ class MediaHeroIntroHeader extends StatelessWidget {
           children: [
             TransparentSpriteVideo(
               sheetAsset: 'assets/animations/mascot_audio_dance_sheet.webp',
+              extraSheetAssets: const [
+                'assets/animations/mascot_audio_dance_sheet_2.webp',
+                'assets/animations/mascot_audio_dance_sheet_3.webp',
+              ],
               fallbackAsset: 'assets/animations/mascot_audio_dance_final.png',
-              cols: 12,
+              cols: 4,
               rows: 8,
               frameCount: 96,
               duration: const Duration(milliseconds: 8000),

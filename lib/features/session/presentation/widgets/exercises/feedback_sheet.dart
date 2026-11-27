@@ -94,11 +94,20 @@ class FeedbackSheet extends StatelessWidget {
                       sheetAsset: isSuccess
                           ? 'assets/animations/mascot_celebrate_sheet.webp'
                           : 'assets/animations/mascot_sad_sheet.webp',
+                      extraSheetAssets: isSuccess
+                          ? const [
+                              'assets/animations/mascot_celebrate_sheet_2.webp',
+                            ]
+                          : const [
+                              'assets/animations/mascot_sad_sheet_2.webp',
+                              'assets/animations/mascot_sad_sheet_3.webp',
+                              'assets/animations/mascot_sad_sheet_4.webp',
+                            ],
                       fallbackAsset: isSuccess
                           ? 'assets/animations/mascot_celebrate_final.png'
                           : 'assets/animations/mascot_sad_final.png',
-                      cols: isSuccess ? 8 : 10,
-                      rows: isSuccess ? 9 : 10,
+                      cols: isSuccess ? 6 : 4,
+                      rows: 6,
                       frameCount: isSuccess ? 72 : 96,
                       duration: Duration(milliseconds: isSuccess ? 3000 : 5333),
                       width: mascotSize,

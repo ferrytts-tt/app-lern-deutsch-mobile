@@ -13,6 +13,7 @@ import 'mascot_widget.dart';
 /// des repaints au rythme réel des frames vidéo.
 class TransparentSpriteVideo extends StatefulWidget {
   final String sheetAsset;
+  final List<String> extraSheetAssets;
   final String fallbackAsset;
   final int cols;
   final int rows;
@@ -24,13 +25,14 @@ class TransparentSpriteVideo extends StatefulWidget {
   final bool showFallbackWhileLoading;
   final AnimationController? externalController;
 
-  /// Nombre maximal de spritesheets RGBA (~10-15 Mo VRAM chacune) gardées
-  /// simultanément en cache lorsqu'elles ne sont plus affichées.
-  static const int maxCachedSheets = 3;
+  /// Nombre maximal de spritesheets RGBA gardées simultanément en cache LRU
+  /// lorsqu'elles ne sont plus affichées.
+  static const int maxCachedSheets = 6;
 
   const TransparentSpriteVideo({
     super.key,
     required this.sheetAsset,
+    this.extraSheetAssets = const [],
     required this.fallbackAsset,
     required this.cols,
     required this.rows,
@@ -42,6 +44,9 @@ class TransparentSpriteVideo extends StatefulWidget {
     this.showFallbackWhileLoading = true,
     this.externalController,
   });
+
+  List<String> get _allSheets =>
+      extraSheetAssets.isEmpty ? [sheetAsset] : [sheetAsset, ...extraSheetAssets];
 
   /// Précharge une spritesheet en arrière-plan pour éviter toute micro-saccade
   /// à l'ouverture d'un bandeau (ex. FeedbackSheet).
@@ -79,9 +84,11 @@ class _TransparentSpriteVideoState extends State<TransparentSpriteVideo>
   AnimationController? _ownedController;
   late AnimationController _activeController;
   final ValueNotifier<int> _frameNotifier = ValueNotifier<int>(0);
-  ui.Image? _sheetImage;
-  String? _retainedAsset;
+  List<ui.Image>? _loadedSheets;
+  List<String> _retainedAssets = const [];
   bool _loadFailed = false;
+  bool _isCompleted = false;
+  bool _precachedFinal = false;
 
   @override
   void initState() {
@@ -102,6 +109,18 @@ class _TransparentSpriteVideoState extends State<TransparentSpriteVideo>
     }
 
     _initAndStart();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_precachedFinal && !widget.repeat && MascotWidget.enableAnimations) {
+      _precachedFinal = true;
+      unawaited(
+        precacheImage(AssetImage(widget.fallbackAsset), context)
+            .catchError((_) {}),
+      );
+    }
   }
 
   @override
@@ -128,10 +147,18 @@ class _TransparentSpriteVideoState extends State<TransparentSpriteVideo>
       _ownedController!.duration = widget.duration;
     }
 
-    if (oldWidget.sheetAsset != widget.sheetAsset) {
-      _releaseSheet();
-      _sheetImage = null;
+    final sheetsChanged = oldWidget.sheetAsset != widget.sheetAsset ||
+        !listEquals(oldWidget.extraSheetAssets, widget.extraSheetAssets);
+
+    if (oldWidget.fallbackAsset != widget.fallbackAsset) {
+      _precachedFinal = false;
+    }
+
+    if (sheetsChanged) {
+      _releaseSheets();
+      _loadedSheets = null;
       _loadFailed = false;
+      _isCompleted = false;
       _frameNotifier.value = 0;
       if (MascotWidget.enableAnimations) {
         _initAndStart();
@@ -148,20 +175,34 @@ class _TransparentSpriteVideoState extends State<TransparentSpriteVideo>
     if (nextFrame != _frameNotifier.value) {
       _frameNotifier.value = nextFrame;
     }
+
+    if (!widget.repeat &&
+        _loadedSheets != null &&
+        _activeController.status == AnimationStatus.completed &&
+        !_isCompleted &&
+        mounted) {
+      // Passe sur la PNG HD sans perte et libère immédiatement la mémoire des planches.
+      setState(() => _isCompleted = true);
+      _releaseSheets();
+    }
   }
 
   Future<void> _initAndStart() async {
-    final requestedAsset = widget.sheetAsset;
-    final sheet = await _loadSheet(requestedAsset);
-    if (!mounted || widget.sheetAsset != requestedAsset) return;
+    final requestedSheets = widget._allSheets;
+    final decoded = await Future.wait(requestedSheets.map(_loadSheet));
+    if (!mounted || !listEquals(widget._allSheets, requestedSheets)) return;
 
-    if (sheet == null) {
+    if (decoded.any((img) => img == null)) {
       setState(() => _loadFailed = true);
       return;
     }
 
-    _retainSheet(requestedAsset);
-    setState(() => _sheetImage = sheet);
+    final sheets = decoded.cast<ui.Image>();
+    _retainSheets(requestedSheets);
+    setState(() {
+      _loadedSheets = sheets;
+      _isCompleted = false;
+    });
 
     if (widget.repeat) {
       unawaited(_activeController.repeat());
@@ -170,24 +211,28 @@ class _TransparentSpriteVideoState extends State<TransparentSpriteVideo>
     }
   }
 
-  void _retainSheet(String assetPath) {
-    if (_retainedAsset == assetPath) return;
-    _releaseSheet();
-    _retainedAsset = assetPath;
-    _refCounts[assetPath] = (_refCounts[assetPath] ?? 0) + 1;
+  void _retainSheets(List<String> assets) {
+    if (listEquals(_retainedAssets, assets)) return;
+    _releaseSheets();
+    _retainedAssets = List<String>.unmodifiable(assets);
+    for (final path in assets) {
+      _refCounts[path] = (_refCounts[path] ?? 0) + 1;
+    }
   }
 
-  void _releaseSheet() {
-    final assetPath = _retainedAsset;
-    if (assetPath == null) return;
-    _retainedAsset = null;
-    final remaining = (_refCounts[assetPath] ?? 1) - 1;
-    if (remaining <= 0) {
-      _refCounts.remove(assetPath);
-      _evictUnusedIfNeeded();
-    } else {
-      _refCounts[assetPath] = remaining;
+  void _releaseSheets() {
+    if (_retainedAssets.isEmpty) return;
+    final prev = _retainedAssets;
+    _retainedAssets = const [];
+    for (final path in prev) {
+      final remaining = (_refCounts[path] ?? 1) - 1;
+      if (remaining <= 0) {
+        _refCounts.remove(path);
+      } else {
+        _refCounts[path] = remaining;
+      }
     }
+    _evictUnusedIfNeeded();
   }
 
   static Future<ui.Image?> _loadSheet(String assetPath) {
@@ -235,7 +280,7 @@ class _TransparentSpriteVideoState extends State<TransparentSpriteVideo>
     _activeController.removeListener(_onControllerTick);
     _ownedController?.dispose();
     _frameNotifier.dispose();
-    _releaseSheet();
+    _releaseSheets();
     super.dispose();
   }
 
@@ -249,20 +294,24 @@ class _TransparentSpriteVideoState extends State<TransparentSpriteVideo>
   }
 
   Widget _buildVisual() {
-    if (!MascotWidget.enableAnimations || _loadFailed) {
+    if (!MascotWidget.enableAnimations || _loadFailed || _isCompleted) {
       return Image.asset(
         widget.fallbackAsset,
         fit: BoxFit.contain,
+        filterQuality: FilterQuality.high,
+        gaplessPlayback: true,
         errorBuilder: (_, __, ___) => const SizedBox.shrink(),
       );
     }
 
-    final sheet = _sheetImage;
-    if (sheet == null) {
+    final sheets = _loadedSheets;
+    if (sheets == null || sheets.isEmpty) {
       return widget.showFallbackWhileLoading
           ? Image.asset(
               widget.fallbackAsset,
               fit: BoxFit.contain,
+              filterQuality: FilterQuality.high,
+              gaplessPlayback: true,
               errorBuilder: (_, __, ___) => const SizedBox.shrink(),
             )
           : const SizedBox.shrink();
@@ -272,7 +321,7 @@ class _TransparentSpriteVideoState extends State<TransparentSpriteVideo>
       child: CustomPaint(
         size: Size(widget.width, widget.height),
         painter: _SpriteSheetPainter(
-          sheet: sheet,
+          sheets: sheets,
           frameNotifier: _frameNotifier,
           cols: widget.cols,
           rows: widget.rows,
@@ -283,7 +332,7 @@ class _TransparentSpriteVideoState extends State<TransparentSpriteVideo>
 }
 
 class _SpriteSheetPainter extends CustomPainter {
-  final ui.Image sheet;
+  final List<ui.Image> sheets;
   final ValueListenable<int> frameNotifier;
   final int cols;
   final int rows;
@@ -291,7 +340,7 @@ class _SpriteSheetPainter extends CustomPainter {
   static final Paint _spritePaint = Paint()..filterQuality = FilterQuality.medium;
 
   _SpriteSheetPainter({
-    required this.sheet,
+    required this.sheets,
     required this.frameNotifier,
     required this.cols,
     required this.rows,
@@ -299,11 +348,16 @@ class _SpriteSheetPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final framesPerSheet = cols * rows;
     final frameIndex = frameNotifier.value;
+    final sheetIdx = (frameIndex ~/ framesPerSheet).clamp(0, sheets.length - 1);
+    final localIdx = frameIndex % framesPerSheet;
+    final sheet = sheets[sheetIdx];
+
     final cellW = sheet.width / cols;
     final cellH = sheet.height / rows;
-    final col = frameIndex % cols;
-    final row = frameIndex ~/ cols;
+    final col = localIdx % cols;
+    final row = localIdx ~/ cols;
 
     // Légère marge intérieure pour éviter tout bavage inter-cellules
     final src = Rect.fromLTWH(
@@ -321,7 +375,7 @@ class _SpriteSheetPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SpriteSheetPainter oldDelegate) {
-    return oldDelegate.sheet != sheet ||
+    return !listEquals(oldDelegate.sheets, sheets) ||
         oldDelegate.frameNotifier != frameNotifier ||
         oldDelegate.cols != cols ||
         oldDelegate.rows != rows;

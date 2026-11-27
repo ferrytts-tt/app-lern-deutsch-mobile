@@ -153,10 +153,14 @@ class _Lot2MascotReadingWidgetState extends State<Lot2MascotReadingWidget>
                       child: TransparentSpriteVideo(
                         sheetAsset:
                             'assets/animations/mascot_reading_lot2_sheet.webp',
+                        extraSheetAssets: const [
+                          'assets/animations/mascot_reading_lot2_sheet_2.webp',
+                          'assets/animations/mascot_reading_lot2_sheet_3.webp',
+                        ],
                         fallbackAsset:
                             'assets/animations/mascot_reading_lot2_final.png',
-                        cols: 8,
-                        rows: 11,
+                        cols: 4,
+                        rows: 7,
                         frameCount: 84,
                         duration: const Duration(milliseconds: 3500),
                         width: widget.width,

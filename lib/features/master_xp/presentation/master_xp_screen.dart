@@ -1224,8 +1224,12 @@ class MasterXpDetectiveMascot extends StatelessWidget {
               ),
               TransparentSpriteVideo(
                 sheetAsset: 'assets/animations/mascot_master_xp_sheet.webp',
+                extraSheetAssets: const [
+                  'assets/animations/mascot_master_xp_sheet_2.webp',
+                  'assets/animations/mascot_master_xp_sheet_3.webp',
+                ],
                 fallbackAsset: 'assets/animations/mascot_master_xp_final.png',
-                cols: 12,
+                cols: 4,
                 rows: 8,
                 frameCount: 96,
                 duration: const Duration(milliseconds: 7300),
