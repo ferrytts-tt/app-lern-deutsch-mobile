@@ -21,6 +21,7 @@ class AppColors {
   static const Color goldenStar = Color(0xFFFFAF1B);     // Étoile Dorée #FFAF1B
   static const Color bubblegumPink = Color(0xFFFF9EC2);  // Rose Pâle #FF9EC2
   static const Color lavenderBlue = Color(0xFF8893EB);   // Bleu Lavande #8893EB
+  static const Color lavenderBlueDark = Color(0xFF4F59BE); // Bleu Lavande Foncé #4F59BE
   static const Color paleAqua = Color(0xFFA1E6EC);       // Aqua Pastel #A1E6EC
 
   // ── Rôles d'interface (Thème Lumineux & Joyeux) ──────────────────────────

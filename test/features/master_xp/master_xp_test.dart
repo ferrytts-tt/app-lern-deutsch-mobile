@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:app_lern_deutsch_mobile/core/services/tts_service.dart';
+import 'package:app_lern_deutsch_mobile/core/theme/app_colors.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/mascot_widget.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/transparent_sprite_video.dart';
 import 'package:app_lern_deutsch_mobile/data/database/app_database.dart';
@@ -347,6 +348,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(MascotWidget), findsNothing);
+      final bannerFinder = find.byKey(const ValueKey('master_xp_mascot_banner'));
+      expect(bannerFinder, findsOneWidget);
+      final bannerDecoration =
+          tester.widget<Container>(bannerFinder).decoration as BoxDecoration;
+      final gradient = bannerDecoration.gradient as LinearGradient;
+      expect(gradient.colors, contains(AppColors.lavenderBlueDark));
+
       final spriteLarge = tester.widget<TransparentSpriteVideo>(
         find.byType(TransparentSpriteVideo),
       );
@@ -377,6 +385,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byKey(const ValueKey('master_xp_mascot_banner')), findsOneWidget);
       final spriteCompact = tester.widget<TransparentSpriteVideo>(
         find.byType(TransparentSpriteVideo),
       );

@@ -1169,7 +1169,7 @@ class _MasterXpScreenState extends State<MasterXpScreen> {
   }
 }
 
-/// Mascotte détective animée sans fond de l'en-tête Défi Mixte (Master XP).
+/// Bandeau d'en-tête Bleu Lavande foncé avec la mascotte détective sans fond.
 class MasterXpDetectiveMascot extends StatelessWidget {
   const MasterXpDetectiveMascot({super.key});
 
@@ -1178,18 +1178,63 @@ class MasterXpDetectiveMascot extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isWide = constraints.maxWidth >= 420;
-        return Center(
-          child: TransparentSpriteVideo(
-            sheetAsset: 'assets/animations/mascot_master_xp_sheet.webp',
-            fallbackAsset: 'assets/animations/mascot_master_xp_final.png',
-            cols: 12,
-            rows: 8,
-            frameCount: 96,
-            duration: const Duration(milliseconds: 7300),
-            width: isWide ? 192.0 : 162.0,
-            height: isWide ? 160.0 : 135.0,
-            repeat: false,
-            showFallbackWhileLoading: false,
+        return Container(
+          key: const ValueKey('master_xp_mascot_banner'),
+          width: double.infinity,
+          padding: const EdgeInsets.only(top: 4, bottom: 8),
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [
+                Color(0xFF5D67CC),
+                AppColors.lavenderBlueDark,
+                Color(0xFF3E46A1),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: AppColors.lavenderBlue,
+              width: 1.5,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.lavenderBlueDark.withValues(alpha: 0.28),
+                blurRadius: 14,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      colors: [
+                        AppColors.lavenderBlue.withValues(alpha: 0.35),
+                        Colors.transparent,
+                      ],
+                      radius: 0.72,
+                    ),
+                  ),
+                ),
+              ),
+              TransparentSpriteVideo(
+                sheetAsset: 'assets/animations/mascot_master_xp_sheet.webp',
+                fallbackAsset: 'assets/animations/mascot_master_xp_final.png',
+                cols: 12,
+                rows: 8,
+                frameCount: 96,
+                duration: const Duration(milliseconds: 7300),
+                width: isWide ? 192.0 : 162.0,
+                height: isWide ? 160.0 : 135.0,
+                repeat: false,
+                showFallbackWhileLoading: false,
+              ),
+            ],
           ),
         );
       },
