@@ -23,8 +23,8 @@ class Lot2MascotReadingWidget extends StatefulWidget {
 
   const Lot2MascotReadingWidget({
     super.key,
-    this.width = 170,
-    this.height = 108,
+    this.width = 224,
+    this.height = 142,
     this.showSpeechBubble = true,
     this.speechText = 'Lot 2 · Lecture 📖',
   });
@@ -145,11 +145,11 @@ class _Lot2MascotReadingWidgetState extends State<Lot2MascotReadingWidget>
                   offset: Offset(0, jumpPhysics.yOffset),
                   child: Transform.rotate(
                     angle: jumpPhysics.rotation,
-                    alignment: const Alignment(0.45, 0.95),
+                    alignment: const Alignment(0.50, 0.95),
                     child: Transform.scale(
                       scaleX: jumpPhysics.scaleX,
                       scaleY: jumpPhysics.scaleY,
-                      alignment: const Alignment(0.45, 0.95),
+                      alignment: const Alignment(0.50, 0.95),
                       child: TransparentSpriteVideo(
                         sheetAsset:
                             'assets/animations/mascot_reading_lot2_sheet.webp',

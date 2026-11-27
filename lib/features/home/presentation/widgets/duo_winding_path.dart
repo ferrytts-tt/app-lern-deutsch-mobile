@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_progress_bar.dart';
 import '../../../../core/widgets/duo_button.dart';
 import 'lot2_mascot_reading_widget.dart';
+import 'palier2_mascot_garden_widget.dart';
 import '../../../../domain/models/phrase.dart';
 import '../../../../domain/models/user_phrase.dart';
 
@@ -168,6 +169,7 @@ class DuoWindingPath extends StatelessWidget {
             final completedCount = _getCompletedCountForBatch(lotIndex);
             final hOffset = _getHorizontalOffset(lotIndex);
             final showReadingMascot = (lotIndex + 1 == 2) && !examPassed;
+            final showGardenMascot = (lotIndex + 1 == 5) && !examPassed;
 
             return Column(
               children: [
@@ -180,6 +182,7 @@ class DuoWindingPath extends StatelessWidget {
                   horizontalOffset: hOffset,
                   palierColors: palierColors,
                   showReadingMascot: showReadingMascot,
+                  showGardenMascot: showGardenMascot,
                 ),
                 // Petit connecteur vertical doux entre les plots
                 _buildPathConnector(
@@ -315,6 +318,7 @@ class DuoWindingPath extends StatelessWidget {
     required double horizontalOffset,
     required List<Color> palierColors,
     bool showReadingMascot = false,
+    bool showGardenMascot = false,
   }) {
     final lotNum = lotIndex + 1;
     final isMastered = completedCount >= 10;
@@ -322,7 +326,9 @@ class DuoWindingPath extends StatelessWidget {
     // Calcul de l'alignement pour le décalage horizontal sinusoïdal
     // horizontalOffset est entre -0.55 et +0.55
     final alignment = Alignment(horizontalOffset, 0);
-    final rowHeight = (isCurrent || showReadingMascot) ? 148.0 : 106.0;
+    final rowHeight = showReadingMascot
+        ? 184.0
+        : (showGardenMascot ? 178.0 : (isCurrent ? 148.0 : 106.0));
     final nodeWidth = isCurrent ? 96.0 : 72.0;
 
     return SizedBox(
@@ -332,6 +338,13 @@ class DuoWindingPath extends StatelessWidget {
         builder: (context, constraints) {
           final w = constraints.maxWidth;
           final nodeCenterX = w / 2 + horizontalOffset * (w - nodeWidth) / 2;
+          final double mascotTop = (showReadingMascot || showGardenMascot) ? 6.0 : 4.0;
+          final double leftClearance = (nodeCenterX - nodeWidth / 2 - 14.0).clamp(140.0, 260.0);
+          final double rightClearance = (w - (nodeCenterX + nodeWidth / 2 + 14.0)).clamp(140.0, 280.0);
+          final double readingWidth = leftClearance >= 224.0 ? 224.0 : leftClearance;
+          final double readingHeight = readingWidth * (142.0 / 224.0);
+          final double gardenWidth = rightClearance >= 244.0 ? 244.0 : rightClearance;
+          final double gardenHeight = gardenWidth * (166.0 / 244.0);
 
           return Stack(
             clipBehavior: Clip.none,
@@ -367,7 +380,7 @@ class DuoWindingPath extends StatelessWidget {
                 ),
               ),
 
-              // Mascotte Lectrice devant le Lot 2 uniquement tant que l'examen du Palier 1 (Lots 1-3) n'est pas validé
+              // Mascotte Lectrice agrandie (Palier 1) devant le Lot 2 tant que l'examen du Palier 1 n'est pas validé
               if (showReadingMascot)
                 Positioned(
                   left: horizontalOffset <= 0
@@ -376,12 +389,23 @@ class DuoWindingPath extends StatelessWidget {
                   right: horizontalOffset > 0
                       ? (w - nodeCenterX + nodeWidth / 2 + 12)
                       : null,
-                  top: 4,
-                  child: const Lot2MascotReadingWidget(
-                    width: 170,
-                    height: 108,
+                  top: mascotTop,
+                  child: Lot2MascotReadingWidget(
+                    width: readingWidth,
+                    height: readingHeight,
                     showSpeechBubble: true,
                     speechText: 'Lot 2 · Lecture 📖',
+                  ),
+                ),
+
+              // Mascotte Jardinière agrandie (Palier 2) à droite du Lot 5 tant que l'examen du Palier 2 n'est pas validé
+              if (showGardenMascot)
+                Positioned(
+                  left: nodeCenterX + nodeWidth / 2 + 12,
+                  top: mascotTop,
+                  child: Palier2MascotGardenWidget(
+                    width: gardenWidth,
+                    height: gardenHeight,
                   ),
                 ),
             ],
