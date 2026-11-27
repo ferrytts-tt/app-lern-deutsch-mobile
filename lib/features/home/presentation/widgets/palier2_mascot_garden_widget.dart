@@ -10,8 +10,8 @@ class Palier2MascotGardenWidget extends StatelessWidget {
 
   const Palier2MascotGardenWidget({
     super.key,
-    this.width = 244,
-    this.height = 166,
+    this.width = 250,
+    this.height = 156,
   });
 
   @override

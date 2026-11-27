@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:app_lern_deutsch_mobile/core/services/tts_service.dart';
+import 'package:app_lern_deutsch_mobile/core/theme/app_colors.dart';
+import 'package:app_lern_deutsch_mobile/core/widgets/duo_streak_widget.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/mascot_widget.dart';
+import 'package:app_lern_deutsch_mobile/data/database/app_database.dart';
 import 'package:app_lern_deutsch_mobile/domain/models/phrase.dart';
+import 'package:app_lern_deutsch_mobile/features/home/presentation/home_screen.dart';
 import 'package:app_lern_deutsch_mobile/features/home/presentation/widgets/duo_winding_path.dart';
 import 'package:app_lern_deutsch_mobile/features/home/presentation/widgets/lot2_mascot_reading_widget.dart';
 import 'package:app_lern_deutsch_mobile/features/home/presentation/widgets/palier2_mascot_garden_widget.dart';
@@ -140,7 +147,9 @@ void main() {
       // Palier 2 actif -> la mascotte jardinière du Palier 2 est visible à droite du Lot 5
       final gardenFinder = find.byType(Palier2MascotGardenWidget);
       expect(gardenFinder, findsOneWidget);
-      expect(tester.widget<Palier2MascotGardenWidget>(gardenFinder).width, greaterThanOrEqualTo(230.0));
+      final gardenWidget = tester.widget<Palier2MascotGardenWidget>(gardenFinder);
+      expect(gardenWidget.width, 250.0);
+      expect(gardenWidget.height, 156.0);
       final lot5Rect = tester.getRect(find.text('Lot 5'));
       final gardenRect = tester.getRect(gardenFinder);
       expect(gardenRect.left, greaterThan(lot5Rect.right));
@@ -184,6 +193,63 @@ void main() {
       expect(find.text('Lot 5'), findsOneWidget);
       expect(find.byType(Lot2MascotReadingWidget), findsNothing);
       expect(find.byType(Palier2MascotGardenWidget), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'HomeScreen applique le fond Lavender-Blue (#8893EB)',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      MascotWidget.enableAnimations = false;
+      DuoStreakWidget.enableAnimations = false;
+      TtsService.instance.onSpeakForTesting = (text, {bool slow = false, double? rate}) {};
+
+      AppDatabase.useInMemoryStore = true;
+      final appDb = AppDatabase.forTesting();
+      AppDatabase.setInstanceForTesting(appDb);
+      for (int i = 0; i < 15; i++) {
+        await appDb.savePhrase(
+          Phrase(
+            id: 'hp$i',
+            theme: 'smalltalk',
+            topic: 'salutations',
+            deStandard: 'Hallo $i',
+            deParle: 'Hallo $i',
+            de: 'Hallo $i',
+            fr: 'Salut $i',
+          ),
+        );
+      }
+
+      addTearDown(() {
+        MascotWidget.enableAnimations = true;
+        DuoStreakWidget.enableAnimations = true;
+        AppDatabase.useInMemoryStore = false;
+        AppDatabase.setInstanceForTesting(null);
+      });
+
+      tester.view.physicalSize = const Size(1080, 1920);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
+      await tester.pumpWidget(
+        const ProviderScope(
+          child: MaterialApp(
+            home: HomeScreen(),
+          ),
+        ),
+      );
+
+      // État de chargement initial en Lavender-Blue
+      final loadingScaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+      expect(loadingScaffold.backgroundColor, AppColors.lavenderBlue);
+
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+
+      final loadedScaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+      expect(loadedScaffold.backgroundColor, AppColors.lavenderBlue);
+      expect(find.text('Hoppla !'), findsOneWidget);
     },
   );
 }

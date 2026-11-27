@@ -751,9 +751,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (_isLoading) {
       return Scaffold(
-        backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        backgroundColor: AppColors.lavenderBlue,
         body: const Center(
-          child: CircularProgressIndicator(color: AppColors.primary),
+          child: CircularProgressIndicator(color: Colors.white),
         ),
       );
     }
@@ -767,7 +767,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Scaffold(
-        backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        backgroundColor: AppColors.lavenderBlue,
         body: SafeArea(
           child: Stack(
             children: [
@@ -999,10 +999,8 @@ class _HomeScreenState extends State<HomeScreen> {
             Row(
               children: [
                 ShaderMask(
-                  shaderCallback: (bounds) => LinearGradient(
-                    colors: isDark
-                        ? const [Color(0xFFFDE047), Color(0xFFF59E0B)]
-                        : const [Color(0xFFF59E0B), Color(0xFFD97706), Color(0xFFB45309)],
+                  shaderCallback: (bounds) => const LinearGradient(
+                    colors: [Color(0xFFFFF9C4), AppColors.creatureYellow, Color(0xFFFFCA28)],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                   ).createShader(bounds),
@@ -1026,6 +1024,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       end: Alignment.bottomRight,
                     ),
                     borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.5),
+                      width: 1.0,
+                    ),
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.tealBackground.withValues(alpha: 0.35),
@@ -1051,8 +1053,8 @@ class _HomeScreenState extends State<HomeScreen> {
               _formatTodayDate(),
               style: TextStyle(
                 fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                fontWeight: FontWeight.w700,
+                color: Colors.white.withValues(alpha: 0.92),
               ),
             ),
           ],

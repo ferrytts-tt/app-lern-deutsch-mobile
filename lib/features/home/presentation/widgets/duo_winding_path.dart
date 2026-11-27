@@ -239,6 +239,10 @@ class DuoWindingPath extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: bgGradient,
         borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: isUnlocked ? 0.55 : 0.7),
+          width: 1.5,
+        ),
         boxShadow: isUnlocked
             ? [
                 BoxShadow(
@@ -343,8 +347,8 @@ class DuoWindingPath extends StatelessWidget {
           final double rightClearance = (w - (nodeCenterX + nodeWidth / 2 + 14.0)).clamp(140.0, 280.0);
           final double readingWidth = leftClearance >= 224.0 ? 224.0 : leftClearance;
           final double readingHeight = readingWidth * (142.0 / 224.0);
-          final double gardenWidth = rightClearance >= 244.0 ? 244.0 : rightClearance;
-          final double gardenHeight = gardenWidth * (166.0 / 244.0);
+          final double gardenWidth = rightClearance >= 250.0 ? 250.0 : rightClearance;
+          final double gardenHeight = gardenWidth * (156.0 / 250.0);
 
           return Stack(
             clipBehavior: Clip.none,
@@ -463,8 +467,10 @@ class DuoWindingPath extends StatelessWidget {
                 child: CircularProgressIndicator(
                   value: (completedCount / 10).clamp(0.05, 1.0),
                   strokeWidth: 4.5,
-                  backgroundColor: palierColors[0].withValues(alpha: 0.2),
-                  valueColor: AlwaysStoppedAnimation<Color>(palierColors[0]),
+                  backgroundColor: (palierColors[0] == AppColors.lavenderBlue ? Colors.white : palierColors[0]).withValues(alpha: 0.25),
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    palierColors[0] == AppColors.lavenderBlue ? Colors.white : palierColors[0],
+                  ),
                 ),
               ),
 
@@ -492,7 +498,7 @@ class DuoWindingPath extends StatelessWidget {
                     end: Alignment.bottomRight,
                   ),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: isUnlocked ? 0.35 : 0.1),
+                    color: Colors.white.withValues(alpha: isUnlocked ? 0.5 : 0.35),
                     width: 1.5,
                   ),
                   boxShadow: isUnlocked
@@ -603,7 +609,7 @@ class DuoWindingPath extends StatelessWidget {
           toFraction: (toOffset + 1.0) / 2.0,
           color: isUnlocked
               ? (isDark ? AppColors.tealBackground : AppColors.paleAqua)
-              : (isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1)),
+              : (isDark ? const Color(0xFF334155) : Colors.white.withValues(alpha: 0.55)),
         ),
       ),
     );
