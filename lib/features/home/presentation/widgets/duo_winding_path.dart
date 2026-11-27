@@ -169,7 +169,11 @@ class DuoWindingPath extends StatelessWidget {
             final completedCount = _getCompletedCountForBatch(lotIndex);
             final hOffset = _getHorizontalOffset(lotIndex);
             final showReadingMascot = (lotIndex + 1 == 2) && !examPassed;
-            final showGardenMascot = (lotIndex + 1 == 5) && !examPassed;
+            final showGardenMascot =
+                (lotIndex + 1 == 5) &&
+                isPalierUnlocked &&
+                !examPassed &&
+                maxUnlockedBatch >= 3;
 
             return Column(
               children: [

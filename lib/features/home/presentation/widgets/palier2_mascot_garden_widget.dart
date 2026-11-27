@@ -3,7 +3,8 @@ import '../../../../core/widgets/transparent_sprite_video.dart';
 
 /// Mascotte jardinière du Palier 2 (Lots 4, 5 et 6) placée à droite du Lot 5 :
 /// - Vidéo transparente sans arrière-plan (plante fanée arrosée par Hoppla puis floraison).
-/// - Lecture continue en boucle douce sur le sentier du Palier 2 tant que le Palier 2 n'est pas validé.
+/// - Lecture unique (sans boucle) dès le déblocage du Palier 2 après l'Examen P1,
+///   puis reste posée calmement tant que le Palier 2 n'est pas validé.
 class Palier2MascotGardenWidget extends StatelessWidget {
   final double width;
   final double height;
@@ -25,7 +26,8 @@ class Palier2MascotGardenWidget extends StatelessWidget {
       duration: const Duration(milliseconds: 8000),
       width: width,
       height: height,
-      repeat: true,
+      repeat: false,
+      showFallbackWhileLoading: false,
     );
   }
 }

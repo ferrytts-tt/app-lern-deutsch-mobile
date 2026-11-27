@@ -6,6 +6,7 @@ import 'package:app_lern_deutsch_mobile/core/services/tts_service.dart';
 import 'package:app_lern_deutsch_mobile/core/theme/app_colors.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/duo_streak_widget.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/mascot_widget.dart';
+import 'package:app_lern_deutsch_mobile/core/widgets/transparent_sprite_video.dart';
 import 'package:app_lern_deutsch_mobile/data/database/app_database.dart';
 import 'package:app_lern_deutsch_mobile/domain/models/phrase.dart';
 import 'package:app_lern_deutsch_mobile/features/home/presentation/home_screen.dart';
@@ -144,15 +145,64 @@ void main() {
       expect(find.byType(Lot2MascotReadingWidget), findsNothing);
       expect(find.text('Lot 2 · Lecture 📖'), findsNothing);
 
-      // Palier 2 actif -> la mascotte jardinière du Palier 2 est visible à droite du Lot 5
+      // Palier 2 actif -> la mascotte jardinière du Palier 2 est visible à droite du Lot 5, sans boucle
       final gardenFinder = find.byType(Palier2MascotGardenWidget);
       expect(gardenFinder, findsOneWidget);
       final gardenWidget = tester.widget<Palier2MascotGardenWidget>(gardenFinder);
       expect(gardenWidget.width, 250.0);
       expect(gardenWidget.height, 156.0);
+      final gardenSprite = tester.widget<TransparentSpriteVideo>(
+        find.descendant(
+          of: gardenFinder,
+          matching: find.byType(TransparentSpriteVideo),
+        ),
+      );
+      expect(gardenSprite.repeat, isFalse);
+      expect(gardenSprite.showFallbackWhileLoading, isFalse);
       final lot5Rect = tester.getRect(find.text('Lot 5'));
       final gardenRect = tester.getRect(gardenFinder);
       expect(gardenRect.left, greaterThan(lot5Rect.right));
+    },
+  );
+
+  testWidgets(
+    'DuoWindingPath masque la mascotte du Palier 2 avant la fin des Lots 1-3 et de l\'Examen P1',
+    (tester) async {
+      MascotWidget.enableAnimations = false;
+      tester.view.physicalSize = const Size(440, 1600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: DuoWindingPath(
+                totalBatches: 6,
+                currentBatchIndex: 2,
+                maxUnlockedBatch: 2,
+                allPhrases: buildPhrases(60),
+                userProgress: const {},
+                isPalierExamPassed: (_) => false,
+                isPalierReadyForExam: (_) => false,
+                onSelectLot: (_) {},
+                onStartLot: (_) {},
+                onOpenExam: (_) {},
+                onClaimChest: () {},
+                isChestClaimedToday: false,
+                isDark: false,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      expect(find.text('Lot 3'), findsOneWidget);
+      expect(find.text('Lot 5'), findsOneWidget);
+      expect(find.byType(Lot2MascotReadingWidget), findsOneWidget);
+      expect(find.byType(Palier2MascotGardenWidget), findsNothing);
     },
   );
 
