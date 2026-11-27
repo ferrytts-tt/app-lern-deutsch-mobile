@@ -12,6 +12,7 @@ import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/duo_button.dart';
 import '../../../core/widgets/duo_confetti.dart';
 import '../../../core/widgets/mascot_widget.dart';
+import '../../../core/widgets/transparent_sprite_video.dart';
 import '../../../data/database/app_database.dart';
 import '../../../domain/engine/german_master_scenarios.dart';
 import '../../../domain/models/phrase.dart';
@@ -77,7 +78,6 @@ class _MasterXpScreenState extends State<MasterXpScreen> {
   final TextEditingController _keyboardController = TextEditingController();
   final FocusNode _keyboardFocusNode = FocusNode();
 
-  MascotMood _mascotMood = MascotMood.idle;
   String? _feedbackMessage;
   bool _isCompleted = false;
 
@@ -208,7 +208,6 @@ class _MasterXpScreenState extends State<MasterXpScreen> {
     _selectedChoice = null;
     _feedbackMessage = null;
     _keyboardController.clear();
-    _mascotMood = MascotMood.idle;
   }
 
   void _insertSpecialChar(String char) {
@@ -271,13 +270,9 @@ class _MasterXpScreenState extends State<MasterXpScreen> {
         _score++;
         _xpEarned += 10;
         _recordXp(10);
-        _mascotMood = question.type == ExerciseTypeInMaster.respondToSituation
-            ? MascotMood.celebrating
-            : MascotMood.happy;
         _feedbackMessage = 'Richtig! Sehr gut gemacht.';
         PronunciationService.instance.playSuccessSound();
       } else {
-        _mascotMood = MascotMood.confused; // Écureuil maladroit
         _feedbackMessage = 'Falsch! Pas tout à fait.';
         PronunciationService.instance.playFailureSound();
       }
@@ -312,13 +307,11 @@ class _MasterXpScreenState extends State<MasterXpScreen> {
         _score++;
         _xpEarned += 10;
         _recordXp(10);
-        _mascotMood = MascotMood.happy;
         _feedbackMessage = result1.hasMinorTypo
             ? 'Bien joué ! (Légère faute de frappe tolérée)'
             : 'Parfait ! Phrase écrite exactement.';
         PronunciationService.instance.playSuccessSound();
       } else {
-        _mascotMood = MascotMood.confused; // Écureuil maladroit
         _feedbackMessage = 'Falsch! Regarde la correction ci-dessous :';
         PronunciationService.instance.playFailureSound();
       }
@@ -336,7 +329,6 @@ class _MasterXpScreenState extends State<MasterXpScreen> {
     } else {
       setState(() {
         _isCompleted = true;
-        _mascotMood = MascotMood.celebrating;
       });
       PronunciationService.instance.playSuccessSound();
       _saveFinalMasterXp();
@@ -389,15 +381,10 @@ class _MasterXpScreenState extends State<MasterXpScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Mascotte avec humeur réactive en haut
-                    Center(
-                      child: MascotWidget(
-                        mood: _mascotMood,
-                        size: 88,
-                      ),
-                    ),
+                    // Mascotte détective animée sans arrière-plan avec dimension adaptée
+                    const MasterXpDetectiveMascot(),
 
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 8),
 
                     // Carte d'exercice selon le type
                     if (question.type == ExerciseTypeInMaster.translateArabicToGerman)
@@ -1178,6 +1165,34 @@ class _MasterXpScreenState extends State<MasterXpScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Mascotte détective animée sans fond de l'en-tête Défi Mixte (Master XP).
+class MasterXpDetectiveMascot extends StatelessWidget {
+  const MasterXpDetectiveMascot({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = constraints.maxWidth >= 420;
+        return Center(
+          child: TransparentSpriteVideo(
+            sheetAsset: 'assets/animations/mascot_master_xp_sheet.webp',
+            fallbackAsset: 'assets/animations/mascot_master_xp_final.png',
+            cols: 12,
+            rows: 8,
+            frameCount: 96,
+            duration: const Duration(milliseconds: 7300),
+            width: isWide ? 192.0 : 162.0,
+            height: isWide ? 160.0 : 135.0,
+            repeat: false,
+            showFallbackWhileLoading: false,
+          ),
+        );
+      },
     );
   }
 }

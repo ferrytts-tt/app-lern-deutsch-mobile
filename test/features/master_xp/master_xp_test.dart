@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:app_lern_deutsch_mobile/core/services/tts_service.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/mascot_widget.dart';
+import 'package:app_lern_deutsch_mobile/core/widgets/transparent_sprite_video.dart';
 import 'package:app_lern_deutsch_mobile/data/database/app_database.dart';
 import 'package:app_lern_deutsch_mobile/domain/engine/german_master_scenarios.dart';
 import 'package:app_lern_deutsch_mobile/domain/models/phrase.dart';
@@ -328,6 +329,60 @@ void main() {
       // Vérifie la validation et l'explication experte
       expect(find.textContaining('Richtig!'), findsOneWidget);
       expect(find.textContaining('Na, wie läuft\'s?'), findsWidgets);
+    });
+
+    testWidgets('Affiche la mascotte détective transparente agrandie sans fond (format large & mobile)', (tester) async {
+      tester.view.physicalSize = const Size(1080, 1920);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MasterXpScreen(initialPhrases: samplePhrases),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MascotWidget), findsNothing);
+      final spriteLarge = tester.widget<TransparentSpriteVideo>(
+        find.byType(TransparentSpriteVideo),
+      );
+      expect(spriteLarge.sheetAsset, 'assets/animations/mascot_master_xp_sheet.webp');
+      expect(spriteLarge.fallbackAsset, 'assets/animations/mascot_master_xp_final.png');
+      expect(spriteLarge.cols, 12);
+      expect(spriteLarge.rows, 8);
+      expect(spriteLarge.frameCount, 96);
+      expect(spriteLarge.repeat, isFalse);
+      expect(spriteLarge.showFallbackWhileLoading, isFalse);
+      expect(spriteLarge.width, 192.0);
+      expect(spriteLarge.height, 160.0);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('MasterXpDetectiveMascot s\'adapte sur mobile compact sans débordement', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 320,
+                child: MasterXpDetectiveMascot(),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final spriteCompact = tester.widget<TransparentSpriteVideo>(
+        find.byType(TransparentSpriteVideo),
+      );
+      expect(spriteCompact.width, 162.0);
+      expect(spriteCompact.height, 135.0);
+      expect(tester.takeException(), isNull);
     });
   });
 }
