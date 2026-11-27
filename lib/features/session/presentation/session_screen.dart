@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/services/progression_update_notifier.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/ambient_particles.dart';
+import '../../../core/widgets/mascot_widget.dart';
+import '../../../core/widgets/transparent_sprite_video.dart';
 import '../../../domain/engine/session_builder.dart';
 import '../../../domain/engine/srs_engine.dart';
 import 'session_controller.dart';
@@ -50,6 +53,17 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
             targetPhraseIds: widget.targetPhraseIds,
           );
     });
+    if (MascotWidget.enableAnimations) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && MascotWidget.enableAnimations) {
+          unawaited(
+            TransparentSpriteVideo.warmUp(
+              'assets/animations/mascot_celebrate_sheet.webp',
+            ),
+          );
+        }
+      });
+    }
   }
 
   @override

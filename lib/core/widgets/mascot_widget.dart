@@ -126,7 +126,6 @@ class MascotWidgetState extends State<MascotWidget> with TickerProviderStateMixi
     if (widget.animate && MascotWidget.enableAnimations) {
       _motionController.repeat();
       _gleamController.repeat();
-      _blinkController.repeat();
     }
   }
 
@@ -170,11 +169,9 @@ class MascotWidgetState extends State<MascotWidget> with TickerProviderStateMixi
       if (widget.animate && MascotWidget.enableAnimations) {
         if (!_motionController.isAnimating) _motionController.repeat();
         if (!_gleamController.isAnimating) _gleamController.repeat();
-        if (!_blinkController.isAnimating) _blinkController.repeat();
       } else {
         _motionController.stop();
         _gleamController.stop();
-        _blinkController.stop();
       }
     }
   }
@@ -281,16 +278,16 @@ class MascotWidgetState extends State<MascotWidget> with TickerProviderStateMixi
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: triggerTap,
-        behavior: HitTestBehavior.opaque,
-        child: AnimatedBuilder(
-          animation: Listenable.merge([
-            _motionController,
-            _gleamController,
-            _tapController,
-            _blinkController,
-          ]),
+      child: RepaintBoundary(
+        child: GestureDetector(
+          onTap: triggerTap,
+          behavior: HitTestBehavior.opaque,
+          child: AnimatedBuilder(
+            animation: Listenable.merge([
+              _motionController,
+              _gleamController,
+              _tapController,
+            ]),
           builder: (context, child) {
             final t = shouldAnimate ? _motionController.value : 0.0;
             final gleamT = shouldAnimate ? _gleamController.value : 0.0;
@@ -402,8 +399,7 @@ class MascotWidgetState extends State<MascotWidget> with TickerProviderStateMixi
                   if (widget.showAura)
                     Positioned.fill(
                       child: Center(
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 250),
+                        child: Container(
                           width: widget.size * (isTapped ? 1.15 : 0.95),
                           height: widget.size * (isTapped ? 1.15 : 0.95),
                           decoration: BoxDecoration(
@@ -481,7 +477,7 @@ class MascotWidgetState extends State<MascotWidget> with TickerProviderStateMixi
                               width: widget.size * 0.90,
                               height: widget.size * 0.90,
                               fit: BoxFit.contain,
-                              filterQuality: FilterQuality.high,
+                              filterQuality: FilterQuality.medium,
                               errorBuilder: (context, error, stackTrace) => _buildVectorMascot(),
                             ),
                           ),
@@ -555,6 +551,7 @@ class MascotWidgetState extends State<MascotWidget> with TickerProviderStateMixi
             );
           },
         ),
+      ),
       ),
     );
   }

@@ -190,9 +190,9 @@ class _SplashScreenState extends State<SplashScreen>
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
-                            // Animation GIF native fluide 60fps
+                            // Animation WebP fluide (~3x plus légère que GIF)
                             Image.asset(
-                              'assets/animations/mascot_welcome.gif',
+                              'assets/animations/mascot_welcome.webp',
                               fit: BoxFit.contain,
                               width: double.infinity,
                               height: double.infinity,
