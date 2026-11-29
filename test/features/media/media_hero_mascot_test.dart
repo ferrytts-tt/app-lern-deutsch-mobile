@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:app_lern_deutsch_mobile/core/theme/app_colors.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/mascot_widget.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/transparent_sprite_video.dart';
 import 'package:app_lern_deutsch_mobile/data/database/app_database.dart';
@@ -60,6 +61,11 @@ void main() {
 
       expect(find.text('Immersion Audio & Musique'), findsOneWidget);
       expect(find.byType(MascotWidget), findsNothing);
+
+      final heroCardFinder = find.byKey(const ValueKey('media_hero_intro_card'));
+      expect(heroCardFinder, findsOneWidget);
+      final heroDecoration = tester.widget<Container>(heroCardFinder).decoration as BoxDecoration;
+      expect(heroDecoration.color, AppColors.lavenderBlue);
 
       final sprite = tester.widget<TransparentSpriteVideo>(
         find.byType(TransparentSpriteVideo),

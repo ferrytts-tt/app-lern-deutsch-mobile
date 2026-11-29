@@ -318,26 +318,21 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
     );
   }
 
-  /// Carte Héro d'en-tête avec métriques et résumé visuel
+  /// Carte Héro d'en-tête avec métriques et résumé visuel sur fond Lavender-Blue (#8893EB)
   Widget _buildHeroIntroCard(bool isDark, int unlockedLots, int readyAudio) {
     return Container(
+      key: const ValueKey('media_hero_intro_card'),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: isDark
-              ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
-              : [const Color(0xFFEEF2FF), const Color(0xFFE0E7FF)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: AppColors.lavenderBlue,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: const Color(0xFF6366F1).withValues(alpha: 0.35),
+          color: AppColors.lavenderBlueDark.withValues(alpha: 0.45),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF6366F1).withValues(alpha: isDark ? 0.2 : 0.08),
+            color: AppColors.lavenderBlueDark.withValues(alpha: 0.25),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -351,7 +346,7 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: isDark ? Colors.black.withValues(alpha: 0.25) : Colors.white.withValues(alpha: 0.7),
+              color: Colors.white.withValues(alpha: 0.96),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Row(
@@ -1488,7 +1483,14 @@ class MediaHeroIntroHeader extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w900,
-                            color: isDark ? Colors.white : const Color(0xFF312E81),
+                            color: Colors.white,
+                            shadows: [
+                              Shadow(
+                                color: AppColors.lavenderBlueDark.withValues(alpha: 0.4),
+                                blurRadius: 4,
+                                offset: const Offset(0, 1),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -1498,6 +1500,10 @@ class MediaHeroIntroHeader extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: const Color(0xFF10B981),
                           borderRadius: BorderRadius.circular(6),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.65),
+                            width: 1.0,
+                          ),
                         ),
                         child: const Text(
                           'ACTIF',
@@ -1511,7 +1517,8 @@ class MediaHeroIntroHeader extends StatelessWidget {
                     'Écoute Conrad & Katja en situation réelle et mémorise les phrases grâce aux chansons de chaque lot.',
                     style: TextStyle(
                       fontSize: 12.5,
-                      color: isDark ? Colors.white70 : const Color(0xFF4338CA),
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white.withValues(alpha: 0.94),
                       height: 1.35,
                     ),
                   ),
