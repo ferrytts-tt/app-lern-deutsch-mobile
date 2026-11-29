@@ -105,4 +105,70 @@ void main() {
 
     expect(validated, isTrue);
   });
+
+  testWidgets('NewPhraseCard QCM n\'affiche ni mascotte en bas ni phrase Bravo/Falsch', (tester) async {
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: NewPhraseCard(
+              phrase: samplePhrase,
+              learningStep: 4,
+              testSubStep: 2,
+              isTtsPlaying: false,
+              onPlayNormal: () {},
+              onPlaySlow: () {},
+              onNextStep: () {},
+              onValidate: (_) {},
+              choices: const ['Mauvaise option 1', 'J\'ai presque fini.', 'Mauvaise option 2'],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pump(const Duration(milliseconds: 200));
+
+    // Mauvaise réponse
+    await tester.tap(find.text('Mauvaise option 1'));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byType(MascotWidget), findsNothing);
+    expect(find.textContaining('Falsch ! L\'écureuil est un peu maladroit'), findsNothing);
+    expect(find.text('Bravo ! Bonne réponse !'), findsNothing);
+
+    // Bonne réponse (nouvelle instance)
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: NewPhraseCard(
+              key: const ValueKey('qcm_ok'),
+              phrase: samplePhrase,
+              learningStep: 4,
+              testSubStep: 2,
+              isTtsPlaying: false,
+              onPlayNormal: () {},
+              onPlaySlow: () {},
+              onNextStep: () {},
+              onValidate: (_) {},
+              choices: const ['Mauvaise option 1', 'J\'ai presque fini.', 'Mauvaise option 2'],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.tap(find.text('J\'ai presque fini.'));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byType(MascotWidget), findsNothing);
+    expect(find.text('Bravo ! Bonne réponse !'), findsNothing);
+    expect(find.textContaining('Falsch ! L\'écureuil est un peu maladroit'), findsNothing);
+  });
 }

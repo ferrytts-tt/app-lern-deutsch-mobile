@@ -1962,31 +1962,6 @@ class _NewPhraseCardState extends State<NewPhraseCard> {
             ),
           );
         }),
-
-        // Mascotte feedback pour le QCM
-        if (_isCorrectChoice != null) ...[
-          const SizedBox(height: 14),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              MascotWidget(
-                mood: _isCorrectChoice! ? MascotMood.happy : MascotMood.confused,
-                size: 60,
-              ),
-              const SizedBox(width: 10),
-              Text(
-                _isCorrectChoice!
-                    ? 'Bravo ! Bonne réponse !'
-                    : 'Falsch ! L\'écureuil est un peu maladroit...',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: _isCorrectChoice! ? AppColors.primary : AppColors.gentleError,
-                ),
-              ),
-            ],
-          ),
-        ],
       ],
     );
   }
