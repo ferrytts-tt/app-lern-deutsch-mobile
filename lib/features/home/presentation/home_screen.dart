@@ -17,7 +17,7 @@ import '../../../core/widgets/duo_confetti.dart';
 import '../../../core/widgets/floating_widget.dart';
 import '../../../core/widgets/german_text_annotator.dart';
 import '../../../core/widgets/arabic_text_view.dart';
-import '../../../core/widgets/mascot_widget.dart';
+import '../../../core/widgets/transparent_sprite_video.dart';
 import '../../../data/database/app_database.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../../domain/models/phrase.dart';
@@ -655,88 +655,162 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: SizedBox.expand(),
               ),
             ),
-            AlertDialog(
-              backgroundColor: Theme.of(dialogContext).brightness == Brightness.dark
-                  ? AppColors.surfaceDark
-                  : Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const SizedBox(height: 10),
-                  const MascotWidget(
-                    mood: MascotMood.celebrating,
-                    size: 90,
-                  ),
-                  const SizedBox(height: 16),
-                  const Text(
-                    '🎁 Coffre du jour ouvert !',
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Bravo ! Tu as complété toutes tes quêtes quotidiennes avec brio.',
-                    style: TextStyle(fontSize: 13, color: Colors.grey),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE0F2FE),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: const Row(
-                          children: [
-                            Text('💎', style: TextStyle(fontSize: 18)),
-                            SizedBox(width: 6),
-                            Text(
-                              '+25 Gemmes',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w900,
-                                color: Color(0xFF0284C7),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFEF3C7),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: const Row(
-                          children: [
-                            Text('⚡', style: TextStyle(fontSize: 18)),
-                            SizedBox(width: 6),
-                            Text(
-                              '+20 XP',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w900,
-                                color: Color(0xFFD97706),
-                              ),
-                            ),
-                          ],
-                        ),
+            Dialog(
+              key: const ValueKey('daily_chest_reward_dialog'),
+              backgroundColor: Colors.transparent,
+              insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 390),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.tealBackground,
+                    borderRadius: BorderRadius.circular(28),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF155E75).withValues(alpha: 0.35),
+                        blurRadius: 24,
+                        offset: const Offset(0, 10),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 24),
-                  DuoButton(
-                    label: 'Génial !',
-                    variant: DuoButtonVariant.primary,
-                    onPressed: () => Navigator.of(dialogContext).pop(),
+                  foregroundDecoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(28),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.42),
+                      width: 1.5,
+                    ),
                   ),
-                ],
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(28),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AspectRatio(
+                            aspectRatio: 16 / 9,
+                            child: LayoutBuilder(
+                              builder: (context, constraints) => TransparentSpriteVideo(
+                                sheetAsset: 'assets/animations/mascot_chest_reward_sheet.webp',
+                                extraSheetAssets: const [
+                                  'assets/animations/mascot_chest_reward_sheet_2.webp',
+                                  'assets/animations/mascot_chest_reward_sheet_3.webp',
+                                ],
+                                fallbackAsset: 'assets/animations/mascot_chest_reward_final.png',
+                                cols: 4,
+                                rows: 8,
+                                frameCount: 96,
+                                duration: const Duration(milliseconds: 5000),
+                                width: constraints.maxWidth,
+                                height: constraints.maxHeight,
+                                repeat: true,
+                                showFallbackWhileLoading: true,
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(22, 8, 22, 22),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  '🎁 Coffre du jour ouvert !',
+                                  style: TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w900,
+                                    color: Colors.white,
+                                    shadows: [
+                                      Shadow(
+                                        color: const Color(0xFF0E7490).withValues(alpha: 0.45),
+                                        blurRadius: 4,
+                                        offset: const Offset(0, 1.5),
+                                      ),
+                                    ],
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  'Bravo ! Tu as complété toutes tes quêtes quotidiennes avec brio.',
+                                  style: TextStyle(
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white.withValues(alpha: 0.94),
+                                    height: 1.35,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: 18),
+                                Wrap(
+                                  alignment: WrapAlignment.center,
+                                  spacing: 10,
+                                  runSpacing: 10,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFE0F2FE),
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(
+                                          color: Colors.white.withValues(alpha: 0.75),
+                                          width: 1.2,
+                                        ),
+                                      ),
+                                      child: const Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text('💎', style: TextStyle(fontSize: 18)),
+                                          SizedBox(width: 6),
+                                          Text(
+                                            '+25 Gemmes',
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w900,
+                                              color: Color(0xFF0284C7),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFFEF3C7),
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(
+                                          color: Colors.white.withValues(alpha: 0.75),
+                                          width: 1.2,
+                                        ),
+                                      ),
+                                      child: const Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text('⚡', style: TextStyle(fontSize: 18)),
+                                          SizedBox(width: 6),
+                                          Text(
+                                            '+20 XP',
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w900,
+                                              color: Color(0xFFD97706),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 22),
+                                DuoButton(
+                                  label: 'Génial !',
+                                  variant: DuoButtonVariant.primary,
+                                  onPressed: () => Navigator.of(dialogContext).pop(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ],

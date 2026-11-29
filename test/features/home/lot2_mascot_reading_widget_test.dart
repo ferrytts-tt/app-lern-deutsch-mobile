@@ -300,6 +300,48 @@ void main() {
       final loadedScaffold = tester.widget<Scaffold>(find.byType(Scaffold));
       expect(loadedScaffold.backgroundColor, AppColors.lavenderBlue);
       expect(find.text('Hoppla !'), findsOneWidget);
+
+      // Ouvre le coffre du jour -> vérifie la vidéo HD et tout l'arrière-plan Teal (#49CBD0)
+      final chestFinder = find.text('🎁').first;
+      await tester.ensureVisible(chestFinder);
+      await tester.tap(chestFinder);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+
+      final dialogFinder = find.byKey(const ValueKey('daily_chest_reward_dialog'));
+      expect(dialogFinder, findsOneWidget);
+      expect(find.text('🎁 Coffre du jour ouvert !'), findsOneWidget);
+      expect(
+        find.descendant(of: dialogFinder, matching: find.byType(MascotWidget)),
+        findsNothing,
+      );
+
+      final sprite = tester.widget<TransparentSpriteVideo>(
+        find.descendant(
+          of: dialogFinder,
+          matching: find.byType(TransparentSpriteVideo),
+        ),
+      );
+      expect(sprite.sheetAsset, 'assets/animations/mascot_chest_reward_sheet.webp');
+      expect(sprite.extraSheetAssets, const [
+        'assets/animations/mascot_chest_reward_sheet_2.webp',
+        'assets/animations/mascot_chest_reward_sheet_3.webp',
+      ]);
+      expect(sprite.fallbackAsset, 'assets/animations/mascot_chest_reward_final.png');
+      expect(sprite.cols, 4);
+      expect(sprite.rows, 8);
+      expect(sprite.frameCount, 96);
+
+      final tealContainer = find.descendant(
+        of: dialogFinder,
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Container &&
+              w.decoration is BoxDecoration &&
+              (w.decoration! as BoxDecoration).color == AppColors.tealBackground,
+        ),
+      );
+      expect(tealContainer, findsOneWidget);
     },
   );
 }
