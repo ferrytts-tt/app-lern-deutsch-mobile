@@ -82,7 +82,7 @@ void main() {
       final lot2MascotFinder = find.byType(Lot2MascotReadingWidget);
       expect(lot2MascotFinder, findsOneWidget);
       expect(tester.widget<Lot2MascotReadingWidget>(lot2MascotFinder).width, greaterThanOrEqualTo(220.0));
-      expect(find.text('Lot 2 · Lecture 📖'), findsOneWidget);
+      expect(find.text('Lot 2 · Lecture 📖'), findsNothing);
       expect(find.text('Komm, mach hin!'), findsNothing);
 
       final containerWithAquaBg = find.descendant(

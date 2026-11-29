@@ -25,7 +25,7 @@ class Lot2MascotReadingWidget extends StatefulWidget {
     super.key,
     this.width = 224,
     this.height = 142,
-    this.showSpeechBubble = true,
+    this.showSpeechBubble = false,
     this.speechText = 'Lot 2 · Lecture 📖',
   });
 

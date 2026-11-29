@@ -401,8 +401,7 @@ class DuoWindingPath extends StatelessWidget {
                   child: Lot2MascotReadingWidget(
                     width: readingWidth,
                     height: readingHeight,
-                    showSpeechBubble: true,
-                    speechText: 'Lot 2 · Lecture 📖',
+                    showSpeechBubble: false,
                   ),
                 ),
 
