@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:app_lern_deutsch_mobile/core/theme/app_colors.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/mascot_widget.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/transparent_sprite_video.dart';
 import 'package:app_lern_deutsch_mobile/data/database/app_database.dart';
@@ -65,7 +64,7 @@ void main() {
       final heroCardFinder = find.byKey(const ValueKey('media_hero_intro_card'));
       expect(heroCardFinder, findsOneWidget);
       final heroDecoration = tester.widget<Container>(heroCardFinder).decoration as BoxDecoration;
-      expect(heroDecoration.color, AppColors.lavenderBlue);
+      expect(heroDecoration.color, const Color(0xFF74B6C4));
 
       final sprite = tester.widget<TransparentSpriteVideo>(
         find.byType(TransparentSpriteVideo),
@@ -79,8 +78,9 @@ void main() {
       expect(sprite.cols, 4);
       expect(sprite.rows, 8);
       expect(sprite.frameCount, 96);
+      expect(sprite.duration, const Duration(milliseconds: 7000));
       expect(sprite.repeat, isTrue);
-      expect(sprite.width, 136.0);
+      expect(sprite.width, 204.0);
       expect(sprite.height, 136.0);
       expect(tester.takeException(), isNull);
     },
@@ -108,8 +108,8 @@ void main() {
       final sprite = tester.widget<TransparentSpriteVideo>(
         find.byType(TransparentSpriteVideo),
       );
-      expect(sprite.width, 110.0);
-      expect(sprite.height, 110.0);
+      expect(sprite.width, 144.0);
+      expect(sprite.height, 96.0);
       expect(find.text('Immersion Audio & Musique'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

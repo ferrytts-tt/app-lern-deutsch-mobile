@@ -318,21 +318,22 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
     );
   }
 
-  /// Carte Héro d'en-tête avec métriques et résumé visuel sur fond Lavender-Blue (#8893EB)
+  /// Carte Héro d'en-tête avec métriques et résumé visuel sur la couleur de fond de la vidéo (#74B6C4)
   Widget _buildHeroIntroCard(bool isDark, int unlockedLots, int readyAudio) {
+    const videoBackgroundColor = Color(0xFF74B6C4);
     return Container(
       key: const ValueKey('media_hero_intro_card'),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.lavenderBlue,
+        color: videoBackgroundColor,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: AppColors.lavenderBlueDark.withValues(alpha: 0.45),
+          color: const Color(0xFF4F96A8).withValues(alpha: 0.55),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.lavenderBlueDark.withValues(alpha: 0.25),
+            color: const Color(0xFF3E8395).withValues(alpha: 0.25),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -1442,7 +1443,7 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
   }
 }
 
-/// En-tête de la carte Héro avec la mascotte dansante agrandie sans arrière-plan.
+/// En-tête de la carte Héro avec la mascotte guitare HD sans arrière-plan (ratio 3:2).
 class MediaHeroIntroHeader extends StatelessWidget {
   final bool isDark;
 
@@ -1452,7 +1453,8 @@ class MediaHeroIntroHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final mascotSize = constraints.maxWidth >= 420 ? 136.0 : 110.0;
+        final double mascotHeight = constraints.maxWidth >= 420 ? 136.0 : 96.0;
+        final double mascotWidth = mascotHeight * 1.5;
         return Row(
           children: [
             TransparentSpriteVideo(
@@ -1465,9 +1467,9 @@ class MediaHeroIntroHeader extends StatelessWidget {
               cols: 4,
               rows: 8,
               frameCount: 96,
-              duration: const Duration(milliseconds: 8000),
-              width: mascotSize,
-              height: mascotSize,
+              duration: const Duration(milliseconds: 7000),
+              width: mascotWidth,
+              height: mascotHeight,
               repeat: true,
             ),
             const SizedBox(width: 14),
@@ -1477,20 +1479,13 @@ class MediaHeroIntroHeader extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Flexible(
+                      const Flexible(
                         child: Text(
                           'Immersion Audio & Musique',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                            shadows: [
-                              Shadow(
-                                color: AppColors.lavenderBlueDark.withValues(alpha: 0.4),
-                                blurRadius: 4,
-                                offset: const Offset(0, 1),
-                              ),
-                            ],
+                            color: Color(0xFF0F172A),
                           ),
                         ),
                       ),
@@ -1498,10 +1493,10 @@ class MediaHeroIntroHeader extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF10B981),
+                          color: const Color(0xFF059669),
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.65),
+                            color: Colors.white.withValues(alpha: 0.85),
                             width: 1.0,
                           ),
                         ),
@@ -1513,12 +1508,12 @@ class MediaHeroIntroHeader extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 4),
-                  Text(
+                  const Text(
                     'Écoute Conrad & Katja en situation réelle et mémorise les phrases grâce aux chansons de chaque lot.',
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white.withValues(alpha: 0.94),
+                      color: Color(0xFF1E293B),
                       height: 1.35,
                     ),
                   ),
