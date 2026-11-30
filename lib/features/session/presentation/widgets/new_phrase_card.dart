@@ -1673,7 +1673,7 @@ class _NewPhraseCardState extends State<NewPhraseCard> {
           ),
         ],
 
-        // État : VALIDÉ AVEC SUCCÈS (Écureuil heureux)
+        // État : VALIDÉ AVEC SUCCÈS
         if (_isBlankCorrect == true) ...[
           Container(
             padding: const EdgeInsets.all(16),
@@ -1683,55 +1683,38 @@ class _NewPhraseCardState extends State<NewPhraseCard> {
               border: Border.all(color: AppColors.primary, width: 1.5),
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                const Row(
                   children: [
-                    // Mascotte écureuil Heureux
-                    const MascotWidget(
-                      mood: MascotMood.happy,
-                      size: 68,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Row(
-                            children: [
-                              Icon(Icons.check_circle_rounded, color: AppColors.primary, size: 20),
-                              SizedBox(width: 6),
-                              Text(
-                                'Phrase validée ! 🎉',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.primary,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Excellente saisie au clavier ! Les deux mots sont exacts.',
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: isDark ? Colors.white70 : Colors.black87,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            widget.phrase.deParle,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ],
+                    Icon(Icons.check_circle_rounded, color: AppColors.primary, size: 20),
+                    SizedBox(width: 6),
+                    Text(
+                      'Phrase validée ! 🎉',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Excellente saisie au clavier ! Les deux mots sont exacts.',
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: isDark ? Colors.white70 : Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  widget.phrase.deParle,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
+                  ),
                 ),
                 const SizedBox(height: 14),
                 DuoButton(
@@ -1751,7 +1734,7 @@ class _NewPhraseCardState extends State<NewPhraseCard> {
           ),
         ],
 
-        // État : RÉPONSE FALSCH (Écureuil maladroit)
+        // État : RÉPONSE FALSCH (sans mascotte ni phrase de l'écureuil)
         if (_isBlankCorrect == false) ...[
           Container(
             padding: const EdgeInsets.all(16),
@@ -1761,64 +1744,48 @@ class _NewPhraseCardState extends State<NewPhraseCard> {
               border: Border.all(color: AppColors.gentleError, width: 1.5),
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                const Row(
                   children: [
-                    // Mascotte écureuil maladroit (confused)
-                    const MascotWidget(
-                      mood: MascotMood.confused,
-                      size: 68,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Row(
-                            children: [
-                              Icon(Icons.cancel_rounded, color: AppColors.gentleError, size: 20),
-                              SizedBox(width: 6),
-                              Text(
-                                'Réponse Falsch !',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.gentleError,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            _isField1Correct == true && _isField2Correct == false
-                                ? 'Mot (1) est bon, mais mot (2) est inexact ! L\'écureuil est perplexe...'
-                                : (_isField2Correct == true && _isField1Correct == false
-                                    ? 'Mot (2) est bon, mais mot (1) est inexact ! L\'écureuil est perplexe...'
-                                    : 'L\'écureuil est un peu maladroit... Corrige ta saisie et réessaie !'),
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: isDark ? Colors.white70 : Colors.black87,
-                            ),
-                          ),
-                          if (_showHint) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              _blankExpectedWord2.isNotEmpty
-                                  ? '💡 Mots attendus : (1) « $_blankExpectedWord1 »  •  (2) « $_blankExpectedWord2 »'
-                                  : '💡 Mot attendu : « $_blankExpectedWord1 »',
-                              style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.gentleError,
-                              ),
-                            ),
-                          ],
-                        ],
+                    Icon(Icons.cancel_rounded, color: AppColors.gentleError, size: 20),
+                    SizedBox(width: 6),
+                    Text(
+                      'Réponse Falsch !',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.gentleError,
                       ),
                     ),
                   ],
                 ),
+                if ((_isField1Correct == true && _isField2Correct == false) ||
+                    (_isField2Correct == true && _isField1Correct == false)) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    _isField1Correct == true && _isField2Correct == false
+                        ? 'Mot (1) est bon, mais mot (2) est inexact.'
+                        : 'Mot (2) est bon, mais mot (1) est inexact.',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: isDark ? Colors.white70 : Colors.black87,
+                    ),
+                  ),
+                ],
+                if (_showHint) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    _blankExpectedWord2.isNotEmpty
+                        ? '💡 Mots attendus : (1) « $_blankExpectedWord1 »  •  (2) « $_blankExpectedWord2 »'
+                        : '💡 Mot attendu : « $_blankExpectedWord1 »',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.gentleError,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 Row(
                   children: [

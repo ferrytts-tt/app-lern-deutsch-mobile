@@ -74,13 +74,11 @@ void main() {
     await tester.tap(find.text('VÉRIFIER MA RÉPONSE'));
     await tester.pump(const Duration(milliseconds: 300));
 
-    // L'écureuil sort maladroit (MascotMood.confused) et le message Falsch s'affiche
+    // Le message Falsch s'affiche sans la mascotte ni la phrase de l'écureuil
     expect(find.text('Réponse Falsch !'), findsOneWidget);
-    expect(find.textContaining('maladroit'), findsOneWidget);
-    final confusedMascotFinder = find.byWidgetPredicate(
-      (widget) => widget is MascotWidget && widget.mood == MascotMood.confused,
-    );
-    expect(confusedMascotFinder, findsOneWidget);
+    expect(find.textContaining('maladroit'), findsNothing);
+    expect(find.textContaining('écureuil'), findsNothing);
+    expect(find.byType(MascotWidget), findsNothing);
 
     // 4. Saisie des deux bonnes réponses (« gleich » et « durch »)
     await tester.tap(find.text('Réessayer au clavier'));
@@ -91,12 +89,9 @@ void main() {
     await tester.tap(find.text('VÉRIFIER MA RÉPONSE'));
     await tester.pump(const Duration(milliseconds: 300));
 
-    // L'écureuil sort heureux (MascotMood.happy) et la validation s'affiche
+    // La validation s'affiche sans la petite mascotte
     expect(find.text('Phrase validée ! 🎉'), findsOneWidget);
-    final happyMascotFinder = find.byWidgetPredicate(
-      (widget) => widget is MascotWidget && widget.mood == MascotMood.happy,
-    );
-    expect(happyMascotFinder, findsOneWidget);
+    expect(find.byType(MascotWidget), findsNothing);
 
     // 5. Clic sur Valider et continuer
     expect(find.text('VALIDER ET CONTINUER'), findsOneWidget);
