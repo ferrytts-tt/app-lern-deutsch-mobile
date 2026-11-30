@@ -82,6 +82,17 @@ void main() {
       final lot2MascotFinder = find.byType(Lot2MascotReadingWidget);
       expect(lot2MascotFinder, findsOneWidget);
       expect(tester.widget<Lot2MascotReadingWidget>(lot2MascotFinder).width, greaterThanOrEqualTo(220.0));
+      final lot2Sprite = tester.widget<TransparentSpriteVideo>(
+        find.descendant(
+          of: lot2MascotFinder,
+          matching: find.byType(TransparentSpriteVideo),
+        ),
+      );
+      expect(lot2Sprite.cols, 4);
+      expect(lot2Sprite.rows, 8);
+      expect(lot2Sprite.frameCount, 96);
+      expect(lot2Sprite.duration, const Duration(milliseconds: 7000));
+      expect(lot2Sprite.repeat, isFalse);
       expect(find.text('Lot 2 · Lecture 📖'), findsNothing);
       expect(find.text('Komm, mach hin!'), findsNothing);
 
@@ -247,7 +258,7 @@ void main() {
   );
 
   testWidgets(
-    'HomeScreen applique le fond Lavender-Blue (#8893EB)',
+    'HomeScreen applique le fond de la vidéo Lot 2 (#8699CC)',
     (tester) async {
       SharedPreferences.setMockInitialValues({});
       MascotWidget.enableAnimations = false;
@@ -290,15 +301,15 @@ void main() {
         ),
       );
 
-      // État de chargement initial en Lavender-Blue
+      // État de chargement initial sur le fond vidéo (#8699CC)
       final loadingScaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-      expect(loadingScaffold.backgroundColor, AppColors.lavenderBlue);
+      expect(loadingScaffold.backgroundColor, const Color(0xFF8699CC));
 
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 250));
 
       final loadedScaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-      expect(loadedScaffold.backgroundColor, AppColors.lavenderBlue);
+      expect(loadedScaffold.backgroundColor, const Color(0xFF8699CC));
       expect(find.text('Hoppla !'), findsOneWidget);
 
       // Ouvre le coffre du jour -> vérifie la vidéo HD et tout l'arrière-plan Teal (#49CBD0)

@@ -824,9 +824,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (_isLoading) {
-      return Scaffold(
-        backgroundColor: AppColors.lavenderBlue,
-        body: const Center(
+      return const Scaffold(
+        backgroundColor: Color(0xFF8699CC),
+        body: Center(
           child: CircularProgressIndicator(color: Colors.white),
         ),
       );
@@ -841,7 +841,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Scaffold(
-        backgroundColor: AppColors.lavenderBlue,
+        backgroundColor: const Color(0xFF8699CC),
         body: SafeArea(
           child: Stack(
             children: [

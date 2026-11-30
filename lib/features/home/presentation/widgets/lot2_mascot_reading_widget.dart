@@ -6,12 +6,12 @@ import '../../../../core/widgets/flying_rewards_overlay.dart';
 import '../../../../core/widgets/mascot_widget.dart';
 import '../../../../core/widgets/transparent_sprite_video.dart';
 
-/// Mascotte lectrice animée devant le Lot 2, sans aucun fond :
-/// - Affiche la vidéo de la mascotte qui marche et lit avec ses lunettes
-///   sur fond 100 % transparent (aucun rectangle ni couleur de fond vidéo).
+/// Mascotte lectrice animée devant le Lot 2, assortie au fond vidéo (#8699CC) :
+/// - Affiche la vidéo de la mascotte qui marche avec son livre puis salue
+///   de la main, détourée proprement avec ombre douce au sol.
 /// - Démarre la marche à la frame 0 dès le chargement complet du sprite WebP.
-/// - Ne se répète jamais (lecture unique de 84 frames à 24 fps = 3,5 s).
-/// - À la fin de l'animation, reste figée calmement à sa place devant le Lot 2.
+/// - Lecture unique (96 frames sur 3 feuilles 4×8, durée 7,0 s) puis reste
+///   calme en position finale (salutation avec le livre).
 /// - Une fois arrêtée, si le candidat clique dessus : la mascotte saute sur
 ///   place (physique squash & stretch) et affiche l'encouragement en allemand
 ///   « Komm, mach hin! » avec des étincelles dorées.
@@ -47,7 +47,7 @@ class _Lot2MascotReadingWidgetState extends State<Lot2MascotReadingWidget>
     super.initState();
     _walkController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 3500),
+      duration: const Duration(milliseconds: 7000),
     );
     _jumpController = AnimationController(
       vsync: this,
@@ -160,9 +160,9 @@ class _Lot2MascotReadingWidgetState extends State<Lot2MascotReadingWidget>
                         fallbackAsset:
                             'assets/animations/mascot_reading_lot2_final.png',
                         cols: 4,
-                        rows: 7,
-                        frameCount: 84,
-                        duration: const Duration(milliseconds: 3500),
+                        rows: 8,
+                        frameCount: 96,
+                        duration: const Duration(milliseconds: 7000),
                         width: widget.width,
                         height: widget.height,
                         repeat: false,
