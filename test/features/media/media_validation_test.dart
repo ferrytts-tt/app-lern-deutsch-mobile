@@ -169,31 +169,42 @@ void main() {
       expect(result.validatedItemsCount, greaterThanOrEqualTo(2));
     });
 
-    test('La chanson du Lot 21 est approuvée avec SHA-256 valide et couvre ses 10 phrases', () {
+    test('Les chansons des Lots 21 et 22 sont approuvées avec SHA-256 valide et couvrent leurs 10 phrases', () {
       final manifestJson = jsonDecode(
         File('assets/media/manifest.json').readAsStringSync(),
       ) as Map<String, dynamic>;
       final manifest = MediaManifest.fromJson(manifestJson);
-      final lot21Song = manifest.approvedContents.firstWhere(
-        (item) => item.lotId == 21 && item.type == MediaType.chanson,
-      );
 
-      expect(lot21Song.audioFile, 'lot_021_chanson.mp3');
-      expect(lot21Song.contentJsonFile, 'lot_021_chanson.json');
-      expect(lot21Song.durationSeconds, 32);
+      const specs = [
+        (lotId: 21, duration: 32, lineCount: 12, startPhrase: 201),
+        (lotId: 22, duration: 43, lineCount: 11, startPhrase: 211),
+      ];
 
-      final audioBytes = File('assets/media/audio/${lot21Song.audioFile}').readAsBytesSync();
-      expect(MediaRepository.verifyChecksum(audioBytes, lot21Song.checksum), isTrue);
+      for (final spec in specs) {
+        final padded = spec.lotId.toString().padLeft(3, '0');
+        final song = manifest.approvedContents.firstWhere(
+          (item) => item.lotId == spec.lotId && item.type == MediaType.chanson,
+        );
 
-      final transcriptJson = jsonDecode(
-        File('assets/media/${lot21Song.contentJsonFile}').readAsStringSync(),
-      ) as Map<String, dynamic>;
-      final transcript = MediaTranscript.fromJson(transcriptJson);
-      expect(transcript.lignes.length, 12);
-      expect(
-        transcript.referencedPhraseIds,
-        containsAll([for (int id = 201; id <= 210; id++) 'phrase_$id']),
-      );
+        expect(song.audioFile, 'lot_${padded}_chanson.mp3');
+        expect(song.contentJsonFile, 'lot_${padded}_chanson.json');
+        expect(song.durationSeconds, spec.duration);
+
+        final audioBytes = File('assets/media/audio/${song.audioFile}').readAsBytesSync();
+        expect(MediaRepository.verifyChecksum(audioBytes, song.checksum), isTrue);
+
+        final transcriptJson = jsonDecode(
+          File('assets/media/${song.contentJsonFile}').readAsStringSync(),
+        ) as Map<String, dynamic>;
+        final transcript = MediaTranscript.fromJson(transcriptJson);
+        expect(transcript.lignes.length, spec.lineCount);
+        expect(
+          transcript.referencedPhraseIds,
+          containsAll([
+            for (int id = spec.startPhrase; id < spec.startPhrase + 10; id++) 'phrase_$id',
+          ]),
+        );
+      }
     });
 
     test('MediaManifestValidator échoue si le manifest est inexistant', () async {

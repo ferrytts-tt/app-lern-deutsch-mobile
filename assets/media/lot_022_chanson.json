@@ -1,0 +1,108 @@
+{
+  "lot_id": 22,
+  "type": "chanson",
+  "title_de": "Bei mir fällt der Groschen",
+  "title_ar": "فهمتُ الأمر أخيراً",
+  "title_fr": "Le déclic s'est fait",
+  "lignes": [
+    {
+      "locuteur": "Chant",
+      "de": "Das ist mir schleierhaft.",
+      "ar": "هذا غامض بالنسبة لي / لا أفهمه.",
+      "fr": "Ça m'échappe complètement.",
+      "debut_ms": 850,
+      "fin_ms": 2350,
+      "phrase_id": "phrase_211"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Ich hab's mir anders überlegt.",
+      "ar": "غيّرتُ رأيي.",
+      "fr": "J'ai changé d'avis.",
+      "debut_ms": 2450,
+      "fin_ms": 4550,
+      "phrase_id": "phrase_214"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Das ist absehbar.",
+      "ar": "هذا متوقَّع / يمكن توقعه.",
+      "fr": "C'est prévisible.",
+      "debut_ms": 5350,
+      "fin_ms": 7050,
+      "phrase_id": "phrase_219"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Das kann nach hinten losgehen.",
+      "ar": "قد ينقلب هذا ضدك / تأتي النتيجة عكسية.",
+      "fr": "Ça peut se retourner contre toi.",
+      "debut_ms": 7400,
+      "fin_ms": 10150,
+      "phrase_id": "phrase_220"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Würde es dir etwas ausmachen,",
+      "ar": "هل تمانع أن...",
+      "fr": "Ça te dérangerait,",
+      "debut_ms": 10200,
+      "fin_ms": 12050,
+      "phrase_id": "phrase_215"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "wenn es nach mir ginge?",
+      "ar": "لو كان الأمر بيدي؟",
+      "fr": "si ça ne tenait qu'à moi ?",
+      "debut_ms": 12100,
+      "fin_ms": 14550,
+      "phrase_id": "phrase_216"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Ich nehm's in Kauf.",
+      "ar": "أقبلُ بذلك رغم الصعوبة.",
+      "fr": "J'accepte ce compromis.",
+      "debut_ms": 14600,
+      "fin_ms": 19850,
+      "phrase_id": "phrase_213"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Bei mir fällt der Groschen!",
+      "ar": "فهمتُ الأمر أخيراً!",
+      "fr": "Le déclic s'est fait !",
+      "debut_ms": 19950,
+      "fin_ms": 22600,
+      "phrase_id": "phrase_218"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Du sprichst mir aus der Seele.",
+      "ar": "كلامك يعبّر عمّا في نفسي تماماً.",
+      "fr": "Tu m'enlèves les mots de la bouche.",
+      "debut_ms": 22650,
+      "fin_ms": 24400,
+      "phrase_id": "phrase_212"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Du kommst wie gerufen.",
+      "ar": "جئتَ في الوقت المناسب تماماً.",
+      "fr": "Tu tombes à pic.",
+      "debut_ms": 24450,
+      "fin_ms": 26750,
+      "phrase_id": "phrase_217"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Bei mir fällt der Groschen!",
+      "ar": "فهمتُ الأمر أخيراً!",
+      "fr": "Le déclic s'est fait !",
+      "debut_ms": 26850,
+      "fin_ms": 31800,
+      "phrase_id": "phrase_218"
+    }
+  ]
+}
