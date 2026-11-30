@@ -8,7 +8,7 @@ import '../../../core/widgets/ambient_particles.dart';
 import '../../../core/widgets/app_progress_bar.dart';
 import '../../../core/widgets/arabic_text_view.dart';
 import '../../../core/widgets/german_text_annotator.dart';
-import '../../../core/widgets/mascot_widget.dart';
+import '../../../core/widgets/transparent_sprite_video.dart';
 import '../../../domain/models/phrase.dart';
 import '../../../domain/models/topic.dart';
 import '../../../domain/models/user_phrase.dart';
@@ -324,71 +324,100 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     );
   }
 
-  /// Bannière avec la Mascotte 3D et bulle de dialogue
+  /// Bannière avec la vidéo mascotte 3D et bulle d'astuce sur le même fond #8BCFDF
   Widget _buildMascotBanner({required bool isDark}) {
+    const videoBackgroundColor = Color(0xFF8BCFDF);
     return Container(
-      padding: const EdgeInsets.all(14),
+      key: const ValueKey('library_mascot_banner'),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: isDark
-              ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
-              : [const Color(0xFFF0FDF4), const Color(0xFFDCFCE7)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: videoBackgroundColor,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF10B981).withValues(alpha: isDark ? 0.3 : 0.4),
+          color: const Color(0xFF5FB4CA),
           width: 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF10B981).withValues(alpha: isDark ? 0.15 : 0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
+            color: const Color(0xFF5FB4CA).withValues(alpha: 0.25),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
-      child: Row(
-        children: [
-          const MascotWidget(
-            size: 74,
-            mood: MascotMood.happy,
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final double videoWidth = constraints.maxWidth >= 420 ? 176.0 : 128.0;
+          final double videoHeight = videoWidth * (256.0 / 406.0);
+          return Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: TransparentSpriteVideo(
+                  sheetAsset: 'assets/animations/mascot_library_hero_sheet.webp',
+                  extraSheetAssets: const [
+                    'assets/animations/mascot_library_hero_sheet_2.webp',
+                    'assets/animations/mascot_library_hero_sheet_3.webp',
+                  ],
+                  fallbackAsset: 'assets/animations/mascot_library_hero_final.png',
+                  cols: 4,
+                  rows: 8,
+                  frameCount: 96,
+                  duration: const Duration(milliseconds: 8500),
+                  width: videoWidth,
+                  height: videoHeight,
+                  repeat: false,
+                  showFallbackWhileLoading: false,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.stars_rounded, color: Color(0xFF10B981), size: 16),
-                    const SizedBox(width: 5),
-                    Text(
-                      'ASTUCE DUO',
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.78),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.stars_rounded,
+                            color: Color(0xFF065F46),
+                            size: 14,
+                          ),
+                          SizedBox(width: 4),
+                          Text(
+                            'ASTUCE DUO',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFF065F46),
+                              letterSpacing: 0.8,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    const Text(
+                      'Explore les 20+ thèmes pour cibler les situations réelles du quotidien et des examens B1/B2 !',
                       style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
-                        color: isDark ? const Color(0xFF34D399) : const Color(0xFF059669),
-                        letterSpacing: 0.8,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF0F172A),
+                        height: 1.3,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 3),
-                Text(
-                  'Explore les 20+ thèmes pour cibler les situations réelles du quotidien et des examens B1/B2 !',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : const Color(0xFF0F172A),
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }

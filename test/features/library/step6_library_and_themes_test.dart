@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:app_lern_deutsch_mobile/core/widgets/mascot_widget.dart';
+import 'package:app_lern_deutsch_mobile/core/widgets/transparent_sprite_video.dart';
 import 'package:app_lern_deutsch_mobile/data/database/app_database.dart';
 import 'package:app_lern_deutsch_mobile/domain/models/phrase.dart';
 import 'package:app_lern_deutsch_mobile/domain/models/user_phrase.dart';
@@ -207,7 +208,9 @@ void main() {
         ),
       );
 
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 200));
 
       // Vérifier le titre
       expect(find.text('Mes Phrases'), findsOneWidget);
@@ -223,8 +226,27 @@ void main() {
       expect(find.text('Acquises (Niv. 7)'), findsOneWidget);
       expect(find.text('Difficiles ⚠️'), findsOneWidget);
 
-      // Vérifier la présence de la mascotte écureuil
-      expect(find.byType(MascotWidget), findsOneWidget);
+      // Vérifier la bannière vidéo mascotte et la couleur exacte de son fond (#8BCFDF)
+      expect(find.byType(MascotWidget), findsNothing);
+      final banner = tester.widget<Container>(
+        find.byKey(const ValueKey('library_mascot_banner')),
+      );
+      final bannerDecoration = banner.decoration! as BoxDecoration;
+      expect(bannerDecoration.color, const Color(0xFF8BCFDF));
+
+      final video = tester.widget<TransparentSpriteVideo>(
+        find.byType(TransparentSpriteVideo),
+      );
+      expect(video.sheetAsset, 'assets/animations/mascot_library_hero_sheet.webp');
+      expect(video.extraSheetAssets, const [
+        'assets/animations/mascot_library_hero_sheet_2.webp',
+        'assets/animations/mascot_library_hero_sheet_3.webp',
+      ]);
+      expect(video.fallbackAsset, 'assets/animations/mascot_library_hero_final.png');
+      expect(video.cols, 4);
+      expect(video.rows, 8);
+      expect(video.frameCount, 96);
+      expect(video.repeat, isFalse);
     });
   });
 }
