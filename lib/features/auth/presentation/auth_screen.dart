@@ -463,96 +463,34 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     );
   }
 
-  /// Carte d'en-tête 3D avec mascotte vivante et bulle de dialogue
+  /// Bannière illustrée d'en-tête de l'Espace Candidat (sans écureuil ni bannière verte)
   Widget _buildHeroCard(bool isDark) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      key: const ValueKey('auth_hero_banner'),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isDark
-              ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
-              : [const Color(0xFFE8F5E9), const Color(0xFFC8E6C9).withValues(alpha: 0.5)],
-        ),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: isDark ? const Color(0xFF334155) : const Color(0xFFA5D6A7),
+          color: const Color(0xFF5FA8B8).withValues(alpha: isDark ? 0.5 : 0.45),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withValues(alpha: isDark ? 0.2 : 0.12),
+            color: const Color(0xFF5FA8B8).withValues(alpha: isDark ? 0.22 : 0.16),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
         ],
       ),
-      child: Column(
-        children: [
-          // Bulle de dialogue style Duolingo
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            margin: const EdgeInsets.only(bottom: 6),
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E293B) : Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                width: 1.5,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
-                  blurRadius: 8,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            child: Text(
-              _isSignUp
-                  ? 'Willkommen ! 🇩🇪 Rejoins l\'aventure B1 !'
-                  : 'Guten Tag ! 🐿️ Prêt pour tes révisions ?',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w800,
-                color: isDark ? Colors.white : const Color(0xFF1E293B),
-              ),
-            ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22.5),
+        child: AspectRatio(
+          aspectRatio: 1024 / 571,
+          child: Image.asset(
+            'assets/images/auth_hero_banner.jpg',
+            fit: BoxFit.cover,
+            filterQuality: FilterQuality.medium,
           ),
-          // Mascotte vivante avec squash & stretch et reflets
-          MascotWidget(
-            size: 104,
-            mood: _isSignUp ? MascotMood.celebrating : MascotMood.happy,
-            animate: MascotWidget.enableAnimations,
-          ),
-          const SizedBox(height: 10),
-          // Badge Niveau
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: isDark ? 0.25 : 0.15),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.primary, width: 1.2),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('🇩🇪', style: TextStyle(fontSize: 14)),
-                const SizedBox(width: 6),
-                Text(
-                  _isSignUp ? 'Préparation Officielle B1 / A2' : 'Espace de Réussite Candidat',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.primaryDark,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
