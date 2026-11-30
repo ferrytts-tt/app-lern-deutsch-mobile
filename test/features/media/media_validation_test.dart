@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:app_lern_deutsch_mobile/domain/models/media_content.dart';
 import 'package:app_lern_deutsch_mobile/features/media/data/media_repository.dart';
@@ -166,6 +167,33 @@ void main() {
       expect(result.errors, isEmpty);
       expect(result.validatedLotsCount, greaterThanOrEqualTo(1));
       expect(result.validatedItemsCount, greaterThanOrEqualTo(2));
+    });
+
+    test('La chanson du Lot 21 est approuvée avec SHA-256 valide et couvre ses 10 phrases', () {
+      final manifestJson = jsonDecode(
+        File('assets/media/manifest.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final manifest = MediaManifest.fromJson(manifestJson);
+      final lot21Song = manifest.approvedContents.firstWhere(
+        (item) => item.lotId == 21 && item.type == MediaType.chanson,
+      );
+
+      expect(lot21Song.audioFile, 'lot_021_chanson.mp3');
+      expect(lot21Song.contentJsonFile, 'lot_021_chanson.json');
+      expect(lot21Song.durationSeconds, 32);
+
+      final audioBytes = File('assets/media/audio/${lot21Song.audioFile}').readAsBytesSync();
+      expect(MediaRepository.verifyChecksum(audioBytes, lot21Song.checksum), isTrue);
+
+      final transcriptJson = jsonDecode(
+        File('assets/media/${lot21Song.contentJsonFile}').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final transcript = MediaTranscript.fromJson(transcriptJson);
+      expect(transcript.lignes.length, 12);
+      expect(
+        transcript.referencedPhraseIds,
+        containsAll([for (int id = 201; id <= 210; id++) 'phrase_$id']),
+      );
     });
 
     test('MediaManifestValidator échoue si le manifest est inexistant', () async {

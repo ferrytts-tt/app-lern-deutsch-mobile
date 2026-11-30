@@ -1,0 +1,117 @@
+{
+  "lot_id": 21,
+  "type": "chanson",
+  "title_de": "Zwiegespalten – Man lernt nie aus",
+  "title_ar": "متردد ومحتار – المرء لا يتوقف عن التعلم",
+  "title_fr": "Partagé entre deux – On apprend à tout âge",
+  "lignes": [
+    {
+      "locuteur": "Chant",
+      "de": "Ich habe Muffensausen.",
+      "ar": "أنا خائف / عندي رهبة.",
+      "fr": "J'ai la trouille.",
+      "debut_ms": 2700,
+      "fin_ms": 4800,
+      "phrase_id": "phrase_203"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Ich bin zwiegespalten.",
+      "ar": "أنا محتار / ممزق بين رأيين.",
+      "fr": "Je suis partagé.",
+      "debut_ms": 4800,
+      "fin_ms": 6900,
+      "phrase_id": "phrase_201"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Das ist nicht ohne.",
+      "ar": "هذا ليس سهلاً / ليس بالأمر الهيّن.",
+      "fr": "Ce n'est pas rien, c'est assez costaud.",
+      "debut_ms": 6900,
+      "fin_ms": 9400,
+      "phrase_id": "phrase_208"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Das bringt uns nicht weiter.",
+      "ar": "هذا لا يقدّمنا إلى الأمام / لا فائدة منه.",
+      "fr": "Ça ne nous fait pas avancer.",
+      "debut_ms": 9400,
+      "fin_ms": 11950,
+      "phrase_id": "phrase_205"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Es geht mir zu nahe,",
+      "ar": "هذا يمسّني بعمق / يؤثر فيّ كثيراً.",
+      "fr": "Ça me touche trop,",
+      "debut_ms": 11950,
+      "fin_ms": 13950,
+      "phrase_id": "phrase_209"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "es geht mir gegen den Strich.",
+      "ar": "وهذا يزعجني / يخالف طبعي.",
+      "fr": "et ça me hérisse.",
+      "debut_ms": 13950,
+      "fin_ms": 16400,
+      "phrase_id": "phrase_210"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Weit gefehlt!",
+      "ar": "بل أنت مخطئ تماماً!",
+      "fr": "Pas du tout ! Tu te trompes complètement.",
+      "debut_ms": 16950,
+      "fin_ms": 19350,
+      "phrase_id": "phrase_202"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "Das haut mich um!",
+      "ar": "هذا أذهلني!",
+      "fr": "Ça me bluffe !",
+      "debut_ms": 19350,
+      "fin_ms": 21150,
+      "phrase_id": "phrase_206"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "So ist das nun mal,",
+      "ar": "هكذا هي الأمور،",
+      "fr": "C'est comme ça,",
+      "debut_ms": 21150,
+      "fin_ms": 22950,
+      "phrase_id": "phrase_207"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "man lernt nie aus.",
+      "ar": "المرء لا يتوقف أبداً عن التعلم.",
+      "fr": "on apprend à tout âge.",
+      "debut_ms": 22950,
+      "fin_ms": 24450,
+      "phrase_id": "phrase_204"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "So ist das nun mal,",
+      "ar": "هكذا هي الأمور،",
+      "fr": "C'est comme ça,",
+      "debut_ms": 24450,
+      "fin_ms": 26300,
+      "phrase_id": "phrase_207"
+    },
+    {
+      "locuteur": "Chant",
+      "de": "man lernt nie aus.",
+      "ar": "المرء لا يتوقف أبداً عن التعلم.",
+      "fr": "on apprend à tout âge.",
+      "debut_ms": 26300,
+      "fin_ms": 31634,
+      "phrase_id": "phrase_204"
+    }
+  ]
+}

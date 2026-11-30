@@ -72,6 +72,7 @@ Les empreintes cryptographiques ci-dessous (hachages SHA-256 calculés sur chaqu
 | **Lot 20** | Dialogue | `lot_020_dialogue.mp3` | 26 s | 153504 o | `71f88aa9a62ede3a4dcd522dd88f98ce44e25a12b0ce6108620eacc355bc0827` |
 | **Lot 20** | Chanson | `lot_020_chanson.mp3` | 81 s | 1939798 o | `9fddfb94f7bff02478133d81582456890e0bf87fa2107e338a94889e96b6477f` |
 | **Lot 21** | Dialogue | `lot_021_dialogue.mp3` | 42 s | 252000 o | `bf941a2fe7805195afc632991d0f0a761939ee2e2b90831af936f0858aa33c61` |
+| **Lot 21** | Chanson | `lot_021_chanson.mp3` | 32 s | 759272 o | `a3549cd4ba39f2dd75dfe6feb5098a907a66484e03586db8e5e74fa8212c86f2` |
 | **Lot 22** | Dialogue | `lot_022_dialogue.mp3` | 37 s | 221616 o | `f6fd40dd30295d0c81b93112dc58cd486129b257529ea6b46f554855765b767c` |
 | **Lot 23** | Dialogue | `lot_023_dialogue.mp3` | 34 s | 202752 o | `615c97386e1345412fc980ed7b695d8110b54cde9441f819e628edd5864c97fc` |
 | **Lot 24** | Dialogue | `lot_024_dialogue.mp3` | 34 s | 202608 o | `62ec077b851d5e3a055e80d75ad791e25cfd2a9e37638b35951a7f03cef1f207` |

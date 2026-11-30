@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-17T14:10:00Z",
+  "updated_at": "2026-11-30T14:15:00Z",
   "copyright": "© 2026 Hoppla! - Tous droits réservés. Propriété exclusive.",
   "licence": "Proprietary - Exclusive to Hoppla! app (de.hoppla.app)",
   "contents": [
@@ -701,6 +701,22 @@
       "title_de": "Zwischen den Stühlen",
       "title_ar": "تردد وحيرة في الاختيار",
       "title_fr": "Un cœur qui balance"
+    },
+    {
+      "lot_id": 21,
+      "type": "chanson",
+      "audio_file": "lot_021_chanson.mp3",
+      "content_json_file": "lot_021_chanson.json",
+      "duration_seconds": 32,
+      "size_bytes": 759272,
+      "checksum": "a3549cd4ba39f2dd75dfe6feb5098a907a66484e03586db8e5e74fa8212c86f2",
+      "version": 1,
+      "statut_licence": "approuve",
+      "source": "Production originale avec les 10 phrases du Lot 21",
+      "created_at": "2026-11-30T14:15:00Z",
+      "title_de": "Zwiegespalten – Man lernt nie aus",
+      "title_ar": "متردد ومحتار – المرء لا يتوقف عن التعلم",
+      "title_fr": "Partagé entre deux – On apprend à tout âge"
     },
     {
       "lot_id": 22,
