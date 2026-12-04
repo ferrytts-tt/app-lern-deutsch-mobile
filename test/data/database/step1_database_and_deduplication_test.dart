@@ -85,7 +85,7 @@ void main() {
         {
           "id": "phrase_brand_new_101",
           "theme": "travail",
-          "de_standard": "Können wir das kurz besprechen?",
+          "de_standard": "Können wir das morgen früh in Ruhe besprechen?",
           "de_parle": "Könn' wir das kurz bequatschen?",
           "ar": "ممكن ندردش بالموضوع بسرعة؟",
           "note": "bequatschen = besprechen",
@@ -102,7 +102,7 @@ void main() {
 
       final newPhrase = await repository.getPhraseById('phrase_brand_new_101');
       expect(newPhrase, isNotNull);
-      expect(newPhrase!.deStandard, equals('Können wir das kurz besprechen?'));
+      expect(newPhrase!.deStandard, equals('Können wir das morgen früh in Ruhe besprechen?'));
       expect(newPhrase.deParle, equals('Könn\' wir das kurz bequatschen?'));
     });
 
