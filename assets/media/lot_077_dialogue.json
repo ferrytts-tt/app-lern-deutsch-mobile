@@ -1,0 +1,99 @@
+{
+  "lot_id": 77,
+  "type": "dialogue",
+  "title_de": "Argumente & Gefühle",
+  "title_ar": "الحجج والمشاعر",
+  "title_fr": "Arguments & sentiments",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Das hat damit doch nichts zu tun.",
+      "ar": "هذا لا علاقة له بالموضوع.",
+      "fr": "Ça n'a rien à voir.",
+      "debut_ms": 0,
+      "fin_ms": 2736,
+      "phrase_id": "phrase_761"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich lass mich gern eines Besseren belehren.",
+      "ar": "يسعدني أن أتعلم رأياً أفضل.",
+      "fr": "Je suis prêt à changer d'avis si on me prouve le contraire.",
+      "debut_ms": 2736,
+      "fin_ms": 6096,
+      "phrase_id": "phrase_762"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich hab dich vermisst.",
+      "ar": "اشتقت إليك.",
+      "fr": "Tu m'as manqué.",
+      "debut_ms": 6096,
+      "fin_ms": 8184,
+      "phrase_id": "phrase_763"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich denk an dich.",
+      "ar": "أفكر فيك.",
+      "fr": "Je pense à toi.",
+      "debut_ms": 8184,
+      "fin_ms": 10248,
+      "phrase_id": "phrase_764"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du bedeutest mir echt viel.",
+      "ar": "أنت تعني لي الكثير.",
+      "fr": "Tu comptes énormément pour moi.",
+      "debut_ms": 10248,
+      "fin_ms": 12816,
+      "phrase_id": "phrase_765"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich hab mich in dich verliebt.",
+      "ar": "لقد وقعت في حبك.",
+      "fr": "Je suis tombé amoureux de toi.",
+      "debut_ms": 12816,
+      "fin_ms": 15456,
+      "phrase_id": "phrase_766"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich liebe dich über alles.",
+      "ar": "أحبك فوق كل شيء.",
+      "fr": "Je t'aime plus que tout.",
+      "debut_ms": 15456,
+      "fin_ms": 17784,
+      "phrase_id": "phrase_767"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich bin voll verknallt in dich.",
+      "ar": "أنا مغرم بك جداً.",
+      "fr": "Je suis complètement fou de toi.",
+      "debut_ms": 17784,
+      "fin_ms": 20640,
+      "phrase_id": "phrase_768"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Wollen wir uns mal treffen?",
+      "ar": "هل نلتقي يوماً؟",
+      "fr": "On se voit un de ces jours ?",
+      "debut_ms": 20640,
+      "fin_ms": 23064,
+      "phrase_id": "phrase_769"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Gute Nacht, mein Schatz, träum was Schönes.",
+      "ar": "ليلة سعيدة يا حبيبي، أحلاماً جميلة.",
+      "fr": "Bonne nuit mon trésor, fais de beaux rêves.",
+      "debut_ms": 23064,
+      "fin_ms": 27528,
+      "phrase_id": "phrase_770"
+    }
+  ]
+}

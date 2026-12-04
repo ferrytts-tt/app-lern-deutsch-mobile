@@ -1,0 +1,99 @@
+{
+  "lot_id": 70,
+  "type": "dialogue",
+  "title_de": "Bestellen & Bezahlen",
+  "title_ar": "الطلب والدفع",
+  "title_fr": "Commander & payer",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Ich bin allergisch gegen Nüsse.",
+      "ar": "عندي حساسية من المكسرات.",
+      "fr": "Je suis allergique aux noix.",
+      "debut_ms": 0,
+      "fin_ms": 2568,
+      "phrase_id": "phrase_691"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich hätt's gern ohne Zwiebeln.",
+      "ar": "أريده بدون بصل.",
+      "fr": "Je le voudrais sans oignons.",
+      "debut_ms": 2568,
+      "fin_ms": 5328,
+      "phrase_id": "phrase_692"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Das hab ich so nicht bestellt.",
+      "ar": "هذا ليس ما طلبته.",
+      "fr": "Ce n'est pas ce que j'ai commandé.",
+      "debut_ms": 5328,
+      "fin_ms": 7848,
+      "phrase_id": "phrase_693"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Das schmeckt echt lecker!",
+      "ar": "هذا لذيذ جداً!",
+      "fr": "C'est délicieux !",
+      "debut_ms": 7848,
+      "fin_ms": 10320,
+      "phrase_id": "phrase_694"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Könnten wir noch 'ne Flasche Wasser haben?",
+      "ar": "هل يمكن أن نحصل على ماء إضافي؟",
+      "fr": "Pourrions-nous avoir encore de l'eau ?",
+      "debut_ms": 10320,
+      "fin_ms": 13488,
+      "phrase_id": "phrase_695"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ist das vegetarisch?",
+      "ar": "هل هذا نباتي؟",
+      "fr": "C'est végétarien ?",
+      "debut_ms": 13488,
+      "fin_ms": 15792,
+      "phrase_id": "phrase_696"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Wir würden gern zahlen.",
+      "ar": "نود أن ندفع.",
+      "fr": "Nous aimerions payer.",
+      "debut_ms": 15792,
+      "fin_ms": 18048,
+      "phrase_id": "phrase_697"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Können wir getrennt zahlen?",
+      "ar": "هل يمكن أن ندفع كلٌّ على حدة؟",
+      "fr": "On peut payer séparément ?",
+      "debut_ms": 18048,
+      "fin_ms": 20784,
+      "phrase_id": "phrase_698"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Hast du fünf Minuten für mich?",
+      "ar": "هل لديك خمس دقائق لي؟",
+      "fr": "Tu as cinq minutes pour moi ?",
+      "debut_ms": 20784,
+      "fin_ms": 23520,
+      "phrase_id": "phrase_699"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Können wir das mal kurz besprechen?",
+      "ar": "هل يمكن أن نناقش هذا قليلاً؟",
+      "fr": "On peut en parler deux minutes ?",
+      "debut_ms": 23520,
+      "fin_ms": 26592,
+      "phrase_id": "phrase_700"
+    }
+  ]
+}

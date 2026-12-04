@@ -1,0 +1,63 @@
+{
+  "lot_id": 80,
+  "type": "dialogue",
+  "title_de": "Auf der Party",
+  "title_ar": "في الحفلة",
+  "title_fr": "À la fête",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Bedien dich einfach!",
+      "ar": "تفضّل، خذ ما تريد.",
+      "fr": "Sers-toi, je t'en prie.",
+      "debut_ms": 0,
+      "fin_ms": 2088,
+      "phrase_id": "phrase_791"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Hast du Lust zu tanzen?",
+      "ar": "هل تريد أن ترقص؟",
+      "fr": "Tu veux danser ?",
+      "debut_ms": 2088,
+      "fin_ms": 4536,
+      "phrase_id": "phrase_792"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Die Party war echt gut.",
+      "ar": "كانت الحفلة رائعة.",
+      "fr": "La fête était vraiment bien.",
+      "debut_ms": 4536,
+      "fin_ms": 6912,
+      "phrase_id": "phrase_793"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich muss langsam los.",
+      "ar": "يجب أن أذهب تدريجياً.",
+      "fr": "Il faut que j'y aille.",
+      "debut_ms": 6912,
+      "fin_ms": 9336,
+      "phrase_id": "phrase_794"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Wer hat das alles organisiert?",
+      "ar": "من نظّم كل هذا؟",
+      "fr": "Qui a organisé tout ça ?",
+      "debut_ms": 9336,
+      "fin_ms": 12144,
+      "phrase_id": "phrase_795"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Danke für die Einladung!",
+      "ar": "شكراً على الدعوة!",
+      "fr": "Merci pour l'invitation !",
+      "debut_ms": 12144,
+      "fin_ms": 14736,
+      "phrase_id": "phrase_796"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "lot_id": 67,
+  "type": "dialogue",
+  "title_de": "Klassische Sprichwörter",
+  "title_ar": "أمثال ألمانية كلاسيكية",
+  "title_fr": "Proverbes allemands classiques",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Er hat gelogen, aber Lügen haben kurze Beine.",
+      "ar": "حبل الكذب قصير.",
+      "fr": "Les mensonges ont la vie courte.",
+      "debut_ms": 0,
+      "fin_ms": 3696,
+      "phrase_id": "phrase_661"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Steh früh auf: Der frühe Vogel fängt den Wurm.",
+      "ar": "من سار على الدرب وصل.",
+      "fr": "L'avenir appartient à ceux qui se lèvent tôt.",
+      "debut_ms": 3696,
+      "fin_ms": 7848,
+      "phrase_id": "phrase_662"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Er hat wieder geschummelt: Die Katze lässt das Mausen nicht.",
+      "ar": "من شبّ على شيء شاب عليه.",
+      "fr": "Chassez le naturel, il revient au galop.",
+      "debut_ms": 7848,
+      "fin_ms": 11856,
+      "phrase_id": "phrase_663"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Nur ruhig, Eile mit Weile!",
+      "ar": "في التأني السلامة.",
+      "fr": "Hâte-toi lentement.",
+      "debut_ms": 11856,
+      "fin_ms": 15144,
+      "phrase_id": "phrase_664"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du musst lernen: Ohne Fleiß kein Preis.",
+      "ar": "من جدّ وجد.",
+      "fr": "On n'a rien sans effort.",
+      "debut_ms": 15144,
+      "fin_ms": 18408,
+      "phrase_id": "phrase_665"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Du hast mich geärgert, wie du mir, so ich dir.",
+      "ar": "كما تدين تُدان.",
+      "fr": "Œil pour œil.",
+      "debut_ms": 18408,
+      "fin_ms": 22560,
+      "phrase_id": "phrase_666"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Nach dem Unfall fährt er langsam: Gebranntes Kind scheut das Feuer.",
+      "ar": "الملسوع من الحية يخاف من الحبل.",
+      "fr": "Chat échaudé craint l'eau froide.",
+      "debut_ms": 22560,
+      "fin_ms": 27408,
+      "phrase_id": "phrase_667"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Mit 50 Sprachen lernen? Was Hänschen nicht lernt, lernt Hans nimmermehr.",
+      "ar": "التعلم في الصغر كالنقش على الحجر.",
+      "fr": "On n'apprend pas à un vieux singe à faire la grimace.",
+      "debut_ms": 27408,
+      "fin_ms": 34416,
+      "phrase_id": "phrase_668"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich habe diese Ausreden satt.",
+      "ar": "لقد مللت من هذا.",
+      "fr": "J'en ai assez.",
+      "debut_ms": 34416,
+      "fin_ms": 36936,
+      "phrase_id": "phrase_669"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Der Lärm der Baustelle ist mir ein Dorn im Auge.",
+      "ar": "هذا يزعجني جداً.",
+      "fr": "Ça m'horripile.",
+      "debut_ms": 36936,
+      "fin_ms": 40920,
+      "phrase_id": "phrase_670"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "lot_id": 74,
+  "type": "dialogue",
+  "title_de": "Post & Behörden",
+  "title_ar": "البريد والإدارات",
+  "title_fr": "Poste & administration",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Ich bräuchte 'ne Bescheinigung.",
+      "ar": "أحتاج إفادة رسمية.",
+      "fr": "J'ai besoin d'une attestation.",
+      "debut_ms": 0,
+      "fin_ms": 2496,
+      "phrase_id": "phrase_731"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich hab 'ne Nummer gezogen.",
+      "ar": "أخذت رقماً.",
+      "fr": "J'ai pris un numéro.",
+      "debut_ms": 2496,
+      "fin_ms": 5088,
+      "phrase_id": "phrase_732"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Brauch ich dafür 'nen Termin?",
+      "ar": "هل أحتاج موعداً لذلك؟",
+      "fr": "Il me faut un rendez-vous pour ça ?",
+      "debut_ms": 5088,
+      "fin_ms": 7704,
+      "phrase_id": "phrase_733"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Welche Unterlagen brauche ich denn?",
+      "ar": "ما هي الوثائق التي يجب أن أحضرها؟",
+      "fr": "Quels documents dois-je apporter ?",
+      "debut_ms": 7704,
+      "fin_ms": 10896,
+      "phrase_id": "phrase_734"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Da müssen Sie zu Schalter drei.",
+      "ar": "عليك الذهاب إلى الشباك رقم ثلاثة.",
+      "fr": "Il faut aller au guichet numéro trois.",
+      "debut_ms": 10896,
+      "fin_ms": 13512,
+      "phrase_id": "phrase_735"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Füllen Sie bitte das Formular aus.",
+      "ar": "الرجاء ملء هذا النموذج.",
+      "fr": "Veuillez remplir ce formulaire.",
+      "debut_ms": 13512,
+      "fin_ms": 16464,
+      "phrase_id": "phrase_736"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Was kostet 'n Kilo?",
+      "ar": "كم سعر الكيلو؟",
+      "fr": "Combien coûte le kilo ?",
+      "debut_ms": 16464,
+      "fin_ms": 18960,
+      "phrase_id": "phrase_737"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ein Pfund Tomaten, bitte.",
+      "ar": "نصف كيلو من الطماطم من فضلك.",
+      "fr": "Cinq cents grammes de tomates, s'il vous plaît.",
+      "debut_ms": 18960,
+      "fin_ms": 21888,
+      "phrase_id": "phrase_738"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Darf's sonst noch was sein?",
+      "ar": "هل تريد شيئاً آخر؟",
+      "fr": "Et avec ça ?",
+      "debut_ms": 21888,
+      "fin_ms": 24408,
+      "phrase_id": "phrase_739"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Das war's, danke.",
+      "ar": "هذا كل شيء، شكراً.",
+      "fr": "Ce sera tout, merci.",
+      "debut_ms": 24408,
+      "fin_ms": 26808,
+      "phrase_id": "phrase_740"
+    }
+  ]
+}

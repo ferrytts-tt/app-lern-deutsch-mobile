@@ -1,0 +1,99 @@
+{
+  "lot_id": 69,
+  "type": "dialogue",
+  "title_de": "Getränke & im Restaurant",
+  "title_ar": "المشروبات والوصول إلى المطعم",
+  "title_fr": "Boissons & arrivée au restaurant",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Die Musik ist mir zu laut.",
+      "ar": "الموسيقى عالية جداً بالنسبة لي.",
+      "fr": "La musique est trop forte pour moi.",
+      "debut_ms": 0,
+      "fin_ms": 2400,
+      "phrase_id": "phrase_681"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich hab einen über den Durst getrunken.",
+      "ar": "شربت أكثر من اللازم.",
+      "fr": "J'ai bu un verre de trop.",
+      "debut_ms": 2400,
+      "fin_ms": 5880,
+      "phrase_id": "phrase_682"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich bin schon ganz schön angetrunken.",
+      "ar": "أنا ثمل قليلاً.",
+      "fr": "Je suis déjà un peu éméché.",
+      "debut_ms": 5880,
+      "fin_ms": 8808,
+      "phrase_id": "phrase_683"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Sollen wir uns 'nen Tisch suchen?",
+      "ar": "هل نبحث عن طاولة؟",
+      "fr": "On cherche une table ?",
+      "debut_ms": 8808,
+      "fin_ms": 11688,
+      "phrase_id": "phrase_684"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Haben Sie reserviert?",
+      "ar": "هل لديكم حجز؟",
+      "fr": "Vous avez réservé ?",
+      "debut_ms": 11688,
+      "fin_ms": 13992,
+      "phrase_id": "phrase_685"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Wir haben leider nicht reserviert.",
+      "ar": "للأسف لم نحجز.",
+      "fr": "Nous n'avons malheureusement pas réservé.",
+      "debut_ms": 13992,
+      "fin_ms": 16992,
+      "phrase_id": "phrase_686"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Könnten wir mal die Karte haben?",
+      "ar": "هل يمكن أن نحصل على قائمة الطعام؟",
+      "fr": "Pourrions-nous avoir la carte, s'il vous plaît ?",
+      "debut_ms": 16992,
+      "fin_ms": 19680,
+      "phrase_id": "phrase_687"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Was empfehlen Sie denn?",
+      "ar": "ماذا تنصحون؟",
+      "fr": "Que nous conseillez-vous ?",
+      "debut_ms": 19680,
+      "fin_ms": 22032,
+      "phrase_id": "phrase_688"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich nehm das Tagesgericht.",
+      "ar": "سآخذ طبق اليوم.",
+      "fr": "Je prends le plat du jour.",
+      "debut_ms": 22032,
+      "fin_ms": 24552,
+      "phrase_id": "phrase_689"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ist das scharf?",
+      "ar": "هل هذا حار؟",
+      "fr": "C'est épicé ?",
+      "debut_ms": 24552,
+      "fin_ms": 26520,
+      "phrase_id": "phrase_690"
+    }
+  ]
+}

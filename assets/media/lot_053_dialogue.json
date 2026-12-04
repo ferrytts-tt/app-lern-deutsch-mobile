@@ -1,0 +1,99 @@
+{
+  "lot_id": 53,
+  "type": "dialogue",
+  "title_de": "Alltagsausdrücke",
+  "title_ar": "تعابير الحياة اليومية",
+  "title_fr": "Expressions du quotidien",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Oh, mein T-Shirt ist auf links!",
+      "ar": "قميصي مقلوب.",
+      "fr": "Mon t-shirt est à l'envers.",
+      "debut_ms": 0,
+      "fin_ms": 3048,
+      "phrase_id": "phrase_521"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Tut mir leid, ich muss auflegen, mein Bus kommt.",
+      "ar": "يجب أن أنهي المكالمة.",
+      "fr": "Je dois raccrocher.",
+      "debut_ms": 3048,
+      "fin_ms": 7464,
+      "phrase_id": "phrase_522"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Wandern ist nicht mein Ding, ich bleibe lieber zu Hause.",
+      "ar": "هذا ليس من اهتماماتي.",
+      "fr": "Ce n'est pas mon truc.",
+      "debut_ms": 7464,
+      "fin_ms": 11424,
+      "phrase_id": "phrase_523"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Das Gerücht ist völliger Blödsinn, glaub das nicht.",
+      "ar": "هذا هراء تماماً!",
+      "fr": "Une absurdité totale !",
+      "debut_ms": 11424,
+      "fin_ms": 15816,
+      "phrase_id": "phrase_524"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Noch eine Diskussion? Das führt zu nichts.",
+      "ar": "هذا لا يؤدي إلى شيء.",
+      "fr": "Ça ne mène à rien.",
+      "debut_ms": 15816,
+      "fin_ms": 20040,
+      "phrase_id": "phrase_525"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich bin noch nicht bereit für die Prüfung, ich brauche mehr Zeit.",
+      "ar": "لست مستعداً بعد.",
+      "fr": "Je ne suis pas encore prêt.",
+      "debut_ms": 20040,
+      "fin_ms": 24768,
+      "phrase_id": "phrase_526"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du bist 30 und spielst immer noch? Werd erwachsen!",
+      "ar": "انضج! كُن ناضجاً!",
+      "fr": "Grandis un peu !",
+      "debut_ms": 24768,
+      "fin_ms": 29760,
+      "phrase_id": "phrase_527"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Das ist ja merkwürdig, gestern ging das noch.",
+      "ar": "هذا غريب فعلاً.",
+      "fr": "C'est étrange.",
+      "debut_ms": 29760,
+      "fin_ms": 33744,
+      "phrase_id": "phrase_528"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Was führt dich hierher? Du wohnst doch in Köln.",
+      "ar": "ما الذي أتى بك إلى هنا؟",
+      "fr": "Qu'est-ce qui t'amène ici ?",
+      "debut_ms": 33744,
+      "fin_ms": 38160,
+      "phrase_id": "phrase_529"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Lass mich raten: Du hast verschlafen.",
+      "ar": "دعني أخمّن.",
+      "fr": "Laisse-moi deviner.",
+      "debut_ms": 38160,
+      "fin_ms": 41688,
+      "phrase_id": "phrase_530"
+    }
+  ]
+}

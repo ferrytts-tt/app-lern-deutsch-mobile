@@ -1,0 +1,99 @@
+{
+  "lot_id": 79,
+  "type": "dialogue",
+  "title_de": "Telefonate mit Freunden",
+  "title_ar": "مكالمات مع الأصدقاء",
+  "title_fr": "Appels entre amis",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Ich hör dich nicht.",
+      "ar": "لا أسمعك.",
+      "fr": "Je ne t'entends pas.",
+      "debut_ms": 0,
+      "fin_ms": 1992,
+      "phrase_id": "phrase_781"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Kannst du mich mal zurückrufen?",
+      "ar": "هل يمكنك أن تعاود الاتصال بي؟",
+      "fr": "Tu peux me rappeler ?",
+      "debut_ms": 1992,
+      "fin_ms": 4848,
+      "phrase_id": "phrase_782"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich hab versucht, dich anzurufen.",
+      "ar": "حاولت الاتصال بك.",
+      "fr": "J'ai essayé de t'appeler.",
+      "debut_ms": 4848,
+      "fin_ms": 7872,
+      "phrase_id": "phrase_783"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich hab kein Netz.",
+      "ar": "لا توجد تغطية.",
+      "fr": "Je n'ai pas de réseau.",
+      "debut_ms": 7872,
+      "fin_ms": 9936,
+      "phrase_id": "phrase_784"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Schick mir mal deine Nummer.",
+      "ar": "أرسل لي رقمك.",
+      "fr": "Envoie-moi ton numéro.",
+      "debut_ms": 9936,
+      "fin_ms": 12336,
+      "phrase_id": "phrase_785"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Meld dich, wenn du da bist.",
+      "ar": "أخبرني عندما تصل.",
+      "fr": "Préviens-moi quand tu es là.",
+      "debut_ms": 12336,
+      "fin_ms": 15360,
+      "phrase_id": "phrase_786"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Wo steckst du denn?",
+      "ar": "أين أنت الآن؟",
+      "fr": "T'es où, là ?",
+      "debut_ms": 15360,
+      "fin_ms": 17448,
+      "phrase_id": "phrase_787"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich wollt dir nur was erzählen.",
+      "ar": "أردت فقط أن أخبرك بشيء.",
+      "fr": "Je voulais juste te raconter un truc.",
+      "debut_ms": 17448,
+      "fin_ms": 20256,
+      "phrase_id": "phrase_788"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Schön, dass du da bist!",
+      "ar": "سعيد بقدومك.",
+      "fr": "Contente de te voir, merci d'être venu.",
+      "debut_ms": 20256,
+      "fin_ms": 22680,
+      "phrase_id": "phrase_789"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Mach's dir gemütlich.",
+      "ar": "اجعل نفسك مرتاحاً.",
+      "fr": "Fais comme chez toi.",
+      "debut_ms": 22680,
+      "fin_ms": 25104,
+      "phrase_id": "phrase_790"
+    }
+  ]
+}

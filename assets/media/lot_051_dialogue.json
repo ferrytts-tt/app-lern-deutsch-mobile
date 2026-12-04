@@ -1,0 +1,99 @@
+{
+  "lot_id": 51,
+  "type": "dialogue",
+  "title_de": "Redewendungen & Reaktionen",
+  "title_ar": "تعابير وردود فعل",
+  "title_fr": "Expressions & réactions",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Ein Picknick am See? Was für eine wundervolle Idee!",
+      "ar": "يا لها من فكرة رائعة!",
+      "fr": "Quelle merveilleuse idée !",
+      "debut_ms": 0,
+      "fin_ms": 4848,
+      "phrase_id": "phrase_501"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Entschuldigung, kennen wir uns? Ihr Gesicht kommt mir bekannt vor.",
+      "ar": "عذراً، هل نعرف بعضنا؟",
+      "fr": "Excusez-moi, on se connaît ?",
+      "debut_ms": 4848,
+      "fin_ms": 10728,
+      "phrase_id": "phrase_502"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Nimm nicht so viel Deko, weniger ist manchmal mehr.",
+      "ar": "القليل أحياناً أفضل من الكثير.",
+      "fr": "Parfois, moins c'est plus.",
+      "debut_ms": 10728,
+      "fin_ms": 14664,
+      "phrase_id": "phrase_503"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Jetzt ist Schluss mit lustig, ihr räumt sofort auf!",
+      "ar": "انتهى وقت المزاح الآن!",
+      "fr": "Fini de rigoler !",
+      "debut_ms": 14664,
+      "fin_ms": 19200,
+      "phrase_id": "phrase_504"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du siehst besorgt aus, ist alles in Ordnung?",
+      "ar": "تبدو قلقاً.",
+      "fr": "Tu as l'air soucieux.",
+      "debut_ms": 19200,
+      "fin_ms": 22896,
+      "phrase_id": "phrase_505"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Die beiden Firmen streiten sich, und die Konkurrenz profitiert: Wenn zwei sich streiten, freut sich der Dritte.",
+      "ar": "عندما يتشاجر اثنان يستفيد الثالث.",
+      "fr": "Quand deux se disputent, le troisième en profite.",
+      "debut_ms": 22896,
+      "fin_ms": 30696,
+      "phrase_id": "phrase_506"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du musst nicht kommen, fühl dich nicht verpflichtet.",
+      "ar": "لا تشعر بأنك مُجبَر.",
+      "fr": "Ne te sens pas obligé.",
+      "debut_ms": 30696,
+      "fin_ms": 34200,
+      "phrase_id": "phrase_507"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Hör auf mit dem Blödsinn und mach deine Hausaufgaben!",
+      "ar": "كفّ عن هذا الهراء!",
+      "fr": "Arrête tes bêtises !",
+      "debut_ms": 34200,
+      "fin_ms": 38544,
+      "phrase_id": "phrase_508"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Er lernt nach der Arbeit Deutsch: Wo ein Wille ist, da ist auch ein Weg.",
+      "ar": "حيثما وُجدت الإرادة وُجد الطريق.",
+      "fr": "Quand on veut, on peut.",
+      "debut_ms": 38544,
+      "fin_ms": 43440,
+      "phrase_id": "phrase_509"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Seit meiner Entscheidung bin ich mit mir selbst im Reinen.",
+      "ar": "أنا متصالح مع نفسي.",
+      "fr": "Je suis en paix avec moi-même.",
+      "debut_ms": 43440,
+      "fin_ms": 47736,
+      "phrase_id": "phrase_510"
+    }
+  ]
+}

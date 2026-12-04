@@ -1,0 +1,99 @@
+{
+  "lot_id": 78,
+  "type": "dialogue",
+  "title_de": "Liebe & Beziehung",
+  "title_ar": "الحب والعلاقة",
+  "title_fr": "Amour & relation",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Ich vermiss dich jetzt schon.",
+      "ar": "اشتقت إليك من الآن.",
+      "fr": "Tu me manques déjà.",
+      "debut_ms": 0,
+      "fin_ms": 2448,
+      "phrase_id": "phrase_771"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Wir müssen reden.",
+      "ar": "علينا أن نتحدث.",
+      "fr": "Il faut qu'on parle.",
+      "debut_ms": 2448,
+      "fin_ms": 4632,
+      "phrase_id": "phrase_772"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich brauch etwas Zeit zum Nachdenken.",
+      "ar": "أحتاج بعض الوقت للتفكير.",
+      "fr": "J'ai besoin d'un peu de temps pour réfléchir.",
+      "debut_ms": 4632,
+      "fin_ms": 7728,
+      "phrase_id": "phrase_773"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich will dich nicht verlieren.",
+      "ar": "لا أريد أن أخسرك.",
+      "fr": "Je ne veux pas te perdre.",
+      "debut_ms": 7728,
+      "fin_ms": 10320,
+      "phrase_id": "phrase_774"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Es liegt nicht an dir, sondern an mir.",
+      "ar": "المشكلة ليست فيك بل فيّ.",
+      "fr": "Ce n'est pas toi, c'est moi.",
+      "debut_ms": 10320,
+      "fin_ms": 13488,
+      "phrase_id": "phrase_775"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Wann sehn wir uns wieder?",
+      "ar": "متى نلتقي من جديد؟",
+      "fr": "On se revoit quand ?",
+      "debut_ms": 13488,
+      "fin_ms": 15936,
+      "phrase_id": "phrase_776"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich ruf dich später zurück.",
+      "ar": "سأتصل بك لاحقاً.",
+      "fr": "Je te rappelle plus tard.",
+      "debut_ms": 15936,
+      "fin_ms": 18384,
+      "phrase_id": "phrase_777"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Hast du grad Zeit?",
+      "ar": "هل لديك وقت الآن؟",
+      "fr": "T'as un moment ?",
+      "debut_ms": 18384,
+      "fin_ms": 20712,
+      "phrase_id": "phrase_778"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du bist ganz leise.",
+      "ar": "صوتك منخفض جداً.",
+      "fr": "On t'entend à peine.",
+      "debut_ms": 20712,
+      "fin_ms": 22896,
+      "phrase_id": "phrase_779"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Die Verbindung ist echt schlecht.",
+      "ar": "الاتصال سيئ.",
+      "fr": "La connexion est mauvaise.",
+      "debut_ms": 22896,
+      "fin_ms": 25728,
+      "phrase_id": "phrase_780"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "lot_id": 66,
+  "type": "dialogue",
+  "title_de": "Gewohnheiten & Geschick",
+  "title_ar": "العادات والمهارة",
+  "title_fr": "Habitudes & débrouillardise",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Du willst mir einen Bären aufbinden!",
+      "ar": "يخدع شخصاً بكذبة.",
+      "fr": "raconter des salades",
+      "debut_ms": 0,
+      "fin_ms": 3000,
+      "phrase_id": "phrase_651"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Am Wochenende wollen wir mal richtig auf den Putz hauen.",
+      "ar": "يحتفل بصخب.",
+      "fr": "faire la fête / en mettre plein la vue",
+      "debut_ms": 3000,
+      "fin_ms": 7224,
+      "phrase_id": "phrase_652"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Nach einem Jahr Büro brauche ich einen Tapetenwechsel.",
+      "ar": "أحتاج تغيير الجو.",
+      "fr": "J'ai besoin de changer d'air.",
+      "debut_ms": 7224,
+      "fin_ms": 11064,
+      "phrase_id": "phrase_653"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "So schlagen wir zwei Fliegen mit einer Klappe.",
+      "ar": "ضرب عصفورين بحجر.",
+      "fr": "faire d'une pierre deux coups",
+      "debut_ms": 11064,
+      "fin_ms": 14496,
+      "phrase_id": "phrase_654"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Sie schüttelt jede Präsentation aus dem Ärmel.",
+      "ar": "يفعل الشيء بسهولة وبلا تحضير.",
+      "fr": "faire quelque chose au pied levé",
+      "debut_ms": 14496,
+      "fin_ms": 17880,
+      "phrase_id": "phrase_655"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Wie der Vater, so der Sohn: Der Apfel fällt nicht weit vom Stamm.",
+      "ar": "الابن سر أبيه.",
+      "fr": "Tel père, tel fils.",
+      "debut_ms": 17880,
+      "fin_ms": 23280,
+      "phrase_id": "phrase_656"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Jeder Euro zählt, Kleinvieh macht auch Mist.",
+      "ar": "القليل مع القليل يصنع الكثير.",
+      "fr": "Les petits ruisseaux font les grandes rivières.",
+      "debut_ms": 23280,
+      "fin_ms": 26712,
+      "phrase_id": "phrase_657"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Fehler passieren: Wo gehobelt wird, fallen Späne.",
+      "ar": "لا عمل بلا أخطاء.",
+      "fr": "On ne fait pas d'omelette sans casser des œufs.",
+      "debut_ms": 26712,
+      "fin_ms": 31440,
+      "phrase_id": "phrase_658"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Die beiden sind beste Freunde: Gleich und gleich gesellt sich gern.",
+      "ar": "الطيور على أشكالها تقع.",
+      "fr": "Qui se ressemble s'assemble.",
+      "debut_ms": 31440,
+      "fin_ms": 36192,
+      "phrase_id": "phrase_659"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Mit Speck fängt man Mäuse: Ein kleines Geschenk wirkt Wunder.",
+      "ar": "بالطُعم تُصاد الفئران.",
+      "fr": "On attrape les mouches avec du miel.",
+      "debut_ms": 36192,
+      "fin_ms": 41088,
+      "phrase_id": "phrase_660"
+    }
+  ]
+}

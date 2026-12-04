@@ -1,0 +1,99 @@
+{
+  "lot_id": 61,
+  "type": "dialogue",
+  "title_de": "Laune & Pläne",
+  "title_ar": "المزاج والخطط",
+  "title_fr": "Humeur & projets",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Neue Wohnung und neuer Job? Läuft bei dir!",
+      "ar": "أنت في أفضل حال!",
+      "fr": "Tu assures !",
+      "debut_ms": 0,
+      "fin_ms": 4440,
+      "phrase_id": "phrase_601"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Das ist mir zu riskant, ich bin raus.",
+      "ar": "أنا خارج الموضوع.",
+      "fr": "Je me retire.",
+      "debut_ms": 4440,
+      "fin_ms": 8184,
+      "phrase_id": "phrase_602"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Keine Sorge, ich bin am Ball.",
+      "ar": "أنا متابع الأمر.",
+      "fr": "Je gère, je suis dessus.",
+      "debut_ms": 8184,
+      "fin_ms": 10896,
+      "phrase_id": "phrase_603"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Bleib am Ball, du schaffst das.",
+      "ar": "واصل ولا تستسلم!",
+      "fr": "Ne lâche pas !",
+      "debut_ms": 10896,
+      "fin_ms": 13920,
+      "phrase_id": "phrase_604"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Heute bin ich richtig gut drauf.",
+      "ar": "مزاجي جيد.",
+      "fr": "Je suis de bonne humeur.",
+      "debut_ms": 13920,
+      "fin_ms": 16656,
+      "phrase_id": "phrase_605"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Lass mich, ich bin heute schlecht drauf.",
+      "ar": "مزاجي سيئ.",
+      "fr": "Je suis de mauvaise humeur.",
+      "debut_ms": 16656,
+      "fin_ms": 20208,
+      "phrase_id": "phrase_606"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich bin drauf und dran, den Job zu kündigen.",
+      "ar": "أوشك أن أفعل ذلك.",
+      "fr": "Je suis sur le point de le faire.",
+      "debut_ms": 20208,
+      "fin_ms": 23760,
+      "phrase_id": "phrase_607"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Tut mir leid, ich bin auf dem Sprung.",
+      "ar": "أنا على وشك المغادرة.",
+      "fr": "Je suis sur le départ.",
+      "debut_ms": 23760,
+      "fin_ms": 27072,
+      "phrase_id": "phrase_608"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Heute habe ich einen Hänger, alles ist zäh.",
+      "ar": "أمرّ بفترة خمول.",
+      "fr": "J'ai un coup de mou.",
+      "debut_ms": 27072,
+      "fin_ms": 30552,
+      "phrase_id": "phrase_609"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Nach der Party habe ich einen Filmriss.",
+      "ar": "لا أتذكر شيئاً.",
+      "fr": "J'ai un trou noir.",
+      "debut_ms": 30552,
+      "fin_ms": 34056,
+      "phrase_id": "phrase_610"
+    }
+  ]
+}

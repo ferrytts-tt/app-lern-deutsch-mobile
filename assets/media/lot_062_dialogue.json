@@ -1,0 +1,99 @@
+{
+  "lot_id": 62,
+  "type": "dialogue",
+  "title_de": "Gefühle & Alltag",
+  "title_ar": "المشاعر والحياة اليومية",
+  "title_fr": "Émotions & quotidien",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Dieses Lied ist ein Ohrwurm.",
+      "ar": "أغنية عالقة في رأسي.",
+      "fr": "J'ai une chanson dans la tête.",
+      "debut_ms": 0,
+      "fin_ms": 2568,
+      "phrase_id": "phrase_611"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Mitten in der Nacht habe ich Heißhunger auf Schokolade.",
+      "ar": "أشتهي الشوكولاتة بشدة.",
+      "fr": "J'ai une envie irrésistible de chocolat.",
+      "debut_ms": 2568,
+      "fin_ms": 6792,
+      "phrase_id": "phrase_612"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Bei dem Lied bekomme ich Gänsehaut.",
+      "ar": "جلدي يقشعر.",
+      "fr": "J'ai la chair de poule.",
+      "debut_ms": 6792,
+      "fin_ms": 9624,
+      "phrase_id": "phrase_613"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Vor dem Auftritt habe ich Lampenfieber.",
+      "ar": "أشعر بالرهبة قبل الظهور.",
+      "fr": "J'ai le trac.",
+      "debut_ms": 9624,
+      "fin_ms": 13080,
+      "phrase_id": "phrase_614"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich kann nicht sitzen, ich habe Hummeln im Hintern.",
+      "ar": "لا أستطيع الجلوس.",
+      "fr": "Je ne tiens pas en place.",
+      "debut_ms": 13080,
+      "fin_ms": 16656,
+      "phrase_id": "phrase_615"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Der Termin ist mir durch die Lappen gegangen.",
+      "ar": "فاتني هذا.",
+      "fr": "Ça m'a échappé.",
+      "debut_ms": 16656,
+      "fin_ms": 20256,
+      "phrase_id": "phrase_616"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Die Prüfung ist bestanden, ich bin aus dem Schneider.",
+      "ar": "نجوت من الخطر.",
+      "fr": "Je suis tiré d'affaire.",
+      "debut_ms": 20256,
+      "fin_ms": 23880,
+      "phrase_id": "phrase_617"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Sein Kommentar war ein Wink mit dem Zaunpfahl.",
+      "ar": "كان ذلك تلميحاً واضحاً.",
+      "fr": "C'était un indice gros comme une maison.",
+      "debut_ms": 23880,
+      "fin_ms": 27744,
+      "phrase_id": "phrase_618"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Genau so ist es, du hast den Nagel auf den Kopf getroffen.",
+      "ar": "أصبت كبد الحقيقة.",
+      "fr": "Tu as mis le doigt dessus.",
+      "debut_ms": 27744,
+      "fin_ms": 31992,
+      "phrase_id": "phrase_619"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Mit deiner Hilfe hast du mir einen Bärendienst erwiesen.",
+      "ar": "لقد أضررتني وأنت تظن أنك تساعدني.",
+      "fr": "Tu m'as rendu un mauvais service.",
+      "debut_ms": 31992,
+      "fin_ms": 36192,
+      "phrase_id": "phrase_620"
+    }
+  ]
+}

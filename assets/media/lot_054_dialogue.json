@@ -1,0 +1,99 @@
+{
+  "lot_id": 54,
+  "type": "dialogue",
+  "title_de": "Klartext im Alltag",
+  "title_ar": "الكلام الصريح في الحياة اليومية",
+  "title_fr": "Parler franc au quotidien",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Gleich beginnt das Spiel: Jetzt wird's ernst!",
+      "ar": "الآن يصبح الأمر جدياً.",
+      "fr": "Maintenant, ça devient sérieux.",
+      "debut_ms": 0,
+      "fin_ms": 3456,
+      "phrase_id": "phrase_531"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Woher weißt du das? Das habe ich niemandem erzählt.",
+      "ar": "من أين تعرف ذلك؟",
+      "fr": "Comment tu sais ça ?",
+      "debut_ms": 3456,
+      "fin_ms": 8664,
+      "phrase_id": "phrase_532"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich bin besorgt, weil er nicht antwortet.",
+      "ar": "أنا قلق.",
+      "fr": "Je suis inquiet.",
+      "debut_ms": 8664,
+      "fin_ms": 11952,
+      "phrase_id": "phrase_533"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Über das Thema Handyverbot scheiden sich die Geister.",
+      "ar": "هنا تختلف الآراء.",
+      "fr": "Là, les avis divergent.",
+      "debut_ms": 11952,
+      "fin_ms": 16080,
+      "phrase_id": "phrase_534"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich war noch nie krank, klopf auf Holz!",
+      "ar": "دُقّ على الخشب! (بلا حسد)",
+      "fr": "Touche du bois !",
+      "debut_ms": 16080,
+      "fin_ms": 19416,
+      "phrase_id": "phrase_535"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Der Bus ist weg? Na ja, egal, scheiß drauf, wir laufen.",
+      "ar": "طيب، عادي، ما يهمّني!",
+      "fr": "Bon, tant pis, on s'en fiche.",
+      "debut_ms": 19416,
+      "fin_ms": 25824,
+      "phrase_id": "phrase_536"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Egal was ich koche, man kann es dir nicht recht machen.",
+      "ar": "لا شيء يرضيك أبداً!",
+      "fr": "On ne peut jamais te satisfaire.",
+      "debut_ms": 25824,
+      "fin_ms": 29616,
+      "phrase_id": "phrase_537"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Mein Gehalt? Das geht dich einen Scheiß an!",
+      "ar": "لا تتدخل فيما لا يخصّك!",
+      "fr": "Ça ne te regarde pas du tout !",
+      "debut_ms": 29616,
+      "fin_ms": 34056,
+      "phrase_id": "phrase_538"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Das Verhalten ist absolut inakzeptabel.",
+      "ar": "هذا مرفوض تماماً.",
+      "fr": "C'est absolument inacceptable.",
+      "debut_ms": 34056,
+      "fin_ms": 37296,
+      "phrase_id": "phrase_539"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Seit dem Umzug haben sich die Dinge verändert.",
+      "ar": "الأمور تغيّرت.",
+      "fr": "Les choses ont changé.",
+      "debut_ms": 37296,
+      "fin_ms": 41136,
+      "phrase_id": "phrase_540"
+    }
+  ]
+}

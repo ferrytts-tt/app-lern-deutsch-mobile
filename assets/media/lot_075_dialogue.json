@@ -1,0 +1,99 @@
+{
+  "lot_id": 75,
+  "type": "dialogue",
+  "title_de": "Auf dem Markt",
+  "title_ar": "في السوق",
+  "title_fr": "Au marché",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Ist das ganz frisch?",
+      "ar": "هل هذا طازج؟",
+      "fr": "C'est frais ?",
+      "debut_ms": 0,
+      "fin_ms": 2136,
+      "phrase_id": "phrase_741"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Haben Sie das auch in Bio?",
+      "ar": "هل لديكم هذا عضوياً أيضاً؟",
+      "fr": "Vous l'avez aussi en bio ?",
+      "debut_ms": 2136,
+      "fin_ms": 4824,
+      "phrase_id": "phrase_742"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Kann ich mal probieren?",
+      "ar": "هل يمكنني أن أتذوق؟",
+      "fr": "Je peux goûter ?",
+      "debut_ms": 4824,
+      "fin_ms": 7032,
+      "phrase_id": "phrase_743"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Das ist mir 'n bisschen zu teuer.",
+      "ar": "هذا غالٍ قليلاً بالنسبة لي.",
+      "fr": "C'est un peu trop cher pour moi.",
+      "debut_ms": 7032,
+      "fin_ms": 10008,
+      "phrase_id": "phrase_744"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Haben Sie auch was Günstigeres?",
+      "ar": "هل لديكم شيء أرخص؟",
+      "fr": "Vous avez quelque chose de moins cher ?",
+      "debut_ms": 10008,
+      "fin_ms": 12816,
+      "phrase_id": "phrase_745"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Was ist heute im Angebot?",
+      "ar": "ماذا يوجد في العروض اليوم؟",
+      "fr": "Qu'est-ce qui est en promotion aujourd'hui ?",
+      "debut_ms": 12816,
+      "fin_ms": 15720,
+      "phrase_id": "phrase_746"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Haben Sie Wechselgeld?",
+      "ar": "هل لديكم فكة؟",
+      "fr": "Vous avez de la monnaie ?",
+      "debut_ms": 15720,
+      "fin_ms": 18024,
+      "phrase_id": "phrase_747"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Brauchen Sie 'ne Tüte?",
+      "ar": "هل تحتاج كيساً؟",
+      "fr": "Vous voulez un sac ?",
+      "debut_ms": 18024,
+      "fin_ms": 20352,
+      "phrase_id": "phrase_748"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Das seh ich anders.",
+      "ar": "أنا أرى ذلك بشكل مختلف.",
+      "fr": "Je vois ça autrement.",
+      "debut_ms": 20352,
+      "fin_ms": 22368,
+      "phrase_id": "phrase_749"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Lass mich mal ausreden!",
+      "ar": "دعني أُنهي كلامي!",
+      "fr": "Laisse-moi finir !",
+      "debut_ms": 22368,
+      "fin_ms": 24792,
+      "phrase_id": "phrase_750"
+    }
+  ]
+}

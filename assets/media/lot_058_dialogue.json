@@ -1,0 +1,99 @@
+{
+  "lot_id": 58,
+  "type": "dialogue",
+  "title_de": "Jetzt reicht's!",
+  "title_ar": "لقد طفح الكيل!",
+  "title_fr": "Ça suffit maintenant !",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Heute mache ich blau und bleibe im Bett.",
+      "ar": "أتغيّب عن العمل بدون عذر.",
+      "fr": "Je sèche le travail.",
+      "debut_ms": 0,
+      "fin_ms": 3096,
+      "phrase_id": "phrase_571"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Mein Handy ist im Eimer, ich brauche ein neues.",
+      "ar": "هاتفي خرب.",
+      "fr": "Mon téléphone est foutu.",
+      "debut_ms": 3096,
+      "fin_ms": 7536,
+      "phrase_id": "phrase_572"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du hast die Prüfung geschafft? Ich glaub, mein Schwein pfeift!",
+      "ar": "لا أصدق ما أسمعه!",
+      "fr": "Je n'en crois pas mes yeux !",
+      "debut_ms": 7536,
+      "fin_ms": 12912,
+      "phrase_id": "phrase_573"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Mir reicht's, ich gehe jetzt!",
+      "ar": "لقد طفح الكيل! يكفي!",
+      "fr": "J'en ai assez !",
+      "debut_ms": 12912,
+      "fin_ms": 16008,
+      "phrase_id": "phrase_574"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Jetzt reicht's aber, hört sofort auf!",
+      "ar": "هذا يكفي الآن!",
+      "fr": "Ça suffit maintenant !",
+      "debut_ms": 16008,
+      "fin_ms": 19320,
+      "phrase_id": "phrase_575"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich habe die Schnauze voll von dem Lärm.",
+      "ar": "زهقت تماماً.",
+      "fr": "J'en ai plein le dos.",
+      "debut_ms": 19320,
+      "fin_ms": 22728,
+      "phrase_id": "phrase_576"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Vor der Prüfung habe ich die Hosen voll.",
+      "ar": "أنا خائف جداً.",
+      "fr": "J'ai la trouille.",
+      "debut_ms": 22728,
+      "fin_ms": 25728,
+      "phrase_id": "phrase_577"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Bei dem Lärm könnte ich aus der Haut fahren.",
+      "ar": "أكاد أفقد أعصابي.",
+      "fr": "Je pourrais sortir de mes gonds.",
+      "debut_ms": 25728,
+      "fin_ms": 29448,
+      "phrase_id": "phrase_578"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Jetzt wird es mir zu bunt, ich gehe.",
+      "ar": "هذا أكثر مما أحتمل.",
+      "fr": "C'en est trop.",
+      "debut_ms": 29448,
+      "fin_ms": 32472,
+      "phrase_id": "phrase_579"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Was die anderen sagen, ist mir schnuppe.",
+      "ar": "هذا لا يهمني إطلاقاً.",
+      "fr": "Ça m'est complètement égal.",
+      "debut_ms": 32472,
+      "fin_ms": 36000,
+      "phrase_id": "phrase_580"
+    }
+  ]
+}

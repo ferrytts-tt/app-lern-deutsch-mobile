@@ -1,0 +1,99 @@
+{
+  "lot_id": 71,
+  "type": "dialogue",
+  "title_de": "Im Büro & Fristen",
+  "title_ar": "في المكتب والمواعيد النهائية",
+  "title_fr": "Au bureau & délais",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Ich muss mich heute leider krankmelden.",
+      "ar": "يجب أن أبلغ عن مرضي اليوم.",
+      "fr": "Je dois prévenir que je suis malade aujourd'hui.",
+      "debut_ms": 0,
+      "fin_ms": 2928,
+      "phrase_id": "phrase_701"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich nehm morgen 'nen Tag frei.",
+      "ar": "سآخذ يوم إجازة غداً.",
+      "fr": "Je prends un jour de congé demain.",
+      "debut_ms": 2928,
+      "fin_ms": 6120,
+      "phrase_id": "phrase_702"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich mach heute Überstunden.",
+      "ar": "سأعمل ساعات إضافية اليوم.",
+      "fr": "Je fais des heures supplémentaires aujourd'hui.",
+      "debut_ms": 6120,
+      "fin_ms": 8568,
+      "phrase_id": "phrase_703"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Der Chef hat mal wieder schlechte Laune.",
+      "ar": "المدير في مزاج سيئ.",
+      "fr": "Le chef est de mauvaise humeur.",
+      "debut_ms": 8568,
+      "fin_ms": 11808,
+      "phrase_id": "phrase_704"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Das Projekt hängt total hinterher.",
+      "ar": "المشروع متأخر.",
+      "fr": "Le projet a du retard.",
+      "debut_ms": 11808,
+      "fin_ms": 14784,
+      "phrase_id": "phrase_705"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Wir müssen die Deadline halten.",
+      "ar": "علينا احترام الموعد النهائي.",
+      "fr": "Nous devons respecter le délai.",
+      "debut_ms": 14784,
+      "fin_ms": 17808,
+      "phrase_id": "phrase_706"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich schick dir die Unterlagen später.",
+      "ar": "سأرسل لك الوثائق لاحقاً.",
+      "fr": "Je t'envoie les documents plus tard.",
+      "debut_ms": 17808,
+      "fin_ms": 20664,
+      "phrase_id": "phrase_707"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Kannst du mich morgen vertreten?",
+      "ar": "هل يمكنك أن تحل محلي غداً؟",
+      "fr": "Tu peux me remplacer demain ?",
+      "debut_ms": 20664,
+      "fin_ms": 23400,
+      "phrase_id": "phrase_708"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich bin heute im Außendienst.",
+      "ar": "أنا اليوم في عمل ميداني.",
+      "fr": "Je suis sur le terrain aujourd'hui.",
+      "debut_ms": 23400,
+      "fin_ms": 25944,
+      "phrase_id": "phrase_709"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich hab nächste Woche ein Vorstellungsgespräch.",
+      "ar": "عندي مقابلة عمل الأسبوع القادم.",
+      "fr": "J'ai un entretien d'embauche la semaine prochaine.",
+      "debut_ms": 25944,
+      "fin_ms": 29856,
+      "phrase_id": "phrase_710"
+    }
+  ]
+}

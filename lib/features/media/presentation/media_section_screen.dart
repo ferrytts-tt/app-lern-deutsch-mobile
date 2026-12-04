@@ -44,7 +44,8 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
   Map<String, bool> _playedStatus = {};
   String _selectedFilter = 'all'; // 'all', 'unlocked', 'ready'
 
-  static const int totalLotsCount = 30;
+  int get totalLotsCount =>
+      _allPhrases.isEmpty ? 30 : (_allPhrases.length / 10).ceil();
 
   @override
   void initState() {
@@ -427,7 +428,7 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
         children: [
           _buildFilterChip(
             id: 'all',
-            label: 'Tous les 30 lots',
+            label: 'Tous les $totalLotsCount lots',
             count: totalLotsCount,
             isSelected: _selectedFilter == 'all',
             isDark: isDark,

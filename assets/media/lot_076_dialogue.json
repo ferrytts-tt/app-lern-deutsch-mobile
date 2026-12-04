@@ -1,0 +1,99 @@
+{
+  "lot_id": 76,
+  "type": "dialogue",
+  "title_de": "Preise & Diskussionen",
+  "title_ar": "الأسعار والنقاشات",
+  "title_fr": "Prix & débats",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Du verdrehst mir die Worte im Mund!",
+      "ar": "أنت تحرّف كلامي.",
+      "fr": "Tu déformes mes propos.",
+      "debut_ms": 0,
+      "fin_ms": 2832,
+      "phrase_id": "phrase_751"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Das ist nicht der Punkt.",
+      "ar": "هذه ليست النقطة.",
+      "fr": "Ce n'est pas la question.",
+      "debut_ms": 2832,
+      "fin_ms": 5400,
+      "phrase_id": "phrase_752"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Damit hast du mich überzeugt.",
+      "ar": "بهذا أقنعتني.",
+      "fr": "Là, tu m'as convaincu.",
+      "debut_ms": 5400,
+      "fin_ms": 8064,
+      "phrase_id": "phrase_753"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Das ist ein guter Punkt.",
+      "ar": "هذه نقطة جيدة.",
+      "fr": "C'est un bon point.",
+      "debut_ms": 8064,
+      "fin_ms": 10656,
+      "phrase_id": "phrase_754"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Das kann man so nicht sagen.",
+      "ar": "لا يمكن قول ذلك هكذا.",
+      "fr": "On ne peut pas dire ça comme ça.",
+      "debut_ms": 10656,
+      "fin_ms": 13152,
+      "phrase_id": "phrase_755"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Jetzt mal ehrlich.",
+      "ar": "بصراحة الآن.",
+      "fr": "Soyons honnêtes.",
+      "debut_ms": 13152,
+      "fin_ms": 15408,
+      "phrase_id": "phrase_756"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Sei mal realistisch.",
+      "ar": "لنكن واقعيين.",
+      "fr": "Soyons réalistes.",
+      "debut_ms": 15408,
+      "fin_ms": 17568,
+      "phrase_id": "phrase_757"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Lass uns das mal sachlich diskutieren.",
+      "ar": "لنناقش هذا بموضوعية.",
+      "fr": "Discutons-en calmement et sur le fond.",
+      "debut_ms": 17568,
+      "fin_ms": 20808,
+      "phrase_id": "phrase_758"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Wir drehen uns im Kreis.",
+      "ar": "نحن ندور في حلقة مفرغة.",
+      "fr": "On tourne en rond.",
+      "debut_ms": 20808,
+      "fin_ms": 23208,
+      "phrase_id": "phrase_759"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Da kommen wir auf keinen gemeinsamen Nenner.",
+      "ar": "لن نصل إلى قاسم مشترك.",
+      "fr": "On n'arrive pas à s'entendre.",
+      "debut_ms": 23208,
+      "fin_ms": 26616,
+      "phrase_id": "phrase_760"
+    }
+  ]
+}

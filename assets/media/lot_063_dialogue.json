@@ -1,0 +1,99 @@
+{
+  "lot_id": 63,
+  "type": "dialogue",
+  "title_de": "Anspielungen & Menschen",
+  "title_ar": "التلميحات والعلاقات",
+  "title_fr": "Sous-entendus & relations",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Seit dem Streit bin ich Luft für ihn.",
+      "ar": "هو يتجاهلني تماماً.",
+      "fr": "Il m'ignore complètement.",
+      "debut_ms": 0,
+      "fin_ms": 2928,
+      "phrase_id": "phrase_621"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Nichts für ungut, ich wollte dich nicht stören.",
+      "ar": "بلا مؤاخذة.",
+      "fr": "Sans rancune.",
+      "debut_ms": 2928,
+      "fin_ms": 6768,
+      "phrase_id": "phrase_622"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Bus oder Bahn? Das ist gehupft wie gesprungen.",
+      "ar": "هذا سيان.",
+      "fr": "C'est du pareil au même.",
+      "debut_ms": 6768,
+      "fin_ms": 11280,
+      "phrase_id": "phrase_623"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Jeden Tag Kaffee kaufen geht ins Geld.",
+      "ar": "هذا يكلّف كثيراً على المدى الطويل.",
+      "fr": "Ça finit par coûter cher.",
+      "debut_ms": 11280,
+      "fin_ms": 14904,
+      "phrase_id": "phrase_624"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Kritik macht ihm nichts aus, er hat ein dickes Fell.",
+      "ar": "جلده سميك.",
+      "fr": "Il a la peau dure.",
+      "debut_ms": 14904,
+      "fin_ms": 18648,
+      "phrase_id": "phrase_625"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Meine Tochter hat einen Narren an dem Hund gefressen.",
+      "ar": "أنا مولع به جداً.",
+      "fr": "Je suis dingue de lui.",
+      "debut_ms": 18648,
+      "fin_ms": 22728,
+      "phrase_id": "phrase_626"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Beim Thema Umwelt bin ich ganz bei dir.",
+      "ar": "أنا معك تماماً في هذا.",
+      "fr": "Je suis tout à fait d'accord.",
+      "debut_ms": 22728,
+      "fin_ms": 25968,
+      "phrase_id": "phrase_627"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Dein Argument ist nicht von der Hand zu weisen.",
+      "ar": "لا يمكن تجاهل هذا.",
+      "fr": "On ne peut pas l'écarter.",
+      "debut_ms": 25968,
+      "fin_ms": 29880,
+      "phrase_id": "phrase_628"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Fünf Stunden Wartezeit? Das ist doch kein Zustand!",
+      "ar": "هذا وضع غير مقبول!",
+      "fr": "Ce n'est pas acceptable !",
+      "debut_ms": 29880,
+      "fin_ms": 34728,
+      "phrase_id": "phrase_629"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Mahlzeit! Mahlzeit!",
+      "ar": "مرحباً (وقت الغداء).",
+      "fr": "Bon appétit / bonjour (à l'heure du déjeuner).",
+      "debut_ms": 34728,
+      "fin_ms": 38256,
+      "phrase_id": "phrase_630"
+    }
+  ]
+}

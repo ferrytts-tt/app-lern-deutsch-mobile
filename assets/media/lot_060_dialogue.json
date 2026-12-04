@@ -1,0 +1,99 @@
+{
+  "lot_id": 60,
+  "type": "dialogue",
+  "title_de": "Fehler & Absagen",
+  "title_ar": "أخطاء ورفض",
+  "title_fr": "Erreurs & refus",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Nach der Erklärung habe ich endlich den Durchblick.",
+      "ar": "فهمت كل شيء الآن.",
+      "fr": "Je comprends tout maintenant.",
+      "debut_ms": 0,
+      "fin_ms": 3480,
+      "phrase_id": "phrase_591"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich habe Mist gebaut und den Termin vergessen.",
+      "ar": "ارتكبت خطأ.",
+      "fr": "J'ai fait une bêtise.",
+      "debut_ms": 3480,
+      "fin_ms": 7776,
+      "phrase_id": "phrase_592"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Die Idee war ein Schuss in den Ofen.",
+      "ar": "كان هذا فاشلاً.",
+      "fr": "Ça a été un flop.",
+      "debut_ms": 7776,
+      "fin_ms": 10608,
+      "phrase_id": "phrase_593"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Die ganze Mühe war ein Schlag ins Wasser.",
+      "ar": "كان هذا بلا فائدة.",
+      "fr": "Ça n'a servi à rien.",
+      "debut_ms": 10608,
+      "fin_ms": 13992,
+      "phrase_id": "phrase_594"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Der Kauf war ein Griff ins Klo.",
+      "ar": "كان اختياراً سيئاً جداً.",
+      "fr": "C'était un très mauvais choix.",
+      "debut_ms": 13992,
+      "fin_ms": 16608,
+      "phrase_id": "phrase_595"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Das Projekt kannst du knicken.",
+      "ar": "انسَ الأمر.",
+      "fr": "Oublie ça, ça ne vaut rien.",
+      "debut_ms": 16608,
+      "fin_ms": 19536,
+      "phrase_id": "phrase_596"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Eine Gehaltserhöhung kannst du dir abschminken.",
+      "ar": "انسَ هذا الحلم.",
+      "fr": "Tu peux faire une croix dessus.",
+      "debut_ms": 19536,
+      "fin_ms": 23040,
+      "phrase_id": "phrase_597"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Deine Ausrede zieht bei mir nicht.",
+      "ar": "هذا لا ينطلي عليّ.",
+      "fr": "Ça ne marche pas avec moi.",
+      "debut_ms": 23040,
+      "fin_ms": 26232,
+      "phrase_id": "phrase_598"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ist das okay so? Ja, das passt schon.",
+      "ar": "لا بأس، هذا مناسب.",
+      "fr": "Ça ira, c'est bon.",
+      "debut_ms": 26232,
+      "fin_ms": 30600,
+      "phrase_id": "phrase_599"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Morgen um acht? Geht klar!",
+      "ar": "حسناً، اتفقنا!",
+      "fr": "C'est bon, ça marche !",
+      "debut_ms": 30600,
+      "fin_ms": 34440,
+      "phrase_id": "phrase_600"
+    }
+  ]
+}

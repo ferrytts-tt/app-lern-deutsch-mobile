@@ -1,0 +1,99 @@
+{
+  "lot_id": 72,
+  "type": "dialogue",
+  "title_de": "Arbeit & im Stadion",
+  "title_ar": "العمل وفي الملعب",
+  "title_fr": "Travail & au stade",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Mir wurde gekündigt.",
+      "ar": "تم فصلي من العمل.",
+      "fr": "J'ai été licencié.",
+      "debut_ms": 0,
+      "fin_ms": 2280,
+      "phrase_id": "phrase_711"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich wollte mich nur kurz melden.",
+      "ar": "أردت فقط أن أتواصل معك قليلاً.",
+      "fr": "Je voulais juste donner de mes nouvelles.",
+      "debut_ms": 2280,
+      "fin_ms": 5208,
+      "phrase_id": "phrase_712"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Für wen bist du?",
+      "ar": "أي فريق تشجع؟",
+      "fr": "Tu supportes quelle équipe ?",
+      "debut_ms": 5208,
+      "fin_ms": 7272,
+      "phrase_id": "phrase_713"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Wer spielt heute gegen wen?",
+      "ar": "من يلعب ضد من اليوم؟",
+      "fr": "Qui joue contre qui aujourd'hui ?",
+      "debut_ms": 7272,
+      "fin_ms": 10176,
+      "phrase_id": "phrase_714"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Es steht null zu null.",
+      "ar": "المباراة بالتعادل صفر لصفر.",
+      "fr": "Le score est de zéro à zéro.",
+      "debut_ms": 10176,
+      "fin_ms": 12360,
+      "phrase_id": "phrase_715"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Tooor!",
+      "ar": "هدف!",
+      "fr": "But !",
+      "debut_ms": 12360,
+      "fin_ms": 14232,
+      "phrase_id": "phrase_716"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Das war doch Abseits!",
+      "ar": "كان هذا تسللاً!",
+      "fr": "C'était hors-jeu !",
+      "debut_ms": 14232,
+      "fin_ms": 16392,
+      "phrase_id": "phrase_717"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Das war doch ein klarer Elfmeter!",
+      "ar": "كان هذا ضربة جزاء واضحة!",
+      "fr": "C'était un penalty évident !",
+      "debut_ms": 16392,
+      "fin_ms": 19608,
+      "phrase_id": "phrase_718"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Der Schiri hat gepfiffen.",
+      "ar": "الحكم أطلق الصافرة.",
+      "fr": "L'arbitre a sifflé.",
+      "debut_ms": 19608,
+      "fin_ms": 21984,
+      "phrase_id": "phrase_719"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Hoffentlich gewinnen wir heute!",
+      "ar": "أتمنى أن نفوز اليوم.",
+      "fr": "Pourvu qu'on gagne aujourd'hui !",
+      "debut_ms": 21984,
+      "fin_ms": 24888,
+      "phrase_id": "phrase_720"
+    }
+  ]
+}

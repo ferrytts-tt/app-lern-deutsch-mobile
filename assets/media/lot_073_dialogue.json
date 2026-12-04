@@ -1,0 +1,99 @@
+{
+  "lot_id": 73,
+  "type": "dialogue",
+  "title_de": "Fußball & am Schalter",
+  "title_ar": "كرة القدم وفي شباك التذاكر",
+  "title_fr": "Football & au guichet",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Es geht in die Verlängerung.",
+      "ar": "المباراة ستذهب إلى وقت إضافي.",
+      "fr": "Le match va en prolongation.",
+      "debut_ms": 0,
+      "fin_ms": 2376,
+      "phrase_id": "phrase_721"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Was für ein Traumtor!",
+      "ar": "كان هذا هدفاً رائعاً!",
+      "fr": "Quel but magnifique !",
+      "debut_ms": 2376,
+      "fin_ms": 4728,
+      "phrase_id": "phrase_722"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Die Stimmung hier ist der Wahnsinn!",
+      "ar": "الأجواء في الملعب رائعة.",
+      "fr": "L'ambiance au stade est super.",
+      "debut_ms": 4728,
+      "fin_ms": 7464,
+      "phrase_id": "phrase_723"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Auf geht's, Jungs!",
+      "ar": "هيا يا شباب!",
+      "fr": "Allez, les gars !",
+      "debut_ms": 7464,
+      "fin_ms": 10080,
+      "phrase_id": "phrase_724"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Einmal hin und zurück, bitte.",
+      "ar": "ذهاب وإياب من فضلك.",
+      "fr": "Un aller-retour, s'il vous plaît.",
+      "debut_ms": 10080,
+      "fin_ms": 13032,
+      "phrase_id": "phrase_725"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Hat der Zug Verspätung?",
+      "ar": "هل القطار متأخر؟",
+      "fr": "Le train a du retard ?",
+      "debut_ms": 13032,
+      "fin_ms": 15576,
+      "phrase_id": "phrase_726"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Von welchem Gleis fährt der?",
+      "ar": "من أي رصيف يغادر؟",
+      "fr": "De quel quai part-il ?",
+      "debut_ms": 15576,
+      "fin_ms": 18288,
+      "phrase_id": "phrase_727"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Gibt's 'ne Ermäßigung für Studenten?",
+      "ar": "هل يوجد تخفيض للطلاب؟",
+      "fr": "Y a-t-il une réduction pour les étudiants ?",
+      "debut_ms": 18288,
+      "fin_ms": 21576,
+      "phrase_id": "phrase_728"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich möchte ein Paket abholen.",
+      "ar": "أريد استلام طرد.",
+      "fr": "Je voudrais retirer un colis.",
+      "debut_ms": 21576,
+      "fin_ms": 24288,
+      "phrase_id": "phrase_729"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich hab 'ne Benachrichtigungskarte im Briefkasten gehabt.",
+      "ar": "وصلتني بطاقة إشعار.",
+      "fr": "J'ai reçu un avis de passage.",
+      "debut_ms": 24288,
+      "fin_ms": 28776,
+      "phrase_id": "phrase_730"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "lot_id": 64,
+  "type": "dialogue",
+  "title_de": "Meinungen & Verliebtheit",
+  "title_ar": "الآراء والحب",
+  "title_fr": "Opinions & amour",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Servus, bis morgen!",
+      "ar": "مرحباً / مع السلامة!",
+      "fr": "Salut !",
+      "debut_ms": 0,
+      "fin_ms": 2496,
+      "phrase_id": "phrase_631"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Er ist Hals über Kopf abgereist.",
+      "ar": "على عجل.",
+      "fr": "précipitamment",
+      "debut_ms": 2496,
+      "fin_ms": 5808,
+      "phrase_id": "phrase_632"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Beim ersten Blick hat es gefunkt.",
+      "ar": "وقع الحب من النظرة الأولى.",
+      "fr": "Ça a fait tilt. C'est le coup de foudre.",
+      "debut_ms": 5808,
+      "fin_ms": 8640,
+      "phrase_id": "phrase_633"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Seit Monaten bin ich bis über beide Ohren verliebt.",
+      "ar": "أنا غارق في الحب.",
+      "fr": "Je suis fou amoureux.",
+      "debut_ms": 8640,
+      "fin_ms": 12864,
+      "phrase_id": "phrase_634"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Die beiden Brüder sind ein Herz und eine Seele.",
+      "ar": "هما متلازمان.",
+      "fr": "Ils sont inséparables.",
+      "debut_ms": 12864,
+      "fin_ms": 16248,
+      "phrase_id": "phrase_635"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Auf der Party habe ich ein Auge auf ihn geworfen.",
+      "ar": "لفت نظري.",
+      "fr": "Il m'a tapé dans l'œil.",
+      "debut_ms": 16248,
+      "fin_ms": 20112,
+      "phrase_id": "phrase_636"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Schon wieder gewonnen? Du bist ein Glückspilz!",
+      "ar": "أنا محظوظ.",
+      "fr": "Je suis un veinard.",
+      "debut_ms": 20112,
+      "fin_ms": 24480,
+      "phrase_id": "phrase_637"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Schon wieder ein Platten? Du bist ein Pechvogel.",
+      "ar": "إنه سيئ الحظ.",
+      "fr": "Il n'a pas de chance.",
+      "debut_ms": 24480,
+      "fin_ms": 29208,
+      "phrase_id": "phrase_638"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Vorsicht, er ist ein Schlitzohr.",
+      "ar": "إنه محتال ماكر.",
+      "fr": "C'est un petit malin.",
+      "debut_ms": 29208,
+      "fin_ms": 32184,
+      "phrase_id": "phrase_639"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Spring doch, sei kein Angsthase!",
+      "ar": "أنت جبان.",
+      "fr": "T'es une poule mouillée.",
+      "debut_ms": 32184,
+      "fin_ms": 35664,
+      "phrase_id": "phrase_640"
+    }
+  ]
+}

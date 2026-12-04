@@ -1,0 +1,99 @@
+{
+  "lot_id": 57,
+  "type": "dialogue",
+  "title_de": "Ausreden & Eile",
+  "title_ar": "الأعذار والعجلة",
+  "title_fr": "Excuses & précipitation",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Der Schlüssel liegt da! Ich habe Tomaten auf den Augen.",
+      "ar": "لا أرى ما هو واضح أمامي.",
+      "fr": "J'ai les yeux dans les poches.",
+      "debut_ms": 0,
+      "fin_ms": 4608,
+      "phrase_id": "phrase_561"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Die Nachricht ist kalter Kaffee, das wusste jeder.",
+      "ar": "هذا خبر قديم.",
+      "fr": "C'est de l'histoire ancienne.",
+      "debut_ms": 4608,
+      "fin_ms": 8640,
+      "phrase_id": "phrase_562"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ein Lottogewinn? Du nimmst mich auf den Arm!",
+      "ar": "أنت تمزح معي!",
+      "fr": "Tu me fais marcher !",
+      "debut_ms": 8640,
+      "fin_ms": 12936,
+      "phrase_id": "phrase_563"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Der Termin ist verschoben, aber sonst alles in Butter.",
+      "ar": "كل شيء على ما يرام!",
+      "fr": "Tout va bien !",
+      "debut_ms": 12936,
+      "fin_ms": 17664,
+      "phrase_id": "phrase_564"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Das Formular? Das ist ein Klacks.",
+      "ar": "هذا سهل جداً.",
+      "fr": "C'est du gâteau.",
+      "debut_ms": 17664,
+      "fin_ms": 21576,
+      "phrase_id": "phrase_565"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Wenn ich das Chaos sehe, bin ich sofort auf 180.",
+      "ar": "أنا غاضب جداً.",
+      "fr": "Je suis furax.",
+      "debut_ms": 21576,
+      "fin_ms": 26496,
+      "phrase_id": "phrase_566"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Zug verpasst? Pech gehabt!",
+      "ar": "حظ سيئ! ما باليد حيلة!",
+      "fr": "Pas de chance, tant pis !",
+      "debut_ms": 26496,
+      "fin_ms": 30096,
+      "phrase_id": "phrase_567"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Erst wollte ich kündigen, dann habe ich kalte Füße bekommen.",
+      "ar": "تراجعتُ خوفاً.",
+      "fr": "Je me suis dégonflé.",
+      "debut_ms": 30096,
+      "fin_ms": 34752,
+      "phrase_id": "phrase_568"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Arbeit, Familie, Stress: Das Leben ist kein Ponyhof.",
+      "ar": "الحياة ليست نزهة.",
+      "fr": "La vie n'est pas un long fleuve tranquille.",
+      "debut_ms": 34752,
+      "fin_ms": 39840,
+      "phrase_id": "phrase_569"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Er fährt oft schwarz und zahlt dann die Strafe.",
+      "ar": "أسافر بدون تذكرة.",
+      "fr": "Je voyage sans billet.",
+      "debut_ms": 39840,
+      "fin_ms": 43560,
+      "phrase_id": "phrase_570"
+    }
+  ]
+}

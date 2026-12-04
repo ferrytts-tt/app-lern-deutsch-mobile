@@ -1,0 +1,99 @@
+{
+  "lot_id": 52,
+  "type": "dialogue",
+  "title_de": "Sprichwörter & Temperament",
+  "title_ar": "أمثال ومزاج",
+  "title_fr": "Proverbes & tempérament",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Im Laden gilt: Der Kunde ist König.",
+      "ar": "الزبون ملك (أي: الزبون دائماً على حق).",
+      "fr": "Le client est roi.",
+      "debut_ms": 0,
+      "fin_ms": 3384,
+      "phrase_id": "phrase_511"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Jedes Mal dasselbe: immer die gleiche Leier!",
+      "ar": "كل مرة نفس القصة!",
+      "fr": "Toujours la même rengaine !",
+      "debut_ms": 3384,
+      "fin_ms": 7320,
+      "phrase_id": "phrase_512"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du grinst so komisch: Was führst du im Schilde?",
+      "ar": "ماذا تدبّر؟ ما الذي تخطط له في الخفاء؟",
+      "fr": "Qu'est-ce que tu manigances ?",
+      "debut_ms": 7320,
+      "fin_ms": 11064,
+      "phrase_id": "phrase_513"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Du kommandierst uns alle herum: Für wen hältst du dich?",
+      "ar": "من تظن نفسك؟",
+      "fr": "Pour qui tu te prends ?",
+      "debut_ms": 11064,
+      "fin_ms": 15552,
+      "phrase_id": "phrase_514"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Diese Aufgabe übersteigt meine Fähigkeiten, ich brauche Hilfe.",
+      "ar": "هذا فوق طاقتي وقدراتي.",
+      "fr": "Ça dépasse mes compétences.",
+      "debut_ms": 15552,
+      "fin_ms": 19968,
+      "phrase_id": "phrase_515"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Schon wieder zu spät? Ich platze gleich vor Wut!",
+      "ar": "سأنفجر غضباً!",
+      "fr": "Je vais exploser de rage !",
+      "debut_ms": 19968,
+      "fin_ms": 24792,
+      "phrase_id": "phrase_516"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Jetzt probiere ich die Prüfung ein drittes Mal: Aller guten Dinge sind drei.",
+      "ar": "المحاولة الثالثة ثابتة.",
+      "fr": "Jamais deux sans trois.",
+      "debut_ms": 24792,
+      "fin_ms": 29760,
+      "phrase_id": "phrase_517"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Nimm den Regenschirm mit, Vorsicht ist besser als Nachsicht.",
+      "ar": "الوقاية خير من العلاج.",
+      "fr": "Mieux vaut prévenir que guérir.",
+      "debut_ms": 29760,
+      "fin_ms": 34680,
+      "phrase_id": "phrase_518"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Hör auf, mir Honig ums Maul zu schmieren, und sag mir, was du willst.",
+      "ar": "توقف عن التملق لي وقل لي ماذا تريد.",
+      "fr": "Arrête de me passer de la pommade et dis-moi ce que tu veux.",
+      "debut_ms": 34680,
+      "fin_ms": 40032,
+      "phrase_id": "phrase_519"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Bitte nicht im Dreieck springen, wenn ich was Falsches mache.",
+      "ar": "لا تغضب ولا تنفجر.",
+      "fr": "Ne pique pas une crise, s'il te plaît.",
+      "debut_ms": 40032,
+      "fin_ms": 44568,
+      "phrase_id": "phrase_520"
+    }
+  ]
+}

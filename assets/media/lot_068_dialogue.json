@@ -1,0 +1,99 @@
+{
+  "lot_id": 68,
+  "type": "dialogue",
+  "title_de": "An der Bar",
+  "title_ar": "في البار",
+  "title_fr": "Au bar",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Was darf's sein?",
+      "ar": "ماذا تطلب؟",
+      "fr": "Qu'est-ce que je vous sers ?",
+      "debut_ms": 0,
+      "fin_ms": 2016,
+      "phrase_id": "phrase_671"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich nehm 'n Bier, bitte.",
+      "ar": "سآخذ بيرة من فضلك.",
+      "fr": "Je prends une bière, s'il vous plaît.",
+      "debut_ms": 2016,
+      "fin_ms": 4680,
+      "phrase_id": "phrase_672"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Noch 'ne Runde?",
+      "ar": "جولة أخرى؟",
+      "fr": "On remet ça ?",
+      "debut_ms": 4680,
+      "fin_ms": 6672,
+      "phrase_id": "phrase_673"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Die nächste Runde geht auf mich!",
+      "ar": "الجولة القادمة عليّ.",
+      "fr": "La prochaine tournée, c'est pour moi.",
+      "debut_ms": 6672,
+      "fin_ms": 9552,
+      "phrase_id": "phrase_674"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ein kleines Helles, bitte.",
+      "ar": "بيرة فاتحة صغيرة من فضلك.",
+      "fr": "Une petite bière blonde, s'il vous plaît.",
+      "debut_ms": 9552,
+      "fin_ms": 12432,
+      "phrase_id": "phrase_675"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich geb einen aus!",
+      "ar": "سأدفع مشروباً للجميع.",
+      "fr": "C'est ma tournée.",
+      "debut_ms": 12432,
+      "fin_ms": 14688,
+      "phrase_id": "phrase_676"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Auf uns!",
+      "ar": "نخبنا!",
+      "fr": "À nous !",
+      "debut_ms": 14688,
+      "fin_ms": 16560,
+      "phrase_id": "phrase_677"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich fahr heute, ich trink nichts.",
+      "ar": "أنا السائق اليوم، لن أشرب.",
+      "fr": "Je conduis aujourd'hui, je ne bois pas.",
+      "debut_ms": 16560,
+      "fin_ms": 19824,
+      "phrase_id": "phrase_678"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Hast du mal Feuer?",
+      "ar": "هل معك ولاعة؟",
+      "fr": "Tu as du feu ?",
+      "debut_ms": 19824,
+      "fin_ms": 21912,
+      "phrase_id": "phrase_679"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich geh kurz vor die Tür.",
+      "ar": "سأخرج قليلاً.",
+      "fr": "Je sors un instant.",
+      "debut_ms": 21912,
+      "fin_ms": 24600,
+      "phrase_id": "phrase_680"
+    }
+  ]
+}

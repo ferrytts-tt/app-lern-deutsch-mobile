@@ -1,0 +1,99 @@
+{
+  "lot_id": 65,
+  "type": "dialogue",
+  "title_de": "Charaktertypen & Sprüche",
+  "title_ar": "الطباع والأمثال",
+  "title_fr": "Traits de caractère",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Meine Schwester ist eine Leseratte.",
+      "ar": "أنا مولع بالقراءة.",
+      "fr": "Je suis un rat de bibliothèque.",
+      "debut_ms": 0,
+      "fin_ms": 2904,
+      "phrase_id": "phrase_641"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich bin eine Nachteule und gehe nie vor Mitternacht schlafen.",
+      "ar": "أنا من أهل السهر.",
+      "fr": "Je suis un oiseau de nuit.",
+      "debut_ms": 2904,
+      "fin_ms": 7560,
+      "phrase_id": "phrase_642"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Vor dem Kaffee bin ich ein Morgenmuffel.",
+      "ar": "لست رائق المزاج صباحاً.",
+      "fr": "Je ne suis pas du matin.",
+      "debut_ms": 7560,
+      "fin_ms": 10608,
+      "phrase_id": "phrase_643"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Im Supermarkt bin ich ein Sparfuchs.",
+      "ar": "أنا مقتصد في الإنفاق.",
+      "fr": "Je suis un as de l'économie.",
+      "debut_ms": 10608,
+      "fin_ms": 14040,
+      "phrase_id": "phrase_644"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Seit gestern schwebe ich auf Wolke sieben.",
+      "ar": "أنا في قمة السعادة.",
+      "fr": "Je suis aux anges.",
+      "debut_ms": 14040,
+      "fin_ms": 17280,
+      "phrase_id": "phrase_645"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Wenn das klappt, fresse ich einen Besen.",
+      "ar": "سآكل قبعتي إن كان هذا صحيحاً.",
+      "fr": "Je mange mon chapeau si c'est vrai.",
+      "debut_ms": 17280,
+      "fin_ms": 21048,
+      "phrase_id": "phrase_646"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich schiebe die Steuererklärung auf die lange Bank.",
+      "ar": "يؤجل الأمر.",
+      "fr": "remettre à plus tard",
+      "debut_ms": 21048,
+      "fin_ms": 24528,
+      "phrase_id": "phrase_647"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Er reibt mir meinen Fehler ständig unter die Nase.",
+      "ar": "يذكّر شخصاً بخطئه بإلحاح.",
+      "fr": "rappeler lourdement une erreur à quelqu'un",
+      "debut_ms": 24528,
+      "fin_ms": 28536,
+      "phrase_id": "phrase_648"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Er hat mir das Blaue vom Himmel versprochen.",
+      "ar": "يعد بالمستحيل.",
+      "fr": "promettre la lune",
+      "debut_ms": 28536,
+      "fin_ms": 31752,
+      "phrase_id": "phrase_649"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Kannst du mir bitte auf die Sprünge helfen?",
+      "ar": "يساعد شخصاً ليتذكر أو يفهم.",
+      "fr": "donner un coup de pouce",
+      "debut_ms": 31752,
+      "fin_ms": 35088,
+      "phrase_id": "phrase_650"
+    }
+  ]
+}

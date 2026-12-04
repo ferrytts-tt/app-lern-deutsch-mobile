@@ -1,0 +1,99 @@
+{
+  "lot_id": 55,
+  "type": "dialogue",
+  "title_de": "Stress, Erschöpfung & Geduld",
+  "title_ar": "التوتر والتعب والصبر",
+  "title_fr": "Stress, fatigue & patience",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Egal wie du dich entscheidest, ich stehe zu 100 % hinter dir.",
+      "ar": "أنا معك بنسبة 100٪.",
+      "fr": "Je te soutiens à 100 %.",
+      "debut_ms": 0,
+      "fin_ms": 4800,
+      "phrase_id": "phrase_541"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Herr Berger? Der Name sagt mir gar nichts.",
+      "ar": "لم أسمع بهذا الاسم أبداً.",
+      "fr": "Ce nom ne me dit rien du tout.",
+      "debut_ms": 4800,
+      "fin_ms": 9360,
+      "phrase_id": "phrase_542"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Jeden Morgen dieser Stau, ich habe die Nase voll!",
+      "ar": "طفح الكيل! زهقت!",
+      "fr": "J'en ai marre !",
+      "debut_ms": 9360,
+      "fin_ms": 13176,
+      "phrase_id": "phrase_543"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Welches Restaurant? Das ist mir Wurst, such du aus.",
+      "ar": "الأمر سيان عندي.",
+      "fr": "Ça m'est égal.",
+      "debut_ms": 13176,
+      "fin_ms": 18552,
+      "phrase_id": "phrase_544"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Heute Abend ist Party bei Max, da steppt der Bär!",
+      "ar": "ستكون هناك حفلة كبيرة!",
+      "fr": "Ça va être la fête !",
+      "debut_ms": 18552,
+      "fin_ms": 22728,
+      "phrase_id": "phrase_545"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Hör auf zu quengeln, du gehst mir auf den Keks.",
+      "ar": "أنت تزعجني.",
+      "fr": "Tu me casses les pieds.",
+      "debut_ms": 22728,
+      "fin_ms": 26856,
+      "phrase_id": "phrase_546"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Drei Stunden Verspätung? Das geht auf keine Kuhhaut!",
+      "ar": "هذا غير معقول! هذا فوق الاحتمال!",
+      "fr": "C'est inadmissible !",
+      "debut_ms": 26856,
+      "fin_ms": 31632,
+      "phrase_id": "phrase_547"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Du hast nicht gelernt? Jetzt hast du den Salat!",
+      "ar": "ها قد وقعت في المشكلة!",
+      "fr": "Voilà, tu as des ennuis maintenant !",
+      "debut_ms": 31632,
+      "fin_ms": 36528,
+      "phrase_id": "phrase_548"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Er will plötzlich Geld leihen? Das kommt mir spanisch vor.",
+      "ar": "هذا يبدو لي مريباً.",
+      "fr": "Ça me paraît louche.",
+      "debut_ms": 36528,
+      "fin_ms": 41592,
+      "phrase_id": "phrase_549"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Nach der Schicht bin ich fix und fertig.",
+      "ar": "أنا منهك تماماً.",
+      "fr": "Je suis épuisé.",
+      "debut_ms": 41592,
+      "fin_ms": 45240,
+      "phrase_id": "phrase_550"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "lot_id": 56,
+  "type": "dialogue",
+  "title_de": "Überraschung & Missverständnisse",
+  "title_ar": "المفاجآت وسوء الفهم",
+  "title_fr": "Surprises & malentendus",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Du willst bei Rot fahren? Du hast sie nicht alle!",
+      "ar": "أنت مجنون!",
+      "fr": "T'es pas bien !",
+      "debut_ms": 0,
+      "fin_ms": 4344,
+      "phrase_id": "phrase_551"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Entschuldigung, ich habe einen Frosch im Hals.",
+      "ar": "صوتي مبحوح.",
+      "fr": "J'ai un chat dans la gorge.",
+      "debut_ms": 4344,
+      "fin_ms": 8376,
+      "phrase_id": "phrase_552"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Steuererklärung? Das ist mir zu hoch.",
+      "ar": "هذا فوق مستوى فهمي.",
+      "fr": "Ça me dépasse.",
+      "debut_ms": 8376,
+      "fin_ms": 12576,
+      "phrase_id": "phrase_553"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Ich haue mich kurz aufs Ohr, weck mich in einer Stunde.",
+      "ar": "سأنام قليلاً.",
+      "fr": "Je vais faire une sieste.",
+      "debut_ms": 12576,
+      "fin_ms": 17256,
+      "phrase_id": "phrase_554"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Ich habe sie eingeladen, aber sie hat mir einen Korb gegeben.",
+      "ar": "لقد رفضني.",
+      "fr": "Il m'a envoyé balader.",
+      "debut_ms": 17256,
+      "fin_ms": 21648,
+      "phrase_id": "phrase_555"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Nach der Party habe ich einen Kater.",
+      "ar": "عندي صداع بعد السُّكر.",
+      "fr": "J'ai la gueule de bois.",
+      "debut_ms": 21648,
+      "fin_ms": 25128,
+      "phrase_id": "phrase_556"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Zum Supermarkt ist es nur ein Katzensprung.",
+      "ar": "المسافة قريبة جداً.",
+      "fr": "C'est à deux pas.",
+      "debut_ms": 25128,
+      "fin_ms": 28512,
+      "phrase_id": "phrase_557"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Tut mir leid, ich stehe gerade auf dem Schlauch.",
+      "ar": "لا أستوعب الآن.",
+      "fr": "Je ne percute pas.",
+      "debut_ms": 28512,
+      "fin_ms": 32352,
+      "phrase_id": "phrase_558"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du hast gewonnen? Das haut mich aus den Socken!",
+      "ar": "هذا صدمني! أذهلني!",
+      "fr": "Ça m'épate !",
+      "debut_ms": 32352,
+      "fin_ms": 36720,
+      "phrase_id": "phrase_559"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Mach mal halblang, es war nur ein Kratzer.",
+      "ar": "لا تبالغ! خفّف!",
+      "fr": "Calme-toi, n'exagère pas !",
+      "debut_ms": 36720,
+      "fin_ms": 40464,
+      "phrase_id": "phrase_560"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "lot_id": 59,
+  "type": "dialogue",
+  "title_de": "Quatsch & Erstaunen",
+  "title_ar": "كلام فارغ وذهول",
+  "title_fr": "Bêtises & stupéfaction",
+  "lignes": [
+    {
+      "locuteur": "Conrad",
+      "de": "Er kommt nicht mehr? Das ist doch Käse!",
+      "ar": "هذا هراء!",
+      "fr": "C'est n'importe quoi !",
+      "debut_ms": 0,
+      "fin_ms": 4008,
+      "phrase_id": "phrase_581"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Er kommt nicht mehr? Quatsch mit Soße!",
+      "ar": "كلام فارغ!",
+      "fr": "N'importe quoi !",
+      "debut_ms": 4008,
+      "fin_ms": 8184,
+      "phrase_id": "phrase_582"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du willst alles heute fertig machen? Spinnst du?",
+      "ar": "هل جننت؟",
+      "fr": "T'es dingue ?",
+      "debut_ms": 8184,
+      "fin_ms": 12936,
+      "phrase_id": "phrase_583"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Zehn Euro für einen Kaffee? Das ist ja ein dicker Hund!",
+      "ar": "هذه وقاحة! هذا كثير!",
+      "fr": "Quel culot !",
+      "debut_ms": 12936,
+      "fin_ms": 18336,
+      "phrase_id": "phrase_584"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Er hat alles vergessen? Das ist nicht zu fassen!",
+      "ar": "لا يُصدَّق!",
+      "fr": "C'est incroyable !",
+      "debut_ms": 18336,
+      "fin_ms": 22752,
+      "phrase_id": "phrase_585"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Keine Panik auf der Titanic, wir schaffen das.",
+      "ar": "لا داعي للذعر!",
+      "fr": "Pas de panique !",
+      "debut_ms": 22752,
+      "fin_ms": 26928,
+      "phrase_id": "phrase_586"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Du hast einen an der Waffel, das geht nicht!",
+      "ar": "أنت مجنون.",
+      "fr": "T'es complètement cinglé.",
+      "debut_ms": 26928,
+      "fin_ms": 30240,
+      "phrase_id": "phrase_587"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Wer das macht, ist nicht ganz dicht.",
+      "ar": "ليس سليم العقل.",
+      "fr": "Il est un peu timbré.",
+      "debut_ms": 30240,
+      "fin_ms": 33768,
+      "phrase_id": "phrase_588"
+    },
+    {
+      "locuteur": "Conrad",
+      "de": "Entschuldige, ich habe heute ein Brett vor dem Kopf.",
+      "ar": "عقلي مقفل اليوم.",
+      "fr": "Je suis bouché aujourd'hui.",
+      "debut_ms": 33768,
+      "fin_ms": 37440,
+      "phrase_id": "phrase_589"
+    },
+    {
+      "locuteur": "Katja",
+      "de": "Wo sie wohnt? Keinen blassen Schimmer!",
+      "ar": "ليس لدي أدنى فكرة.",
+      "fr": "Aucune idée.",
+      "debut_ms": 37440,
+      "fin_ms": 41472,
+      "phrase_id": "phrase_590"
+    }
+  ]
+}
