@@ -76,7 +76,7 @@ class ReconstructExercise extends StatelessWidget {
                           Icon(Icons.extension_rounded, size: 14, color: Color(0xFF58CC02)),
                           SizedBox(width: 4),
                           Text(
-                            'Duolingo Mode',
+                            'Mode Reconstruction',
                             style: TextStyle(
                               color: Color(0xFF58CC02),
                               fontWeight: FontWeight.bold,

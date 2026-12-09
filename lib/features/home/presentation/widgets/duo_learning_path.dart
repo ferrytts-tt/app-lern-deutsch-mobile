@@ -194,7 +194,7 @@ class _DuoLearningPathState extends State<DuoLearningPath>
         stepInBatch: 3,
         type: PathNodeType.composer,
         title: 'Recomposition de phrases',
-        subtitle: 'Briques de mots Duolingo',
+        subtitle: 'Briques de mots',
         phrases: batchPhrases,
         isCompleted: step3Done,
         isCurrent: isBatchUnlocked && step2Done && !step3Done,
