@@ -2,7 +2,7 @@ name: app_lern_deutsch_mobile
 description: "Hoppla! - Une erreur ? Hoppla ! Tu l'apprends pour de bon. Apprentissage accéléré de l'allemand parlé par répétition espacée."
 publish_to: 'none'
 
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: ^3.5.0
