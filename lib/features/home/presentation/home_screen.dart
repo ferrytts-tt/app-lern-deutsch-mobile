@@ -868,6 +868,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     // 1.1 Bandeau Candidat & Synchronisation Cloud
                     _buildCandidateCloudBanner(isDark: isDark),
 
+                    const SizedBox(height: 12),
+
+                    // 1.2 Phrase du jour
+                    if (_allPhrases.isNotEmpty)
+                      _buildPhraseOfTheDayCard(
+                        phrase: _allPhrases[(DateTime.now().year * 366 + DateTime.now().month * 31 + DateTime.now().day) % _allPhrases.length],
+                        isDark: isDark,
+                      ),
+
                     const SizedBox(height: 16),
 
                     // 2. Sentier d'Aventure Sinueux (Iconic Winding Path Duolingo)
