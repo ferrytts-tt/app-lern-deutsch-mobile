@@ -26,6 +26,7 @@ import '../../../domain/models/user_profile.dart';
 import '../../media/data/media_repository.dart';
 import '../../media/domain/media_unlock_manager.dart';
 import '../../shop/presentation/shop_modal.dart';
+import '../../../core/services/ad_service.dart';
 import '../../../core/services/subscription_service.dart';
 import '../../subscription/presentation/premium_paywall_modal.dart';
 import 'widgets/duo_winding_path.dart';
@@ -889,10 +890,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       isPalierExamPassed: (pIndex) => MediaUnlockManager.isPalierExamPassed(pIndex, _prefs),
                       isPalierReadyForExam: (pIndex) => _isPalierReadyForExam(pIndex),
                       onSelectLot: (lotIndex) => _selectBatch(lotIndex),
-                      onStartLot: (lotIndex) {
+                      onStartLot: (lotIndex) async {
+                        final router = GoRouter.of(context);
+                        if (lotIndex >= 3 && !SubscriptionService.instance.isPremium) {
+                          await AdService.instance.showInterstitialIfReady(force: true);
+                        }
+                        if (!mounted) return;
                         _selectBatch(lotIndex);
                         final ids = _todayTenPhrases.map((p) => p.id).toList();
-                        context.push('/session', extra: ids.isNotEmpty ? ids : null).then((_) {
+                        router.push('/session', extra: ids.isNotEmpty ? ids : null).then((_) {
                           if (mounted) _loadDashboardData();
                         });
                       },

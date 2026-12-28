@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/services/ad_service.dart';
+import '../../../core/services/subscription_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/transparent_sprite_video.dart';
@@ -126,6 +128,10 @@ class _MediaSectionScreenState extends State<MediaSectionScreen> {
   }
 
   void _openMediaPlayer(MediaItem item) async {
+    if (item.lotId >= 4 && !SubscriptionService.instance.isPremium) {
+      await AdService.instance.showInterstitialIfReady(force: true);
+    }
+    if (!mounted) return;
     await context.push('/media-player', extra: item);
     _loadAllData();
   }

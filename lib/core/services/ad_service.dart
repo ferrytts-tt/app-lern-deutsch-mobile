@@ -58,11 +58,12 @@ class AdService {
     );
   }
 
-  /// Affiche une annonce interstitielle si prête (avec un délai minimum de 2 min entre deux).
-  Future<void> showInterstitialIfReady() async {
+  /// Affiche une annonce interstitielle si prête (sauf si [force] est vrai, respecte un délai de 2 min).
+  Future<void> showInterstitialIfReady({bool force = false}) async {
     if (!isSupported || _interstitialAd == null) return;
     final now = DateTime.now();
-    if (_lastInterstitialShownAt != null &&
+    if (!force &&
+        _lastInterstitialShownAt != null &&
         now.difference(_lastInterstitialShownAt!).inSeconds < 120) {
       return;
     }
