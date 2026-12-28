@@ -14,9 +14,21 @@ import 'features/settings/presentation/settings_controller.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
-  await AppSupabase.initialize();
-  await SubscriptionService.instance.init();
-  await BillingService.instance.initialize();
+  try {
+    await AppSupabase.initialize().timeout(const Duration(seconds: 5));
+  } catch (e) {
+    debugPrint('[main] Supabase init skipped/error: $e');
+  }
+  try {
+    await SubscriptionService.instance.init().timeout(const Duration(seconds: 3));
+  } catch (e) {
+    debugPrint('[main] Subscription init error: $e');
+  }
+  try {
+    await BillingService.instance.initialize().timeout(const Duration(seconds: 3));
+  } catch (e) {
+    debugPrint('[main] Billing init error: $e');
+  }
   AdService.instance.initialize();
   runApp(
     const ProviderScope(
