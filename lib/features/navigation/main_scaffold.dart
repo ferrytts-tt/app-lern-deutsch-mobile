@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/ad_banner_widget.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/services/progression_update_notifier.dart';
 import '../../core/theme/app_colors.dart';
@@ -121,7 +122,12 @@ class _MainScaffoldState extends State<MainScaffold> with SingleTickerProviderSt
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Scaffold(
-        body: widget.navigationShell,
+        body: Column(
+          children: [
+            Expanded(child: widget.navigationShell),
+            const AdBannerWidget(),
+          ],
+        ),
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.98),
