@@ -8,7 +8,6 @@ import '../../../../core/widgets/duo_character_speaker.dart';
 import '../../../../core/widgets/duolingo_word_composer.dart';
 import '../../../../core/widgets/german_text_annotator.dart';
 import '../../../../core/widgets/arabic_text_view.dart';
-import '../../../../core/widgets/mascot_widget.dart';
 import '../../../../core/utils/text_similarity.dart';
 import '../../../../domain/models/phrase.dart';
 import '../../../../domain/models/topic.dart';
@@ -1047,10 +1046,7 @@ class _NewPhraseCardState extends State<NewPhraseCard> {
                   children: [
                     // Mascotte écureuil Duolingo :
                     // Heureux si validé, Inquiet/perplexe (confused) si échoué
-                    MascotWidget(
-                      mood: eval.isSuccess ? MascotMood.happy : MascotMood.confused,
-                      size: 68,
-                    ),
+                    const SizedBox(width: 68, height: 68),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(

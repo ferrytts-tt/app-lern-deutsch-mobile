@@ -11,7 +11,6 @@ import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/duo_button.dart';
 import '../../../core/widgets/duo_confetti.dart';
 import '../../../core/widgets/german_text_annotator.dart';
-import '../../../core/widgets/mascot_widget.dart';
 import '../../../data/database/app_database.dart';
 import '../../../domain/models/phrase.dart';
 import '../../../domain/models/user_profile.dart';
@@ -327,7 +326,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const SizedBox(height: 16),
-          const MascotWidget(mood: MascotMood.happy, size: 120),
+          const SizedBox(height: 120),
           const SizedBox(height: 32),
 
           Text(
@@ -680,7 +679,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const SizedBox(height: 20),
-              const MascotWidget(mood: MascotMood.celebrating, size: 100),
+              const SizedBox(height: 100),
               const SizedBox(height: 24),
               Text(
                 'Bravo ! 🎉',
@@ -875,10 +874,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               ),
               child: Row(
                 children: [
-                  MascotWidget(
-                    mood: _isDemoChoiceCorrect! ? MascotMood.happy : MascotMood.angry,
-                    size: 52,
-                  ),
+                  const SizedBox(width: 52, height: 52),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
@@ -932,7 +928,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: 12),
-          const MascotWidget(mood: MascotMood.happy, size: 84),
+          const SizedBox(height: 84),
           const SizedBox(height: 20),
           Text(
             'Sauvegarde ta progression',
